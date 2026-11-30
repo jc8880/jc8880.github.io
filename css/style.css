@@ -229,7 +229,26 @@ section {
   max-width: 600px;
   color: var(--color-muted);
   font-size: 1.125rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
+}
+
+/* Subtitle on the left, "Explore my work" link on the right */
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+}
+
+.hero-link {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.hero-link:hover {
+  color: var(--color-muted);
 }
 
 /* ---------- 6. Projects ---------- */
@@ -298,6 +317,20 @@ section {
   padding: 2.5rem 1.25rem 1.1rem;
   color: #fff;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  transition: opacity 0.25s ease;
+}
+
+/* Title only shows on hover/keyboard focus. Touch screens can't hover,
+   so they keep the title visible. */
+@media (hover: hover) {
+  .project-body {
+    opacity: 0;
+  }
+
+  .project-card:hover .project-body,
+  .project-card:focus-visible .project-body {
+    opacity: 1;
+  }
 }
 
 .project-body h3 {
@@ -323,21 +356,28 @@ section {
 }
 
 .footer-content {
-  /* Three columns: copyright | icons (centered) | email */
+  /* Three columns: email | icons (centered) | copyright */
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.5rem 1rem;
 }
 
+.footer-content > p {
+  order: 3;
+  justify-self: end;
+}
+
 .footer-social {
+  order: 2;
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
 .footer-email {
-  justify-self: end;
+  order: 1;
+  justify-self: start;
   color: var(--color-text);
 }
 
@@ -446,13 +486,20 @@ section {
     grid-template-columns: 1fr;
   }
 
+  /* Stack the link under the subtitle */
+  .hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .footer-content {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
   }
 
-  .footer-email {
+  .footer-email,
+  .footer-content > p {
     justify-self: center;
   }
 }
