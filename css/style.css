@@ -11,6 +11,62 @@
    8. Responsive (mobile)
    ========================================================== */
 
+/* ---------- Fonts (self-hosted in assets/fonts) ----------
+   The .woff2 files are compressed Latin-only versions of the .ttf files
+   (the .ttf stays as a fallback). Each page preloads the .woff2 files in its <head>.
+   font-display: fallback waits up to ~100ms for the font before showing a
+   system font. A preloaded or cached font is ready within that time, so it
+   doesn't flash between pages. */
+@font-face {
+  font-family: "Assistant";
+  src: url("../assets/fonts/Assistant/Assistant-Latin.woff2") format("woff2"),
+       url("../assets/fonts/Assistant/Assistant-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "DM Serif Text";
+  src: url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2") format("woff2"),
+       url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: fallback;
+}
+
+/* Smooth cross-fade between pages in browsers that support it
+   (Chrome, Edge, Safari 18.2+; others just switch pages normally).
+   The nav is named below so it stays put while the content fades. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
+/* Keep the nav steady: no fade, just swap the active link.
+   The old nav snapshot is hidden so the two copies don't stack
+   on top of each other (which makes the text look bold). */
+::view-transition-group(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+::view-transition-old(site-nav) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* ---------- 1. Variables ---------- */
 /* Change these values to restyle the whole site in one place. */
 :root {
@@ -21,7 +77,8 @@
   --color-accent: #2f6fde;
   --color-border: #e1e4e8;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-name: "DM Serif Text", Georgia, serif;
 
   --max-width: 1100px;
   --nav-height: 88px; /* space reserved for the floating nav */
@@ -38,6 +95,10 @@
 }
 
 html {
+  /* Paint the page background on the root too, so the browser
+     never shows its own default canvas between pages */
+  background-color: var(--color-bg);
+  color-scheme: light;
   scroll-behavior: smooth;
   /* Keep anchored sections from hiding under the fixed navbar */
   scroll-padding-top: var(--nav-height);
@@ -105,6 +166,7 @@ section {
   transform: translateX(-50%);
   width: max-content;
   z-index: 100;
+  view-transition-name: site-nav; /* stays steady during page transitions */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -127,8 +189,9 @@ section {
   right: 100%;
   margin-right: 10px;
   padding: 0 6px;
-  font-size: 1rem;
-  font-weight: 800;
+  font-family: var(--font-name);
+  font-size: 1.2rem;
+  font-weight: 400; /* DM Serif Text only comes in 400 */
   letter-spacing: -0.02em;
   color: var(--color-text);
   white-space: nowrap;
@@ -273,7 +336,7 @@ section {
   display: block;
   color: inherit;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 3px;
   overflow: hidden;
   transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
 }

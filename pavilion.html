@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff}</style>
   <meta name="description" content="Pavilion — a project by Your Name.">
   <title>Pavilion | Your Name</title>
 
   <!-- Styles -->
+  <!-- Preload fonts so they are ready before the first paint -->
+  <link rel="preload" href="assets/fonts/Assistant/Assistant-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+  </script>
 </head>
 <body>
 
