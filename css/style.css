@@ -74,7 +74,7 @@
   --color-bg-alt: #f4f5f7;
   --color-text: #1f2328;
   --color-muted: #5b636e;
-  --color-accent: #2f6fde;
+  --color-accent: #5756a4;
   --color-border: #e1e4e8;
 
   --font-body: "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -190,7 +190,7 @@ section {
   margin-right: 10px;
   padding: 0 6px;
   font-family: var(--font-name);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 400; /* DM Serif Text only comes in 400 */
   letter-spacing: -0.02em;
   color: var(--color-text);
@@ -282,16 +282,13 @@ section {
   font-weight: 600;
 }
 
-.hero-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  line-height: 1.1;
-  margin: 0.5rem 0 1rem;
-}
-
+/* The intro line is the page's main heading (h1) */
 .hero-subtitle {
   max-width: 600px;
   color: var(--color-muted);
-  font-size: 1.125rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
   margin-bottom: 0;
 }
 
@@ -299,7 +296,8 @@ section {
 .hero-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-end; /* fallback for older browsers */
+  align-items: last baseline; /* line up with the last line of the intro text */
   gap: 0.75rem 2rem;
 }
 
@@ -317,6 +315,9 @@ section {
 /* ---------- 6. Projects ---------- */
 .projects {
   background: var(--color-bg-alt);
+  /* Cancel the nav offset so "Explore my work" lands exactly where the
+     gray starts; the section's own top padding keeps the cards clear of the nav */
+  scroll-margin-top: calc(-1 * var(--nav-height));
 }
 
 /* Two columns; extra projects just add new rows.
@@ -324,7 +325,7 @@ section {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 1rem;
   /* Caps how wide the cards can get; lower this to shrink them */
   max-width: 900px;
   margin: 0 auto;
@@ -341,9 +342,18 @@ section {
   transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
 }
 
-/* Hover: card lifts, shadow deepens, image zooms slightly */
+/* Hover: the card grows a little and the image zooms inside it
+   (overflow: hidden above crops the image to the card's edges).
+   Cards are at most ~440px wide (grid max-width 900px), so 1.5% is
+   about 3px per side at most: always less than half the 1rem gap,
+   so a card never touches its neighbors. */
+.project-card:hover,
+.project-card:focus-visible {
+  z-index: 1;
+  transform: scale(1.015);
+}
+
 .project-card:hover {
-  transform: translateY(-4px);
   border-color: #c3c9d2;
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.28);
 }
@@ -352,8 +362,9 @@ section {
   transition: transform 0.4s ease;
 }
 
-.project-card:hover .project-image {
-  transform: scale(1.04);
+.project-card:hover .project-image,
+.project-card:focus-visible .project-image {
+  transform: scale(1.06);
 }
 
 .project-card:focus-visible {
@@ -365,21 +376,24 @@ section {
 .project-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--color-border);
 }
 
-/* Title + description sit on top of the image, along the bottom.
-   A dark fade behind the text keeps it readable on light images. */
+/* Title sits centered on top of the image.
+   An even dark tint over the whole card keeps it readable on light images. */
 .project-body {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 2.5rem 1.25rem 1.1rem;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
   color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  background: rgba(0, 0, 0, 0.32);
   transition: opacity 0.25s ease;
 }
 
@@ -399,6 +413,11 @@ section {
 .project-body h3 {
   margin-bottom: 0;
   color: #fff;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em; /* a little air between capitals */
 }
 
 .project-body p {
@@ -408,6 +427,62 @@ section {
 
 .project-link {
   font-weight: 600;
+}
+
+/* ---------- Project pages ---------- */
+/* Clear the floating nav, plus some breathing room */
+.project-page {
+  padding-top: calc(var(--nav-height) + 3rem);
+}
+
+/* Page title: same look as the project card titles (see .project-body h3) */
+.project-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+/* Larger line under the title */
+.project-tagline {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0.5rem 0 2rem;
+}
+
+/* About page: same title layout as the project pages, centered */
+.about-page {
+  text-align: center;
+}
+
+/* "Want to connect with me?" block: extra space above and below */
+.about-connect-block {
+  margin: 6.5rem 0 5rem;
+}
+
+/* The heading itself: small gap before the contact line */
+.about-connect {
+  margin: 0 0 0.5rem;
+  color: var(--color-accent);
+}
+
+/* Bottom of each project page, above the footer:
+   "Back to projects" on the left, "Next: ..." on the right.
+   On narrow screens the two stack if they don't fit side by side. */
+.project-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 3rem;
+}
+
+/* Keep "Next" on the right even when the links stack */
+.project-pager a:last-child {
+  margin-left: auto;
 }
 
 /* ---------- 7. Footer ---------- */
