@@ -1,85 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <style>html{background:#fff}</style>
-  <meta name="description" content="Park Sketch — a project by Your Name.">
-  <title>Park Sketch | Your Name</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <style>
+      html {
+        background: #fff;
+      }
+    </style>
+    <meta name="description" content="Park Sketch — a project by Your Name." />
+    <title>Park Sketch | Your Name</title>
 
-  <!-- Styles -->
-  <!-- Preload fonts so they are ready before the first paint -->
-  <link rel="preload" href="assets/fonts/Assistant/Assistant-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
-  <script type="speculationrules">
-    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
-  </script>
-</head>
-<body>
+    <!-- Styles -->
+    <!-- Preload fonts so they are ready before the first paint -->
+    <link
+      rel="preload"
+      href="assets/fonts/Assistant/Assistant-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          { "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ===== Navigation ===== -->
+    <header class="site-nav">
+      <a href="index.html" class="site-nav-name">Joshua Chin</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link is-active" aria-current="page"
+          >Work</a
+        >
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </header>
 
-  <!-- ===== Navigation ===== -->
-  <header class="site-nav">
-    <a href="index.html" class="site-nav-name">Joshua Chin</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <nav class="nav-links" id="primary-nav" aria-label="Primary">
-      <a href="index.html" class="nav-link is-active" aria-current="page">Work</a>
-      <a href="about.html" class="nav-link">About</a>
-    </nav>
-  </header>
+    <main>
+      <!-- ===== Project: Park Sketch ===== -->
+      <section id="project" class="project-page">
+        <div class="container">
+          <h1 class="project-title">Illustrated Map</h1>
+          <p class="project-tagline">Theme Park Design</p>
+          <!-- Placeholder copy: replace with the real project description -->
+          <p>
+            This project imagines a theme park concept through an aerial
+            illustrated map. I sketched the layout, landmarks, and themed areas
+            by hand, then refined them into a colourful, readable map that
+            balances detail with clarity. The result invites visitors to wander
+            the park on the page and plan their adventure.
+          </p>
 
-  <main>
-    <!-- ===== Project: Park Sketch ===== -->
-    <section id="project" class="project-page">
-      <div class="container">
-        <h1 class="project-title">Illustrated Map</h1>
-        <p class="project-tagline">Theme Park Design</p>
-        <!-- Placeholder copy: replace with the real project description -->
-        <p>
-          This illustrated map imagines a theme park as a place to explore before you ever arrive.
-          I sketched the layout, landmarks, and paths by hand, then refined them into a playful,
-          readable map that balances detail with clarity. The result invites visitors to wander
-          the park on the page and plan their adventure.
-        </p>
+          <!-- Images live in assets/images/parksketch/ -->
+          <!-- Main project image -->
+          <!-- Wrapper trims the white border baked into the PNG -->
+          <div class="park-main-crop">
+            <img
+              src="assets/images/parksketch/landscapeSketch_finalNoLabels.png"
+              alt="Finished illustrated map of the theme park"
+            />
+          </div>
 
-        <!-- Images live in assets/images/parksketch/ -->
+          <!-- Back on the left, next project (in home page order) on the right -->
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="index.html#projects" class="project-link"
+              ><img
+                class="link-arrow link-arrow--left"
+                src="assets/images/icons/arrow.png"
+                alt=""
+              />&nbsp;Back to projects</a
+            >
+            <a href="film.html" class="project-link"
+              >Next: Storyboard &amp; Visual Media&nbsp;<img
+                class="link-arrow"
+                src="assets/images/icons/arrow.png"
+                alt=""
+            /></a>
+          </nav>
+        </div>
+      </section>
+    </main>
 
-        <!-- Back on the left, next project (in home page order) on the right -->
-        <nav class="project-pager" aria-label="Project navigation">
-          <a href="index.html#projects" class="project-link">&larr; Back to projects</a>
-          <a href="film.html" class="project-link">Next: Storyboard &amp; Visual Media &rarr;</a>
-        </nav>
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>&copy; <span id="year"></span> Joshua Chin</p>
+        <ul class="footer-social">
+          <li>
+            <a
+              href="https://www.instagram.com/jc8880"
+              class="footer-icon"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <img src="assets/images/icons/Instagram_Glyph_Black.jpg" alt="" />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/joshua-chin-850510264"
+              class="footer-icon"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+            >
+              <img src="assets/images/icons/linkedIn-logo-black.png" alt="" />
+            </a>
+          </li>
+        </ul>
+        <a href="mailto:joshchin8880@gmail.com" class="footer-email"
+          >joshchin8880@gmail.com</a
+        >
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; <span id="year"></span> Joshua Chin</p>
-      <ul class="footer-social">
-        <li>
-          <a href="https://www.instagram.com/jc8880" class="footer-icon" target="_blank" rel="noopener" aria-label="Instagram">
-            <img src="assets/images/icons/Instagram_Glyph_Black.jpg" alt="">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/joshua-chin-850510264" class="footer-icon" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <img src="assets/images/icons/linkedIn-logo-black.png" alt="">
-          </a>
-        </li>
-      </ul>
-      <a href="mailto:joshchin8880@gmail.com" class="footer-email">joshchin8880@gmail.com</a>
-    </div>
-  </footer>
-
-  <!-- Scripts (loaded last so the page content exists first) -->
-  <script src="js/script.js"></script>
-</body>
+    <!-- Scripts (loaded last so the page content exists first) -->
+    <script src="js/script.js"></script>
+  </body>
 </html>

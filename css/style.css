@@ -469,20 +469,140 @@ section {
   color: var(--color-accent);
 }
 
+/* Large main image on a project page, below the description */
+.project-main-image {
+  display: block;
+  width: 100%;
+  max-width: 950px; /* only kicks in on wide screens */
+  height: auto;
+  margin: 2.5rem auto 0; /* centered once it's narrower than the column */
+}
+
+/* ----- Live site embed (Sunquest) -----
+   A live, scrollable/clickable copy of the website, opened below the
+   walkthrough video by the "Explore the live site" link.
+   To undo: delete this block and the matching HTML in sunquest.html. */
+.site-embed {
+  width: 100%;
+  max-width: 850px; /* overall size on large screens; centered */
+  aspect-ratio: 16 / 9; /* desktop-style window */
+  margin: 2rem auto 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* When auto-scrolled to, the top of the site stops just below the nav */
+  scroll-margin-top: 18px; /* how far from the top of the screen the site stops */
+}
+
+.site-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Extra space between the walkthrough video and the
+   "Explore the live development site" link */
+.project-caption.embed-open-caption {
+  margin-top: 2.5rem;
+}
+
+/* All caps for the link text (set on the button itself, because
+   buttons don't inherit text-transform from their surroundings) */
+.embed-open-caption .link-button {
+  text-transform: uppercase;
+}
+
+/* "Explore the live site": a button styled like a link */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Arrow points down while the live site is closed, up once it's open */
+.link-arrow--down {
+  transform: rotate(90deg);
+}
+
+.link-button[aria-expanded="true"] .link-arrow--down {
+  transform: rotate(-90deg);
+}
+
+/* On phones a wide window would be very short, so make it taller */
+@media (max-width: 600px) {
+  .site-embed {
+    aspect-ratio: 3 / 4;
+  }
+}
+/* ----- end Live site embed ----- */
+
+/* Arrow icon inside text links (Back / Next / Watch on YouTube).
+   Sized to the text so it scales with the link's font size. */
+.link-arrow {
+  display: inline-block;
+  height: 0.55em;
+  width: auto;
+  vertical-align: 0.03em; /* lifts the arrow off the baseline so it sits centered on the text */
+  margin: 0 0.2em; /* extra space between the arrow and the text */
+}
+
+/* Same icon flipped to point left, for "Back" */
+.link-arrow--left {
+  transform: scaleX(-1);
+}
+
+/* Small centered caption under a main image or video */
+.project-caption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Park sketch main image: the PNG (3300 x 2550) has a white border
+   baked in (~148px left/right, ~129px top/bottom). This box shows only
+   the illustration (3001 x 2290) and hides the border, so on narrow
+   screens the drawing itself fills the width.
+   Max width 864px = the illustration's size when the full image was
+   950px wide, so large screens look the same as before. */
+.park-main-crop {
+  width: 100%;
+  max-width: 864px;
+  aspect-ratio: 3001 / 2290;
+  margin: 2.5rem auto 0;
+  overflow: hidden;
+}
+
+.park-main-crop img {
+  width: 109.96%;          /* 3300 / 3001 */
+  max-width: none;
+  margin-left: -4.93%;     /* 148 / 3001 */
+  margin-top: -4.3%;       /* 129 / 3001 (vertical % is based on width) */
+}
 /* Bottom of each project page, above the footer:
    "Back to projects" on the left, "Next: ..." on the right.
-   On narrow screens the two stack if they don't fit side by side. */
+   They always stay on one row; on narrow screens the "Next" text
+   wraps onto a second line instead of dropping below "Back". */
 .project-pager {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 1rem 2rem;
   margin-top: 3rem;
 }
 
-/* Keep "Next" on the right even when the links stack */
+/* "Back" keeps its width on one line */
+.project-pager a:first-child {
+  flex-shrink: 0;
+}
+
+/* "Next" stays on the right and wraps its own text if needed */
 .project-pager a:last-child {
   margin-left: auto;
+  text-align: right;
 }
 
 /* ---------- 7. Footer ---------- */

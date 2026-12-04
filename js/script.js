@@ -34,6 +34,31 @@ if (navToggle && navLinks) {
   });
 }
 
+// ---------- Live site embed ----------
+// A button with aria-controls="<panel id>" opens/closes a hidden panel
+// holding a live site. The site only starts loading the first time the
+// panel is opened (its iframe uses data-src instead of src).
+document.querySelectorAll(".link-button[aria-controls]").forEach((button) => {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  if (!panel) return;
+  const iframe = panel.querySelector("iframe[data-src]");
+
+  button.addEventListener("click", () => {
+    const open = panel.hidden; // currently closed, so we're opening it
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (open && iframe && !iframe.src) iframe.src = iframe.dataset.src;
+
+    // When opening, scroll down so the top of the embedded site
+    // sits just below the nav
+    if (open) {
+      const target = panel.querySelector(".site-embed") || panel;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  });
+});
+
 // ---------- Footer year ----------
 // Keeps the copyright year current automatically
 document.getElementById("year").textContent = new Date().getFullYear();

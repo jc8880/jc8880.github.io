@@ -50,10 +50,53 @@
 
         <!-- Images live in assets/images/sunquest/ -->
 
+        <!-- Main project video: walkthrough of the website, looping -->
+        <video
+          class="project-main-image"
+          src="assets/images/sunquest/walkthrough-medical.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Screen recording of browsing the Sunquest website"
+        ></video>
+
+        <!-- ===== Live site embed (START) =====
+             A link under the video opens the live site below it.
+             To undo: delete everything from START to END, the
+             "Live site embed" block in css/style.css, and the
+             "Live site embed" block in js/script.js -->
+        <p class="project-caption embed-open-caption">
+          <button
+            type="button"
+            class="link-button"
+            aria-expanded="false"
+            aria-controls="sunquest-embed"
+          >
+            Explore the live development site&nbsp;<img class="link-arrow link-arrow--down" src="assets/images/icons/arrow.png" alt="" />
+          </button>
+        </p>
+        <div class="site-embed-panel" id="sunquest-embed" hidden>
+          <div class="site-embed">
+            <!-- The site only loads once the link above is clicked (data-src) -->
+            <iframe
+              data-src="https://websitedevelopmentcopy.framer.website/"
+              title="Sunquest website (live, interactive)"
+            ></iframe>
+          </div>
+          <p class="project-caption">
+            <a href="https://websitedevelopmentcopy.framer.website/" target="_blank" rel="noopener"
+              >Open the development site in a new tab&nbsp;<img class="link-arrow" src="assets/images/icons/arrow.png" alt="" /></a
+            >
+          </p>
+        </div>
+        <!-- ===== Live site embed (END) ===== -->
+
         <!-- Back on the left, next project (in home page order) on the right -->
         <nav class="project-pager" aria-label="Project navigation">
-          <a href="index.html#projects" class="project-link">&larr; Back to projects</a>
-          <a href="parksketch.html" class="project-link">Next: Illustrated Map &rarr;</a>
+          <a href="index.html#projects" class="project-link"><img class="link-arrow link-arrow--left" src="assets/images/icons/arrow.png" alt="" />&nbsp;Back to projects</a>
+          <a href="parksketch.html" class="project-link">Next: Illustrated Map&nbsp;<img class="link-arrow" src="assets/images/icons/arrow.png" alt="" /></a>
         </nav>
       </div>
     </section>
