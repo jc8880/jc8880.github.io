@@ -523,7 +523,7 @@ section {
    inherit text-transform or letter-spacing on their own), in the
    accent purple */
 .embed-open-heading .link-button {
-  text-transform: inherit;
+  text-transform: none; /* was "inherit" (all caps, like the title) */
   letter-spacing: inherit;
   line-height: inherit;
   color: var(--color-accent);
