@@ -486,12 +486,12 @@ section {
   width: 100%;
   max-width: 850px; /* overall size on large screens; centered */
   aspect-ratio: 16 / 9; /* desktop-style window */
-  margin: 2rem auto 0;
+  margin: 1rem auto 0; /* gap between the "Explore" heading and the site */
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   overflow: hidden;
   /* When auto-scrolled to, the top of the site stops just below the nav */
-  scroll-margin-top: 18px; /* how far from the top of the screen the site stops */
+  scroll-margin-top: 8px; /* where the site stops when scrolled to: 18px was just below the top of the screen; 8px scrolls 10px further */
 }
 
 .site-embed iframe {
@@ -501,16 +501,32 @@ section {
   border: 0;
 }
 
-/* Extra space between the walkthrough video and the
-   "Explore the live development site" link */
-.project-caption.embed-open-caption {
-  margin-top: 2.5rem;
+/* "Explore the live site" heading: same look as the project title
+   (.project-title), centered, with lots of space above (video) and
+   below (Back / Next links) */
+.embed-open-heading {
+  margin: 6rem 0;
+  text-align: center;
 }
 
-/* All caps for the link text (set on the button itself, because
-   buttons don't inherit text-transform from their surroundings) */
-.embed-open-caption .link-button {
-  text-transform: uppercase;
+/* Once the live site is opened, keep it close under the heading */
+.embed-open-heading:has([aria-expanded="true"]) {
+  margin-bottom: 0;
+}
+
+/* ...and put the big gap after the opened site instead */
+.site-embed-panel {
+  margin-bottom: 6rem;
+}
+
+/* The button inside takes on the heading's look (buttons don't
+   inherit text-transform or letter-spacing on their own), in the
+   accent purple */
+.embed-open-heading .link-button {
+  text-transform: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: var(--color-accent);
 }
 
 /* "Explore the live site": a button styled like a link */
