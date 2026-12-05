@@ -81,6 +81,7 @@
   --font-name: "DM Serif Text", Georgia, serif;
 
   --max-width: 1100px;
+  --text-width: 640px; /* text column: hero, project intros, About page */
   --nav-height: 88px; /* space reserved for the floating nav */
   --radius: 8px;
 }
@@ -295,8 +296,13 @@ section {
 /* ---------- 5. Hero ---------- */
 .hero {
   /* Short intro so the top of the work grid shows on first load */
-  padding-top: calc(var(--nav-height) + 2rem);
-  padding-bottom: 3rem;
+  padding-top: calc(var(--nav-height) + 0.5rem);
+  padding-bottom: 1rem;
+}
+
+/* Same centered text column as the project intros and About page */
+.hero .container {
+  max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
 }
 
 .hero-greeting {
@@ -314,13 +320,16 @@ section {
   margin-bottom: 0;
 }
 
-/* Subtitle on the left, "Explore my work" link on the right */
+/* Intro text, then the "Explore my work" link centered below it */
 .hero-row {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end; /* fallback for older browsers */
-  align-items: last baseline; /* line up with the last line of the intro text */
-  gap: 0.75rem 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero-row .hero-link {
+  align-self: center;
 }
 
 .hero-link {
@@ -336,10 +345,11 @@ section {
 
 /* ---------- 6. Projects ---------- */
 .projects {
-  background: var(--color-bg-alt);
-  /* Cancel the nav offset so "Explore my work" lands exactly where the
-     gray starts; the section's own top padding keeps the cards clear of the nav */
+  /* Cancel the nav offset so "Explore my work" lands exactly at the top of
+     this section; the section's own top padding keeps the cards clear of the nav
+     (4rem = 64px, just more than the nav bar's height) */
   scroll-margin-top: calc(-1 * var(--nav-height));
+  padding-top: 4rem;
 }
 
 /* Two columns; extra projects just add new rows.
@@ -347,27 +357,30 @@ section {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  /* Caps how wide the cards can get; lower this to shrink them */
-  max-width: 900px;
+  gap: 0.5rem;
+  /* Caps how wide the cards can get; matches the 950px main images on
+     the project pages (.project-main-image). Lower this to shrink them. */
+  max-width: 950px;
   margin: 0 auto;
 }
 
-/* The whole card is a link */
+/* The whole card is a link.
+   Each card sets its own colour in index.html with
+   style="--card-color: ...", plus "--card-text: ..." for a dark title
+   on light colours (white is the default). No border: the colour layer edges the card,
+   and on hover the image runs right to the edge. */
 .project-card {
   position: relative;
   display: block;
   color: inherit;
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
   overflow: hidden;
-  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+  transition: transform 0.25s ease, box-shadow 0.25s;
 }
 
 /* Hover: the card grows a little and the image zooms inside it
    (overflow: hidden above crops the image to the card's edges).
-   Cards are at most ~440px wide (grid max-width 900px), so 1.5% is
-   about 3px per side at most: always less than half the 1rem gap,
+   Cards are at most ~471px wide (grid max-width 950px), so 1.5% is
+   about 3.5px per side at most: less than half the 0.5rem (8px) gap,
    so a card never touches its neighbors. */
 .project-card:hover,
 .project-card:focus-visible {
@@ -376,7 +389,6 @@ section {
 }
 
 .project-card:hover {
-  border-color: #c3c9d2;
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.28);
 }
 
@@ -403,8 +415,9 @@ section {
   background: var(--color-border);
 }
 
-/* Title sits centered on top of the image.
-   An even dark tint over the whole card keeps it readable on light images. */
+/* Title centered on a slightly see-through layer of the card's colour,
+   with the image faintly visible behind. Lower 88% to let more of the
+   image through. */
 .project-body {
   position: absolute;
   inset: 0;
@@ -414,27 +427,23 @@ section {
   justify-content: center;
   padding: 1.25rem;
   text-align: center;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.32);
+  color: var(--card-text, #fff);
+  background: color-mix(in srgb, var(--card-color, var(--color-accent)) 88%, transparent);
   transition: opacity 0.25s ease;
 }
 
-/* Title only shows on hover/keyboard focus. Touch screens can't hover,
-   so they keep the title visible. */
+/* On hover/keyboard focus the colour and title fade out to show the full
+   image. Touch screens can't hover, so they always keep the colour + title. */
 @media (hover: hover) {
-  .project-body {
-    opacity: 0;
-  }
-
   .project-card:hover .project-body,
   .project-card:focus-visible .project-body {
-    opacity: 1;
+    opacity: 0;
   }
 }
 
 .project-body h3 {
   margin-bottom: 0;
-  color: #fff;
+  color: inherit; /* --card-text, from .project-body */
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 800;
   line-height: 1.15;
@@ -444,7 +453,7 @@ section {
 
 .project-body p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.85);
+  opacity: 0.85;
 }
 
 .project-link {
@@ -454,7 +463,15 @@ section {
 /* ---------- Project pages ---------- */
 /* Clear the floating nav, plus some breathing room */
 .project-page {
-  padding-top: calc(var(--nav-height) + 3rem);
+  padding-top: calc(var(--nav-height) + 1rem);
+}
+
+/* Project intro text (title, tagline, description above the main image):
+   narrower than the 950px images, and centered on the page */
+.project-page .container > :is(h1.project-title, .project-tagline, p:not([class])) {
+  max-width: var(--text-width);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Page title: same look as the project card titles (see .project-body h3) */
@@ -475,9 +492,14 @@ section {
   margin: 0.5rem 0 2rem;
 }
 
-/* About page: same title layout as the project pages, centered */
+/* About page: same title layout as the project pages, centered,
+   in the same text column width as the project intros */
 .about-page {
   text-align: center;
+}
+
+.about-page .container {
+  max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
 }
 
 /* "Want to connect with me?" block: extra space above and below */
@@ -526,7 +548,7 @@ section {
   width: 100%;
   max-width: 950px; /* only kicks in on wide screens */
   height: auto;
-  margin: 2.5rem auto 0; /* centered once it's narrower than the column */
+  margin: 6rem auto 0; /* centered once it's narrower than the column */
 }
 
 /* ----- Live site embed (Sunquest) -----
@@ -639,7 +661,7 @@ section {
   width: 100%;
   max-width: 864px;
   aspect-ratio: 3001 / 2290;
-  margin: 2.5rem auto 0;
+  margin: 6rem auto 0;
   overflow: hidden;
 }
 
@@ -833,14 +855,11 @@ section {
   section {
     padding: 3.5rem 0;
   }
+}
 
+/* Project cards: two columns down to 600px wide, then one */
+@media (max-width: 600px) {
   .project-grid {
     grid-template-columns: 1fr;
-  }
-
-  /* Stack the link under the subtitle */
-  .hero-row {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
