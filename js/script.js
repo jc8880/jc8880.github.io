@@ -105,6 +105,43 @@ if (siteNav) {
   siteNav.addEventListener("focusin", reveal);
 }
 
+// ---------- Interests: scroll wave ----------
+// As you scroll past the grid of squares on the About page, each square
+// in turn (top-left to bottom-right) grows and shows its interest, then
+// shrinks back as the next one grows. Lets phone visitors see every
+// interest without hovering, and shows everyone what the squares do.
+// Skipped for visitors who prefer reduced motion (hover/tap still work).
+const interests = document.querySelector(".interests");
+
+if (interests && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const tiles = [...interests.querySelectorAll(".interest")];
+
+  function waveInterests() {
+    const vh = window.innerHeight;
+    const rect = interests.getBoundingClientRect();
+    // 0 when the grid's top is 80% of the way down the screen,
+    // 1 when its bottom is 20% of the way down (widen for a slower wave)
+    const start = vh * 0.8;
+    const end = vh * 0.2 - rect.height;
+    const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1);
+
+    // Which square is "on": runs from just before the first to just after
+    // the last, so none are expanded before or after the wave
+    const position = progress * (tiles.length + 1) - 1;
+
+    tiles.forEach((tile, i) => {
+      // 1 for the current square, fading to 0 one square either side
+      const amount = Math.max(1 - Math.abs(position - i), 0);
+      tile.style.setProperty("--expand", amount.toFixed(3));
+      tile.style.zIndex = amount > 0 ? 1 : ""; // expanded square sits on top
+    });
+  }
+
+  waveInterests();
+  window.addEventListener("scroll", waveInterests, { passive: true });
+  window.addEventListener("resize", waveInterests);
+}
+
 // ---------- Live site embed ----------
 // A button with aria-controls="<panel id>" opens/closes a hidden panel
 // holding a live site. The site only starts loading the first time the

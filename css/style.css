@@ -81,7 +81,7 @@
   --font-name: "DM Serif Text", Georgia, serif;
 
   --max-width: 1100px;
-  --text-width: 640px; /* text column: hero, project intros, About page */
+  --text-width: 605px; /* text column: hero, project intros, About page */
   --nav-height: 88px; /* space reserved for the floating nav */
   --radius: 8px;
 }
@@ -306,10 +306,13 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* ---------- 5. Hero ---------- */
+/* Laid out exactly like the top of the About page (same classes:
+   .project-title, .project-tagline, then a short line), centered. The
+   short text's second line is the "Explore my work below" link. */
 .hero {
-  /* Short intro so the top of the work grid shows on first load */
-  padding-top: calc(var(--nav-height) + 0.5rem);
+  padding-top: calc(var(--nav-height) + 1rem); /* same as .project-page */
   padding-bottom: 1rem;
+  text-align: center;
   /* Stays pinned in place while the sections below scroll up over it */
   position: sticky;
   top: 0;
@@ -323,38 +326,15 @@ body.menu-open .site-nav.nav-under {
   background: var(--color-bg);
 }
 
-/* Same centered text column as the project intros and About page */
+/* Same centered text column as the About page */
 .hero .container {
   max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
 }
 
-.hero-greeting {
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-/* The intro line is the page's main heading (h1) */
-.hero-subtitle {
-  max-width: 600px;
-  color: #000;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 300;
-  line-height: 1.3;
-  margin-bottom: 0;
-}
-
-/* Intro text and the "Explore my work" link below it, both centered */
-.hero-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  text-align: center;
-}
-
+/* "Explore my work below": the second line of the short text, same size,
+   in black (instead of the default purple link colour) */
 .hero-link {
   color: #000;
-  font-size: 0.875rem;
   white-space: nowrap;
   transition: color 0.2s;
 }
@@ -519,14 +499,11 @@ body.menu-open .site-nav.nav-under {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
-  margin: 0.5rem 0 2rem;
+  margin: 1px 0 1rem; /* small gap to the heading above; gap to the short description below */
 }
 
-/* About page: same title layout as the project pages, centered,
-   in the same text column width as the project intros */
-.about-page {
-  text-align: center;
-}
+/* About page: the intro is laid out like the project pages (left-aligned,
+   in the same text column); the "Want to connect" block stays centered */
 
 .about-page .container {
   max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
@@ -535,6 +512,95 @@ body.menu-open .site-nav.nav-under {
 /* "Want to connect with me?" block: extra space above and below */
 .about-connect-block {
   margin: 11rem 0 5rem;
+  text-align: center;
+}
+
+/* About page interests: a grid of coloured squares, 3 across and 3 down.
+   Each square sets its colour in about.html with style="--tile-color: ...",
+   plus "--tile-text: ..." for dark text on light colours. */
+.interests {
+  display: grid;
+  grid-template-columns: repeat(3, 50px); /* 3 across; square size */
+  /* Same space between rows and columns; shrinks a little on narrow
+     phones so expanded squares in the side columns stay on screen */
+  gap: clamp(3.5rem, 17vw, 5.5rem);
+  justify-content: center; /* centered on the page */
+  margin-top: 3.5rem; /* space below the title and "(touch to reveal)" */
+}
+
+/* "Some things I love": small heading style, centered above the grid */
+.interests-title {
+  margin-top: 7rem; /* space below the intro */
+  text-align: center;
+}
+
+/* "(touch to reveal)": small grey note under the title */
+.interests-hint {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.interest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1; /* square */
+  padding: 0.1rem;
+  background: var(--tile-color, var(--color-accent));
+  color: var(--tile-text, #fff);
+  text-align: center;
+  font-size: 0.37rem; /* tiny at rest; it's scaled up with the square on hover */
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0; /* tight, so long words like "Environmental" fit */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* Scroll wave: as you scroll past the grid, script.js sets --expand
+     (0 to 1) on each square in turn, top-left to bottom-right, so each
+     one grows and shows its name, then shrinks as the next one grows */
+  position: relative;
+  transform: scale(calc(1 + 1.2 * var(--expand, 0))); /* up to 2.2x */
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, calc(0.35 * var(--expand, 0)));
+}
+
+/* The interest's name is hidden until the square is expanded */
+.interest span {
+  opacity: var(--expand, 0);
+  transition: opacity 0.2s ease;
+}
+
+/* Hover, keyboard focus, or a tap on touch screens: the square grows over
+   its neighbours and shows its name. (Each square has tabindex="0", so a
+   tap focuses it, and tapping elsewhere shrinks it again.) */
+.interest {
+  cursor: pointer;
+  outline: none;
+}
+
+.interest:hover,
+.interest:focus-visible {
+  z-index: 2 !important; /* above the square the scroll wave expanded */
+  transform: scale(2.2);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
+}
+
+.interest:hover span,
+.interest:focus-visible span {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .interest:focus {
+    z-index: 2 !important;
+    transform: scale(2.2);
+    box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
+  }
+
+  .interest:focus span {
+    opacity: 1;
+  }
 }
 
 /* The heading itself: small gap before the contact line */
