@@ -59,6 +59,31 @@ document.querySelectorAll(".link-button[aria-controls]").forEach((button) => {
   });
 });
 
+// ---------- Copy email button ----------
+// Copies the address in data-copy; the button text briefly
+// changes to "Copied!" and then back to its original wording
+document.querySelectorAll(".copy-email[data-copy]").forEach((button) => {
+  const label = button.querySelector(".copy-email-label") || button;
+  const original = label.textContent;
+  let timer;
+
+  button.addEventListener("click", async () => {
+    // Lock the button's width so it doesn't shrink for the shorter text
+    // (exact, unrounded width so the original text still fits afterwards)
+    if (!button.style.width) button.style.width = `${button.getBoundingClientRect().width}px`;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      label.textContent = "Copied!";
+    } catch {
+      label.textContent = "Couldn't copy";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      label.textContent = original;
+    }, 1000); // how long "Copied!" shows, in milliseconds
+  });
+});
+
 // ---------- Footer year ----------
 // Keeps the copyright year current automatically
 document.getElementById("year").textContent = new Date().getFullYear();

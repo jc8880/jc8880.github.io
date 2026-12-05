@@ -469,6 +469,35 @@ section {
   color: var(--color-accent);
 }
 
+/* Home page: "Want to connect with me?" block at the bottom.
+   The whole heading + arrow links to about.html#contact. */
+.home-connect {
+  text-align: center;
+  padding: 8rem 0; /* space above (projects) and below (footer) */
+}
+
+.home-connect-link {
+  display: inline-flex; /* heading and arrow side by side */
+  align-items: center;
+  gap: 0.6rem; /* space between text and arrow */
+  color: var(--color-text);
+  transition: opacity 0.2s;
+}
+
+.home-connect-link .about-connect {
+  margin: 0;
+}
+
+.home-connect-link:hover {
+  opacity: 0.7;
+}
+
+.home-connect-arrow {
+  width: 0.9rem; /* arrow size */
+  height: auto;
+  flex-shrink: 0;
+}
+
 /* Large main image on a project page, below the description */
 .project-main-image {
   display: block;
@@ -624,39 +653,42 @@ section {
 /* ---------- 7. Footer ---------- */
 .site-footer {
   padding: 1rem 0;
-  border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: 0.875rem;
 }
 
+/* Just the copyright line, centered */
 .footer-content {
-  /* Three columns: email | icons (centered) | copyright */
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 0.5rem 1rem;
+  text-align: center;
 }
 
-.footer-content > p {
-  order: 3;
-  justify-self: end;
+/* Small "copy email" button beside the email on the About page */
+.copy-email {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-bg); /* white */
+  color: var(--color-accent); /* purple text */
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap; /* always one line */
+  vertical-align: middle;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 
-.footer-social {
-  order: 2;
+.copy-email:hover {
+  opacity: 0.85;
+}
+
+/* Social icons on the About page, under the contact line */
+.about-social {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 1rem;
-}
-
-.footer-email {
-  order: 1;
-  justify-self: start;
-  color: var(--color-text);
-}
-
-.footer-email:hover {
-  color: var(--color-muted);
+  margin-top: 1.25rem;
 }
 
 /* Social icons */
@@ -764,16 +796,5 @@ section {
   .hero-row {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .footer-content {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .footer-email,
-  .footer-content > p {
-    justify-self: center;
   }
 }
