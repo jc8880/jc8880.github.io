@@ -157,37 +157,68 @@ section {
 }
 
 /* ---------- 4. Navigation ---------- */
-/* Floating nav: the name on the left, then the centered box of links.
-   Solid backgrounds and square corners throughout. */
+/* Floating nav: the name, then the links, centered together.
+   The links are plain text, with no box around them. */
 .site-nav {
   position: fixed;
-  top: clamp(12px, 2vh, 22px);
-  left: 50%;
-  transform: translateX(-50%);
+  --nav-top: clamp(8px, 1.25vh, 12px);
+  top: var(--nav-top);
+  /* Centered with auto margins instead of translateX(-50%), which can
+     land on a half pixel and look blurry once the nav is animated */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: max-content;
   z-index: 100;
   view-transition-name: site-nav; /* stays steady during page transitions */
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: top 0.3s ease;
+}
+
+/* See-through white bar across the full width of the screen, behind
+   the name and links. It runs from the very top of the screen to a
+   little below the link box, and slides away with the nav. */
+.site-nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--nav-top));
+  bottom: -8px;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Slid up out of view while scrolling down (added by script.js).
+   Animates `top` rather than translate/opacity: those make the browser
+   draw the nav as a flattened layer, so the text looks blurry until
+   the animation ends. -150px clears the nav and its shadow. */
+.site-nav.nav-hidden {
+  top: -150px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
 }
 
 .nav-links {
   display: flex;
   align-items: center;
   padding: 0;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 18px 46px -18px rgba(0, 0, 0, 0.28);
 }
 
-/* Name / home link — plain text, no box.
-   Taken out of the flow and hung off the nav's left edge,
-   so only the link box is centered on the page. */
+/* Name / home link — plain text, no box. Sits beside the links,
+   and the name + links are centered together as one group. */
 .site-nav-name {
-  position: absolute;
-  right: 100%;
-  margin-right: 10px;
   padding: 0 6px;
   font-family: var(--font-name);
   font-size: 1.35rem;
@@ -203,26 +234,18 @@ section {
   align-items: center;
   min-height: 37px;
   padding: 0 13px;
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1;
   text-transform: lowercase;
   letter-spacing: -0.01em;
   color: var(--color-muted);
-  transition: color 0.28s ease, background-color 0.28s ease;
+  transition: color 0.28s ease;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
   color: var(--color-text);
-}
-
-.nav-link:hover {
-  background: #f9fafb;
-}
-
-.nav-link.is-active {
-  background: #f3f4f6;
 }
 
 .nav-links a:focus-visible {
@@ -238,10 +261,9 @@ section {
   gap: 4px;
   width: 39px;
   height: 39px;
-  padding: 0 11px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 18px 46px -18px rgba(0, 0, 0, 0.28);
+  padding: 0 11px; /* keeps a 39px tap area around the lines */
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
@@ -702,30 +724,40 @@ section {
   width: auto;
 }
 
+/* Brand glyphs fill less of their SVG box than the file icon,
+   so scale them up slightly to match visually */
+.footer-icon--brand img {
+  height: 19.5px;
+}
+
+/* Larger icons on the About page, keeping the same brand/file ratio */
+.about-social .footer-icon img {
+  height: 22px;
+}
+
+.about-social .footer-icon--brand img {
+  height: 24px;
+}
+
+/* Icon with a visible text label beside it (e.g. Resume) */
+.footer-icon--labeled {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-icon--labeled span {
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
 .footer-icon:hover {
   opacity: 0.6;
 }
 
 /* ---------- 8. Responsive (mobile) ---------- */
-/* Medium screens: the link box stays centered, and the name
-   moves to the far left edge of the page */
-@media (max-width: 768px) {
-  .site-nav {
-    left: 0;
-    right: 0;
-    transform: none;
-    width: auto;
-    justify-content: center;
-  }
-
-  .site-nav-name {
-    left: 1.5rem;
-    right: auto;
-    margin: 0;
-    padding: 0;
-  }
-}
-
 /* Narrow screens: the name + link box no longer fit side by side,
    so the name moves to the left edge and the links go into a menu */
 @media (max-width: 480px) {
@@ -743,8 +775,23 @@ section {
     padding: 0;
   }
 
+  /* The button's box (what highlights when it's tapped or focused) fills
+     the full height of the nav's background bar, and is square. Negative
+     margins let it overlap the bar's padding without making the nav
+     taller, and push it out to the bar's right edge. */
   .nav-toggle {
+    /* Bar height: from the top of the screen (--nav-top above the nav)
+       to 8px below it (see .site-nav::before) */
+    --toggle-size: calc(var(--nav-top) + 39px + 8px);
     display: flex;
+    width: var(--toggle-size);
+    height: var(--toggle-size);
+    padding: 0 calc((var(--toggle-size) - 17px) / 2); /* lines stay 17px wide */
+    margin: calc(-1 * var(--nav-top)) -1.5rem -8px 0;
+  }
+
+  .nav-toggle:focus-visible {
+    outline-offset: -2px; /* keep the focus ring inside the bar */
   }
 
   /* Full-screen menu: hidden until the button adds .open.
@@ -756,11 +803,10 @@ section {
     inset: 0;
     z-index: -1;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start; /* links start near the top, under the nav */
     align-items: stretch;
-    padding: 5rem 0 3rem;
-    border: none;
-    box-shadow: none;
+    padding: 6rem 0 3rem;
+    background: var(--color-bg);
   }
 
   .nav-links.open {

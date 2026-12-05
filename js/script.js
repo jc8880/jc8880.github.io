@@ -34,6 +34,49 @@ if (navToggle && navLinks) {
   });
 }
 
+// ---------- Hide nav on scroll down ----------
+// The nav slides away when scrolling down and comes back when
+// scrolling up. It always shows near the top of the page, while
+// the mobile menu is open, and when it gets keyboard focus.
+const siteNav = document.querySelector(".site-nav");
+
+if (siteNav) {
+  const topZone = 80; // px from the top where the nav always shows
+  const minDelta = 6; // ignore tiny scroll jitters
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function updateNav() {
+    const y = window.scrollY;
+    const delta = y - lastY;
+    const menuOpen = document.body.classList.contains("menu-open");
+
+    if (y <= topZone || menuOpen) {
+      siteNav.classList.remove("nav-hidden");
+    } else if (Math.abs(delta) >= minDelta) {
+      siteNav.classList.toggle("nav-hidden", delta > 0);
+    } else {
+      ticking = false;
+      return; // too small to count; keep lastY so small moves add up
+    }
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateNav);
+      }
+    },
+    { passive: true }
+  );
+
+  siteNav.addEventListener("focusin", () => siteNav.classList.remove("nav-hidden"));
+}
+
 // ---------- Live site embed ----------
 // A button with aria-controls="<panel id>" opens/closes a hidden panel
 // holding a live site. The site only starts loading the first time the

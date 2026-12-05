@@ -17,3 +17,4 @@ Save files, then run these commands in the terminal:
 ## Other Notes
 
 - Claude Bash does not work with rewind feature. Specify if experimenting
+- Social media icons from fontawesome.com
