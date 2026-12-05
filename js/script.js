@@ -34,47 +34,75 @@ if (navToggle && navLinks) {
   });
 }
 
-// ---------- Hide nav on scroll down ----------
-// The nav slides away when scrolling down and comes back when
-// scrolling up. It always shows near the top of the page, while
-// the mobile menu is open, and when it gets keyboard focus.
+// ---------- Hide nav on scroll ----------
+// Scrolling down moves the nav up by the same amount the page moves,
+// until it's out of view; scrolling back up slides it straight back in.
+//
+// Home page: the nav instead behaves like the hero. It stays put and the
+// sections below slide up over it (it sits beneath them, class
+// "nav-under"). Scrolling up slides it back in on top, and once you're
+// back at the very top it goes beneath the sections again.
 const siteNav = document.querySelector(".site-nav");
 
 if (siteNav) {
-  const topZone = 80; // px from the top where the nav always shows
-  const minDelta = 6; // ignore tiny scroll jitters
-  let lastY = window.scrollY;
-  let ticking = false;
+  const revealAfter = 6; // px of upward scroll before it comes back (ignores jitter)
+  const coverSection = document.querySelector(".hero ~ section"); // home page only
+  let lastY = Math.max(0, window.scrollY);
+  let offset = 0; // how far the nav is pushed up, in px
+  let upDistance = 0;
 
-  function updateNav() {
-    const y = window.scrollY;
-    const delta = y - lastY;
-    const menuOpen = document.body.classList.contains("menu-open");
+  // Far enough to clear the nav, its background bar and the gap above it
+  const hideDistance = () => siteNav.offsetHeight + 30;
+  const isUnder = () => siteNav.classList.contains("nav-under");
+  const setUnder = (under) => siteNav.classList.toggle("nav-under", under);
 
-    if (y <= topZone || menuOpen) {
-      siteNav.classList.remove("nav-hidden");
-    } else if (Math.abs(delta) >= minDelta) {
-      siteNav.classList.toggle("nav-hidden", delta > 0);
-    } else {
-      ticking = false;
-      return; // too small to count; keep lastY so small moves add up
-    }
-    lastY = y;
-    ticking = false;
+  function setOffset(value, animate) {
+    offset = value;
+    siteNav.classList.toggle("nav-reveal", animate); // slide only when coming back
+    siteNav.style.setProperty("--nav-offset", `${value}px`);
   }
+
+  // Bring the nav back on top. If the section below is already covering
+  // it, slide it down from above the screen; otherwise it's in view, so
+  // it just stays where it is.
+  function reveal() {
+    if (isUnder()) {
+      const covered =
+        coverSection.getBoundingClientRect().top < siteNav.getBoundingClientRect().bottom;
+      if (covered) {
+        setOffset(hideDistance(), false); // jump out of view...
+        void siteNav.offsetHeight; // ...apply that position...
+      }
+      setUnder(false);
+    }
+    setOffset(0, true); // ...then slide down into place
+  }
+
+  if (coverSection && lastY === 0) setUnder(true);
 
   window.addEventListener(
     "scroll",
     () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateNav);
+      const y = Math.max(0, window.scrollY); // ignore overscroll bounce
+      const delta = y - lastY;
+      lastY = y;
+
+      if (coverSection && y === 0) {
+        // Home page, back at the top: beneath the sections again
+        setUnder(true);
+        if (offset) setOffset(0, false); // (leaves a slide-in that's still running alone)
+      } else if (delta > 0) {
+        upDistance = 0;
+        // Beneath the sections it just stays put; otherwise it moves up 1:1
+        if (!isUnder()) setOffset(Math.min(offset + delta, hideDistance()), false);
+      } else if (delta < 0 && (upDistance -= delta) >= revealAfter) {
+        if (isUnder() || offset > 0) reveal();
       }
     },
     { passive: true }
   );
 
-  siteNav.addEventListener("focusin", () => siteNav.classList.remove("nav-hidden"));
+  siteNav.addEventListener("focusin", reveal);
 }
 
 // ---------- Live site embed ----------

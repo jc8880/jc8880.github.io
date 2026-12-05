@@ -163,7 +163,9 @@ section {
 .site-nav {
   position: fixed;
   --nav-top: clamp(8px, 1.25vh, 12px);
-  top: var(--nav-top);
+  /* --nav-offset is set by script.js: how far scrolling down has
+     pushed the nav up (it moves 1:1 with the page until hidden) */
+  top: calc(var(--nav-top) - var(--nav-offset, 0px));
   /* Centered with auto margins instead of translateX(-50%), which can
      land on a half pixel and look blurry once the nav is animated */
   left: 0;
@@ -175,7 +177,6 @@ section {
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: top 0.3s ease;
 }
 
 /* See-through white bar across the full width of the screen, behind
@@ -196,17 +197,28 @@ section {
   pointer-events: none;
 }
 
-/* Slid up out of view while scrolling down (added by script.js).
+/* Home page: beneath the sections that slide over the hero (z-index 2),
+   so they cover the nav too as you scroll down, but still above the
+   hero itself so the links stay clickable (class added by script.js) */
+.site-nav.nav-under {
+  z-index: 1;
+}
+
+/* The open mobile menu always sits on top of everything */
+body.menu-open .site-nav.nav-under {
+  z-index: 100;
+}
+
+/* Slides back in when scrolling up (class added by script.js).
    Animates `top` rather than translate/opacity: those make the browser
    draw the nav as a flattened layer, so the text looks blurry until
-   the animation ends. -150px clears the nav and its shadow. */
-.site-nav.nav-hidden {
-  top: -150px;
-  pointer-events: none;
+   the animation ends. */
+.site-nav.nav-reveal {
+  transition: top 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav {
+  .site-nav.nav-reveal {
     transition: none;
   }
 }
@@ -298,6 +310,17 @@ section {
   /* Short intro so the top of the work grid shows on first load */
   padding-top: calc(var(--nav-height) + 0.5rem);
   padding-bottom: 1rem;
+  /* Stays pinned in place while the sections below scroll up over it */
+  position: sticky;
+  top: 0;
+}
+
+/* Sections after the hero sit on top of it with a solid background,
+   so they slide over and cover it as you scroll */
+.hero ~ section {
+  position: relative;
+  z-index: 2; /* above the nav while it's beneath them (.nav-under, 1) */
+  background: var(--color-bg);
 }
 
 /* Same centered text column as the project intros and About page */
@@ -313,27 +336,24 @@ section {
 /* The intro line is the page's main heading (h1) */
 .hero-subtitle {
   max-width: 600px;
-  color: var(--color-muted);
+  color: #000;
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.3;
   margin-bottom: 0;
 }
 
-/* Intro text, then the "Explore my work" link centered below it */
+/* Intro text and the "Explore my work" link below it, both centered */
 .hero-row {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.5rem;
-}
-
-.hero-row .hero-link {
-  align-self: center;
+  text-align: center;
 }
 
 .hero-link {
-  color: var(--color-text);
+  color: #000;
   font-size: 0.875rem;
   white-space: nowrap;
   transition: color 0.2s;
@@ -358,9 +378,9 @@ section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-  /* Caps how wide the cards can get; matches the 950px main images on
-     the project pages (.project-main-image). Lower this to shrink them. */
-  max-width: 950px;
+  /* Caps how wide the cards can get; matches the main images on the
+     project pages (.project-main-image). Change both together. */
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -377,10 +397,20 @@ section {
   transition: transform 0.25s ease, box-shadow 0.25s;
 }
 
+/* With an odd number of projects, the last card sits alone on its row:
+   center it at the same width as the others (two-column layout only) */
+@media (min-width: 601px) {
+  .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.25rem); /* one column: half the grid minus half the 0.5rem gap */
+  }
+}
+
 /* Hover: the card grows a little and the image zooms inside it
    (overflow: hidden above crops the image to the card's edges).
-   Cards are at most ~471px wide (grid max-width 950px), so 1.5% is
-   about 3.5px per side at most: less than half the 0.5rem (8px) gap,
+   Cards are at most ~496px wide (grid max-width 1000px), so 1.5% is
+   about 3.7px per side at most: less than half the 0.5rem (8px) gap,
    so a card never touches its neighbors. */
 .project-card:hover,
 .project-card:focus-visible {
@@ -467,7 +497,7 @@ section {
 }
 
 /* Project intro text (title, tagline, description above the main image):
-   narrower than the 950px images, and centered on the page */
+   narrower than the images, and centered on the page */
 .project-page .container > :is(h1.project-title, .project-tagline, p:not([class])) {
   max-width: var(--text-width);
   margin-left: auto;
@@ -504,7 +534,7 @@ section {
 
 /* "Want to connect with me?" block: extra space above and below */
 .about-connect-block {
-  margin: 6.5rem 0 5rem;
+  margin: 11rem 0 5rem;
 }
 
 /* The heading itself: small gap before the contact line */
@@ -517,7 +547,7 @@ section {
    The whole heading + arrow links to about.html#contact. */
 .home-connect {
   text-align: center;
-  padding: 8rem 0; /* space above (projects) and below (footer) */
+  padding: 8rem 0 12rem; /* space above (projects) and below (footer) */
 }
 
 .home-connect-link {
@@ -530,6 +560,7 @@ section {
 
 .home-connect-link .about-connect {
   margin: 0;
+  color: #000; /* black here, instead of the purple used on the About page */
 }
 
 .home-connect-link:hover {
@@ -540,13 +571,14 @@ section {
   width: 0.9rem; /* arrow size */
   height: auto;
   flex-shrink: 0;
+  filter: brightness(0); /* turns the purple arrow.svg black */
 }
 
 /* Large main image on a project page, below the description */
 .project-main-image {
   display: block;
   width: 100%;
-  max-width: 950px; /* only kicks in on wide screens */
+  max-width: 1000px; /* only kicks in on wide screens; matches the home page card grid */
   height: auto;
   margin: 6rem auto 0; /* centered once it's narrower than the column */
 }
@@ -593,13 +625,31 @@ section {
 }
 
 /* The button inside takes on the heading's look (buttons don't
-   inherit text-transform or letter-spacing on their own), in the
-   accent purple */
+   inherit text-transform or letter-spacing on their own), in black */
 .embed-open-heading .link-button {
   text-transform: none; /* was "inherit" (all caps, like the title) */
   letter-spacing: inherit;
   line-height: inherit;
-  color: var(--color-accent);
+  color: #000;
+}
+
+/* Both development site links (the button above and "Open the development
+   site in a new tab") are black with black arrows, like the Work page's
+   contact link, and fade a little on hover */
+.embed-open-heading .link-button,
+.site-embed-panel .project-caption a {
+  color: #000;
+  transition: opacity 0.2s;
+}
+
+.embed-open-heading .link-button:hover,
+.site-embed-panel .project-caption a:hover {
+  opacity: 0.7;
+}
+
+.embed-open-heading .link-arrow,
+.site-embed-panel .project-caption .link-arrow {
+  filter: brightness(0); /* turns the purple arrow.svg black */
 }
 
 /* "Explore the live site": a button styled like a link */
