@@ -515,6 +515,48 @@ body.menu-open .site-nav.nav-under {
   max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
 }
 
+/* Intro text with a small photo beside it;
+   stacks (photo on top) on narrow screens */
+.about-feature {
+  display: flex;
+  align-items: flex-start; /* text lines up with the top of the photo */
+  gap: 1.5rem;
+  max-width: var(--text-width);
+  margin: 0 auto;
+}
+
+.about-feature img {
+  flex: 0 0 170px;
+  width: 170px;
+  height: auto;
+  display: block;
+}
+
+.about-feature p {
+  margin: 0;
+}
+
+.about-feature-text {
+  flex: 1;
+}
+
+/* Space between the intro's paragraphs */
+.about-feature p + p {
+  margin-top: 1em;
+}
+
+@media (max-width: 600px) {
+  .about-feature {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-feature img {
+    flex-basis: auto;
+    width: 170px;
+  }
+}
+
 /* "Want to connect with me?" block: extra space above and below */
 .about-connect-block {
   margin: 14rem 0 8rem;
@@ -648,14 +690,15 @@ body.menu-open .site-nav.nav-under {
 
 /* "Thanks for browsing!": small heading under the photo collage */
 .about-thanks {
-  margin-top: 4rem;
+  margin-top: 2rem;
   text-align: center;
+  color: var(--color-accent); /* purple */
 }
 
 /* The heading itself: small gap before the contact line */
 .about-connect {
   margin: 0 0 0.5rem;
-  color: var(--color-accent);
+  color: #000;
 }
 
 /* Home page: "Want to connect with me?" block at the bottom.
@@ -675,7 +718,6 @@ body.menu-open .site-nav.nav-under {
 
 .home-connect-link .about-connect {
   margin: 0;
-  color: #000; /* black here, instead of the purple used on the About page */
 }
 
 .home-connect-link:hover {
