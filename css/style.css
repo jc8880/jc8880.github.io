@@ -331,12 +331,18 @@ body.menu-open .site-nav.nav-under {
   max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
 }
 
-/* "Explore my work below": the second line of the short text, same size,
-   in black (instead of the default purple link colour) */
+/* Link at the end of an intro's short text, same size, in black (instead
+   of the default purple link colour): "Explore my work below" on the home
+   page, "Contact Me" on the About page */
 .hero-link {
   color: #000;
   white-space: nowrap;
   transition: color 0.2s;
+}
+
+/* "Contact Me" on the About page: in the accent purple */
+.about-page .hero-link {
+  color: var(--color-accent);
 }
 
 .hero-link:hover {
@@ -511,7 +517,7 @@ body.menu-open .site-nav.nav-under {
 
 /* "Want to connect with me?" block: extra space above and below */
 .about-connect-block {
-  margin: 11rem 0 5rem;
+  margin: 14rem 0 8rem;
   text-align: center;
 }
 
@@ -601,6 +607,36 @@ body.menu-open .site-nav.nav-under {
   .interest:focus span {
     opacity: 1;
   }
+}
+
+/* About page photo collage: photos keep their own shapes and stack in
+   columns (3 on desktop, 2 on phones). It's wider than the text column,
+   up to the width of the project images, and centred on the page. */
+.about-collage {
+  column-count: 3;
+  column-gap: 0.5rem;
+  width: min(1000px, calc(100vw - 3rem));
+  margin: 9rem 0 0 50%;
+  transform: translateX(-50%);
+}
+
+.about-collage img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  break-inside: avoid;
+}
+
+@media (max-width: 600px) {
+  .about-collage {
+    column-count: 2;
+  }
+}
+
+/* "Thanks for browsing!": small heading under the photo collage */
+.about-thanks {
+  margin-top: 4rem;
+  text-align: center;
 }
 
 /* The heading itself: small gap before the contact line */
