@@ -572,7 +572,7 @@ body.menu-open .site-nav.nav-under {
      (0 to 1) on each square in turn, top-left to bottom-right, so each
      one grows and shows its name, then shrinks as the next one grows */
   position: relative;
-  transform: scale(calc(1 + 1.2 * var(--expand, 0))); /* up to 2.2x */
+  transform: scale(calc(1 + 0.8 * var(--expand, 0))); /* up to 1.8x (2.2x when hovered or opened) */
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, calc(0.35 * var(--expand, 0)));
 }
 
@@ -582,34 +582,42 @@ body.menu-open .site-nav.nav-under {
   transition: opacity 0.2s ease;
 }
 
-/* Hover, keyboard focus, or a tap on touch screens: the square grows over
-   its neighbours and shows its name. (Each square has tabindex="0", so a
-   tap focuses it, and tapping elsewhere shrinks it again.) */
+/* Tapping or clicking a square opens it (class "is-open", set in
+   script.js) and it stays open, so visitors can open as many as they like;
+   tapping it again closes it. Hovering with a mouse or tabbing to a square
+   also grows it while the pointer or focus is on it. */
 .interest {
   cursor: pointer;
   outline: none;
 }
 
-.interest:hover,
-.interest:focus-visible {
+.interest.is-open {
   z-index: 2 !important; /* above the square the scroll wave expanded */
   transform: scale(2.2);
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
 }
 
-.interest:hover span,
+.interest:focus-visible {
+  z-index: 3 !important; /* above open squares too */
+  transform: scale(2.2);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
+}
+
+.interest.is-open span,
 .interest:focus-visible span {
   opacity: 1;
 }
 
-@media (hover: none) {
-  .interest:focus {
-    z-index: 2 !important;
+/* Mouse hover only: on touch screens a tapped square would otherwise
+   count as "hovered" and couldn't be closed */
+@media (hover: hover) {
+  .interest:hover {
+    z-index: 3 !important;
     transform: scale(2.2);
     box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
   }
 
-  .interest:focus span {
+  .interest:hover span {
     opacity: 1;
   }
 }

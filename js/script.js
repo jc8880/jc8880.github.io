@@ -157,6 +157,23 @@ if (interests && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   window.addEventListener("resize", waveInterests);
 }
 
+// ---------- Interests: open squares ----------
+// Tapping or clicking a square opens it, and it stays open while others
+// are opened too; tapping it again closes it. Enter or Space does the
+// same for keyboard users.
+if (interests) {
+  interests.querySelectorAll(".interest").forEach((tile) => {
+    const toggle = () => tile.classList.toggle("is-open");
+    tile.addEventListener("click", toggle);
+    tile.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); // Space would otherwise scroll the page
+        toggle();
+      }
+    });
+  });
+}
+
 // ---------- Links to a section lower down ----------
 // Arriving from a link like about.html#contact, the browser jumps to the
 // section straight away, but photos above it may still be loading, and
