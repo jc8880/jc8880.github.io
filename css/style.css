@@ -315,7 +315,6 @@ body.menu-open .site-nav.nav-under {
   position: sticky;
   top: 0;
 }
-
 /* Sections after the hero sit on top of it with a solid background,
    so they slide over and cover it as you scroll */
 .hero ~ section {
@@ -957,6 +956,14 @@ body.menu-open .site-nav.nav-under {
   padding: 1rem 0;
   color: var(--color-muted);
   font-size: 0.875rem;
+  /* Solid white and above the home page's sticky hero (like the sections
+     after it), so the hero never shows through at the bottom of the page */
+  position: relative;
+  z-index: 2;
+  background: var(--color-bg);
+  /* Paints white below the footer too, covering the extra space that
+     appears when you scroll past the bottom on phones (overscroll bounce) */
+  box-shadow: 0 100vh 0 100vh var(--color-bg);
 }
 
 /* Just the copyright line, centered */

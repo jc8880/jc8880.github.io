@@ -119,7 +119,6 @@ if (siteNav) {
 
   siteNav.addEventListener("focusin", reveal);
 }
-
 // ---------- Interests: scroll wave ----------
 // As you scroll past the grid of squares on the About page, each square
 // in turn (top-left to bottom-right) grows and shows its interest, then
