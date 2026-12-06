@@ -34,6 +34,17 @@ if (navToggle && navLinks) {
   });
 }
 
+// ---------- Arriving at a linked section ----------
+// True when the page was opened at a section, e.g. about.html#contact.
+// Until the visitor scrolls, taps, clicks or presses a key, any scrolling
+// is the browser jumping to that section, not the visitor.
+const arrivedAtSection = location.hash.length > 1;
+let visitorActed = false;
+
+["pointerdown", "wheel", "touchstart", "keydown"].forEach((type) =>
+  window.addEventListener(type, () => (visitorActed = true), { once: true, passive: true })
+);
+
 // ---------- Hide nav on scroll ----------
 // Scrolling down moves the nav up by the same amount the page moves,
 // until it's out of view; scrolling back up slides it straight back in.
@@ -87,7 +98,11 @@ if (siteNav) {
       const delta = y - lastY;
       lastY = y;
 
-      if (coverSection && y === 0) {
+      if (arrivedAtSection && !visitorActed) {
+        // Jumping to a linked section on arrival: keep the nav in view
+        setUnder(Boolean(coverSection) && y === 0);
+        if (offset) setOffset(0, false);
+      } else if (coverSection && y === 0) {
         // Home page, back at the top: beneath the sections again
         setUnder(true);
         if (offset) setOffset(0, false); // (leaves a slide-in that's still running alone)
@@ -140,6 +155,19 @@ if (interests && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   waveInterests();
   window.addEventListener("scroll", waveInterests, { passive: true });
   window.addEventListener("resize", waveInterests);
+}
+
+// ---------- Links to a section lower down ----------
+// Arriving from a link like about.html#contact, the browser jumps to the
+// section straight away, but photos above it may still be loading, and
+// as they appear they push the section further down. Once everything
+// has loaded, jump to it again (unless the visitor has started scrolling).
+const linkedSection = arrivedAtSection && document.getElementById(location.hash.slice(1));
+
+if (linkedSection) {
+  window.addEventListener("load", () => {
+    if (!visitorActed) linkedSection.scrollIntoView({ behavior: "instant" });
+  });
 }
 
 // ---------- Live site embed ----------
