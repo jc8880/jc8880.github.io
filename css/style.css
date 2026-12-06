@@ -246,11 +246,10 @@ body.menu-open .site-nav.nav-under {
   display: inline-flex;
   align-items: center;
   min-height: 37px;
-  padding: 0 13px;
+  padding: 0 16px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1;
-  text-transform: lowercase;
   letter-spacing: -0.01em;
   color: var(--color-muted);
   transition: color 0.28s ease;
@@ -430,7 +429,7 @@ body.menu-open .site-nav.nav-under {
 .project-image {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   object-fit: cover;
   background: var(--color-border);
 }
@@ -582,27 +581,81 @@ body.menu-open .site-nav.nav-under {
    Each square sets its colour in about.html with style="--tile-color: ...",
    plus "--tile-text: ..." for dark text on light colours. */
 .interests {
+  --tile: 50px; /* square size (shrinks on narrow desktop windows, below) */
   display: grid;
-  grid-template-columns: repeat(3, 50px); /* 3 across; square size */
+  grid-template-columns: repeat(3, var(--tile)); /* 3 across */
   /* Same space between rows and columns; shrinks a little on narrow
      phones so expanded squares in the side columns stay on screen */
-  gap: clamp(3.5rem, 17vw, 5.5rem);
-  justify-content: center; /* centered on the page */
-  margin-top: 3.5rem; /* space below the title and "(touch to reveal)" */
+  gap: clamp(2rem, 16vw, 4.75rem);
+  justify-content: center;
+  flex: none; /* keeps its full width beside the title */
+  margin: 0;
 }
 
-/* "Some things I love": small heading style, centered above the grid */
+/* Title on the left and grid on the right, side by side like the
+   intro above; stacks (title on top, centred) on narrow screens */
+.interests-feature {
+  display: flex;
+  align-items: center; /* title lines up with the middle of the grid */
+  justify-content: space-between;
+  gap: 3rem; /* leaves room for left-column squares when they grow */
+  max-width: var(--text-width);
+  margin: 9rem auto 0; /* space below the intro */
+}
+
+/* "Some things I love": same large style as the tagline under the
+   page title (.project-tagline), beside the grid */
 .interests-title {
-  margin-top: 7rem; /* space below the intro */
-  text-align: center;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* "(touch to reveal)": small grey note under the title */
 .interests-hint {
   margin: 0.25rem 0 0;
-  text-align: center;
+  text-align: left;
   font-size: 0.8rem;
   color: var(--color-muted);
+}
+
+/* Narrow desktop windows: the page's side margin gets too thin for the
+   right-hand squares when they grow (they'd poke past the screen and
+   cause sideways scrolling), so the squares and their text shrink
+   steadily with the window below ~850px wide (about 40px at 680px) */
+@media (min-width: 601px) {
+  .interests {
+    --tile: min(50px, 5.9vw);
+    /* Keeps the right-hand squares inside the text column even when
+       grown to 2.2x (each side then sticks out 0.6 of a square), so
+       there's always the page's normal side margin beside them */
+    margin-right: calc(var(--tile) * 0.6);
+  }
+}
+
+@media (max-width: 600px) {
+  /* Phones under ~415px wide: squares, their text and the gaps
+     between them all shrink with the screen, so grown squares in the
+     side columns keep the page's normal side margin */
+  .interests {
+    --tile: min(50px, 12vw);
+  }
+
+  .interests-feature {
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem; /* space between the title and the grid */
+    margin-top: 7rem;
+  }
+
+  .interests-title,
+  .interests-hint {
+    text-align: center;
+  }
 }
 
 .interest {
@@ -614,7 +667,9 @@ body.menu-open .site-nav.nav-under {
   background: var(--tile-color, var(--color-accent));
   color: var(--tile-text, #fff);
   text-align: center;
-  font-size: 0.37rem; /* tiny at rest; it's scaled up with the square on hover */
+  /* Tiny at rest; it's scaled up with the square on hover. Sized from
+     the square (5.9px on a 50px square) so it shrinks along with it */
+  font-size: calc(var(--tile) * 0.118);
   font-weight: 800;
   line-height: 1.15;
   text-transform: uppercase;
@@ -722,8 +777,52 @@ body.menu-open .site-nav.nav-under {
 .about-collage img {
   display: block;
   width: 100%;
-  margin-bottom: 0.5rem;
+}
+
+/* Each photo plus its label */
+.about-photo {
+  position: relative; /* the label sits in its bottom-left corner */
+  margin: 0 0 0.5rem;
   break-inside: avoid;
+}
+
+/* Label in the photo's bottom-left corner, hidden until the photo is
+   hovered (mouse) or tapped (phones; .show-label is added by script.js) */
+.about-photo-label {
+  position: absolute;
+  z-index: 2; /* above the pin and stars (z-index 1) */
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.75); /* slightly see-through white */
+  color: var(--color-text); /* the site's charcoal, same as body text */
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.about-photo.show-label .about-photo-label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .about-photo:hover .about-photo-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo-label {
+    transform: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -742,6 +841,32 @@ body.menu-open .site-nav.nav-under {
     bottom: -40px;
     right: 8px;
     width: 90px;
+  }
+}
+
+/* About page: each section starts invisible and a little higher up,
+   then drifts down into place and fades in as it scrolls into view
+   (.is-visible is added by script.js). Uses the `translate` property, not
+   `transform`, so it doesn't clash with the collage's centring transform.
+   Only applies when JavaScript is on (the "js" class set in about.html),
+   so the page still shows everything without it. */
+.js .reveal {
+  opacity: 0;
+  translate: 0 -20px;
+  transition:
+    opacity 0.9s ease,
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
+  transition-delay: var(--reveal-delay, 0s); /* staggers sections that appear together */
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    translate: none; /* fade only, no movement */
   }
 }
 

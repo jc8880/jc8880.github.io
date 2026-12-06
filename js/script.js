@@ -252,6 +252,44 @@ document.querySelectorAll(".copy-email[data-copy]").forEach((button) => {
   });
 });
 
+// ---------- About collage labels ----------
+// On touch screens (no hover), tapping a photo shows its label;
+// tapping it again, or tapping another photo, hides it
+const collagePhotos = document.querySelectorAll(".about-photo");
+collagePhotos.forEach((photo) => {
+  photo.addEventListener("click", () => {
+    if (window.matchMedia("(hover: hover)").matches) return; // mouse: hover handles it
+    const show = !photo.classList.contains("show-label");
+    collagePhotos.forEach((other) => other.classList.remove("show-label"));
+    photo.classList.toggle("show-label", show);
+  });
+});
+
+// ---------- About sections fade in on scroll ----------
+// Each .reveal element fades in and settles into place the first time
+// it scrolls into view. Elements that come into view together (like the
+// top of the page on load) appear one after another, 0.12s apart.
+const revealItems = document.querySelectorAll(".reveal");
+if (revealItems.length && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      let order = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.style.setProperty("--reveal-delay", `${order++ * 0.12}s`);
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target); // only animate once
+      });
+    },
+    // Starts once the element is 10% into view, measured a little above
+    // the bottom of the screen so it's clearly on screen when it moves
+    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
 // ---------- Footer year ----------
 // Keeps the copyright year current automatically
 document.getElementById("year").textContent = new Date().getFullYear();

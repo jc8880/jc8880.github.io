@@ -29,6 +29,12 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
+    <!-- Marks that JavaScript is on, so the About sections can start hidden
+         and fade in as they scroll into view (see .reveal in css/style.css).
+         Without JavaScript they just show normally. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
     <script type="speculationrules">
       {
@@ -64,11 +70,11 @@
       <!-- ===== About ===== -->
       <section id="about" class="project-page about-page">
         <div class="container">
-          <h1 class="project-title">About</h1>
-          <p class="project-tagline">A brief intro</p>
+          <h1 class="project-title reveal">About</h1>
+          <p class="project-tagline reveal">A brief intro</p>
           <!-- Photo beside the intro text (stacks on narrow screens).
                Placeholder copy: replace the last three sentences with the real text -->
-          <div class="about-feature">
+          <div class="about-feature reveal">
             <img
               src="assets/images/about/20261202_182749-resize.jpg"
               fetchpriority="high"
@@ -94,52 +100,61 @@
                A grid of coloured squares; hovering, tapping or tabbing to one
                grows it and shows the interest. --tile-color sets each square's
                colour, and --tile-text its text colour (leave it out for white). -->
-          <h2 class="project-title interests-title" id="interests-title">
-            Some of the things I ❤️
-          </h2>
-          <p class="interests-hint">(touch to reveal)</p>
-          <ul class="interests" aria-labelledby="interests-title">
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
-              <span>Roller Coasters</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #c8433a">
-              <span>Confessional Pop Music</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
-              <span>Designing Maps</span>
-            </li>
-            <li
-              class="interest"
-              tabindex="0"
-              style="--tile-color: #e4e6e9; --tile-text: #1f2328"
-            >
-              <span>Environmental Sustainability</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
-              <span>Theme Parks</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
-              <span>A Late-Night Ice Cream Run</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #c8433a">
-              <span>A Cozy Scarf</span>
-            </li>
-            <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
-              <span>Cats</span>
-            </li>
-            <li
-              class="interest"
-              tabindex="0"
-              style="--tile-color: #e4e6e9; --tile-text: #1f2328"
-            >
-              <span>2 AM Sketching</span>
-            </li>
-          </ul>
+          <!-- Title on the left, grid on the right, like the intro above
+               (stacks, title on top, on narrow screens) -->
+          <div class="interests-feature">
+            <div class="interests-heading">
+              <h2 class="project-title interests-title reveal" id="interests-title">
+                Some things that I ❤️
+              </h2>
+              <p class="interests-hint reveal">(touch to reveal)</p>
+            </div>
+            <ul class="interests reveal" aria-labelledby="interests-title">
+              <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+                <span>Roller Coasters</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #c8433a">
+                <span>Confessional Pop Music</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
+                <span>Designing Maps</span>
+              </li>
+              <li
+                class="interest"
+                tabindex="0"
+                style="--tile-color: #e4e6e9; --tile-text: #1f2328"
+              >
+                <span>Environmental Sustainability</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+                <span>Theme Parks</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+                <span>A Late-Night Ice Cream Run</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #c8433a">
+                <span>A Cozy Scarf</span>
+              </li>
+              <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
+                <span>Cats</span>
+              </li>
+              <li
+                class="interest"
+                tabindex="0"
+                style="--tile-color: #e4e6e9; --tile-text: #1f2328"
+              >
+                <span>2 AM Sketching</span>
+              </li>
+            </ul>
+          </div>
 
           <!-- ===== Photo collage =====
                Photos from assets/images/about/, each kept at its own shape and
-               stacked in columns. Add, remove or reorder <img> lines freely. -->
-          <div class="about-collage">
+               stacked in columns. Each photo is a <figure>: its
+               <figcaption> is the label that appears in the bottom-left
+               corner on hover (or tap on phones). Add, remove or reorder
+               <figure> blocks freely. -->
+          <div class="about-collage reveal">
             <!-- Pin overlaid on the collage's top-left corner.
                  Position, size and tilt are set by .about-sticker in
                  css/style.css -->
@@ -155,45 +170,69 @@
               src="assets/images/stars.svg"
               alt=""
             />
-            <img
-              src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg"
-              alt="Close-up of an illustrated theme park map on a screen"
-            />
-            <img
-              src="assets/images/about/IMG_5933.jpg"
-              alt="Neon sign of a retro diner at night"
-            />
-            <img
-              src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg"
-              alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page"
-            />
-            <img
-              src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg"
-              alt="Holding a coffee cup on a busy downtown street"
-            />
-            <img
-              src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg"
-              alt="Colourful storefronts, including a record shop"
-            />
-            <img
-              src="assets/images/about/IMG_6067.jpg"
-              alt="Orange roller coaster track with green supports against a blue sky"
-            />
-            <img
-              src="assets/images/about/digitalPainting_areyouleavingme.jpg"
-              alt="Digital painting of a figure kneeling beneath a tree under a starry night sky"
-            />
-            <img
-              src="assets/images/about/IMG_3313.jpg"
-              alt="Calico kitten giving a high five"
-            />
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg"
+                alt="Close-up of an illustrated theme park map on a screen"
+              />
+              <figcaption class="about-photo-label">wip map design</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/IMG_5933.jpg"
+                alt="Neon sign of a retro diner at night"
+              />
+              <figcaption class="about-photo-label">cool diner lights</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg"
+                alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page"
+              />
+              <figcaption class="about-photo-label">thrill ride sketch</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg"
+                alt="Holding a coffee cup on a busy downtown street"
+              />
+              <figcaption class="about-photo-label">downtown walk</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg"
+                alt="Colourful storefronts, including a record shop"
+              />
+              <figcaption class="about-photo-label">record store day</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/IMG_6067.jpg"
+                alt="Orange roller coaster track with green supports against a blue sky"
+              />
+              <figcaption class="about-photo-label">magic mountain</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/digitalPainting_areyouleavingme.jpg"
+                alt="Digital painting of a figure kneeling beneath a tree under a starry night sky"
+              />
+              <figcaption class="about-photo-label">digital painting</figcaption>
+            </figure>
+            <figure class="about-photo">
+              <img
+                src="assets/images/about/IMG_3313.jpg"
+                alt="Calico kitten giving a high five"
+              />
+              <figcaption class="about-photo-label">hi-five</figcaption>
+            </figure>
           </div>
 
-          <h2 class="project-title about-thanks">
+          <h2 class="project-title about-thanks reveal">
             Thanks for browsing<br />my portfolio!
           </h2>
 
-          <div class="about-connect-block" id="contact">
+          <div class="about-connect-block reveal" id="contact">
             <h2 class="project-title about-connect">
               Want to connect with me?
             </h2>
