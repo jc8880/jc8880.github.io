@@ -147,87 +147,95 @@
               </li>
             </ul>
           </div>
+        </div>
 
-          <!-- ===== Photo collage =====
-               Photos from assets/images/about/, each kept at its own shape and
-               stacked in columns. Each photo is a <figure>: its
-               <figcaption> is the label that appears in the bottom-left
-               corner on hover (or tap on phones). Add, remove or reorder
-               <figure> blocks freely. -->
-          <div class="about-collage reveal">
-            <!-- Pin overlaid on the collage's top-left corner.
-                 Position, size and tilt are set by .about-sticker in
-                 css/style.css -->
-            <img
-              class="about-sticker"
-              src="assets/images/pin.svg"
-              alt=""
-            />
-            <!-- Three stars by the collage's bottom-right corner.
-                 Position and size are set by .about-stars in css/style.css -->
-            <img
-              class="about-stars"
-              src="assets/images/stars.svg"
-              alt=""
-            />
-            <figure class="about-photo">
+        <!-- Grid-paper band behind the collage: full screen width, so it
+             sits outside the text container (see .about-grid-band) -->
+        <div class="about-grid-band">
+          <div class="container">
+            <!-- ===== Photo collage =====
+                 Photos from assets/images/about/, each kept at its own shape and
+                 stacked in columns. Each photo is a <figure>: its
+                 <figcaption> is the label that appears in the bottom-left
+                 corner on hover (or tap on phones). Add, remove or reorder
+                 <figure> blocks freely. -->
+            <div class="about-collage reveal">
+              <!-- Pin overlaid on the collage's top-left corner.
+                   Position, size and tilt are set by .about-sticker in
+                   css/style.css -->
               <img
-                src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg"
-                alt="Close-up of an illustrated theme park map on a screen"
+                class="about-sticker"
+                src="assets/images/pin.svg"
+                alt=""
               />
-              <figcaption class="about-photo-label">wip map design</figcaption>
-            </figure>
-            <figure class="about-photo">
+              <!-- Three stars by the collage's bottom-right corner.
+                   Position and size are set by .about-stars in css/style.css -->
               <img
-                src="assets/images/about/IMG_5933.jpg"
-                alt="Neon sign of a retro diner at night"
+                class="about-stars"
+                src="assets/images/stars.svg"
+                alt=""
               />
-              <figcaption class="about-photo-label">cool diner lights</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg"
-                alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page"
-              />
-              <figcaption class="about-photo-label">thrill ride sketch</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg"
-                alt="Holding a coffee cup on a busy downtown street"
-              />
-              <figcaption class="about-photo-label">downtown walk</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg"
-                alt="Colourful storefronts, including a record shop"
-              />
-              <figcaption class="about-photo-label">record store day</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/IMG_6067.jpg"
-                alt="Orange roller coaster track with green supports against a blue sky"
-              />
-              <figcaption class="about-photo-label">magic mountain</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/digitalPainting_areyouleavingme.jpg"
-                alt="Digital painting of a figure kneeling beneath a tree under a starry night sky"
-              />
-              <figcaption class="about-photo-label">digital painting</figcaption>
-            </figure>
-            <figure class="about-photo">
-              <img
-                src="assets/images/about/IMG_3313.jpg"
-                alt="Calico kitten giving a high five"
-              />
-              <figcaption class="about-photo-label">hi-five</figcaption>
-            </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg"
+                  alt="Close-up of an illustrated theme park map on a screen"
+                />
+                <figcaption class="about-photo-label">wip map design</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/IMG_5933.jpg"
+                  alt="Neon sign of a retro diner at night"
+                />
+                <figcaption class="about-photo-label">cool diner lights</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg"
+                  alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page"
+                />
+                <figcaption class="about-photo-label">thrill ride sketch</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg"
+                  alt="Holding a coffee cup on a busy downtown street"
+                />
+                <figcaption class="about-photo-label">downtown walk</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg"
+                  alt="Colourful storefronts, including a record shop"
+                />
+                <figcaption class="about-photo-label">record store day</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/IMG_6067.jpg"
+                  alt="Orange roller coaster track with green supports against a blue sky"
+                />
+                <figcaption class="about-photo-label">magic mountain</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/digitalPainting_areyouleavingme.jpg"
+                  alt="Digital painting of a figure kneeling beneath a tree under a starry night sky"
+                />
+                <figcaption class="about-photo-label">digital painting</figcaption>
+              </figure>
+              <figure class="about-photo">
+                <img
+                  src="assets/images/about/IMG_3313.jpg"
+                  alt="Calico kitten giving a high five"
+                />
+                <figcaption class="about-photo-label">hi-five</figcaption>
+              </figure>
+            </div>
           </div>
+        </div>
 
+        <div class="container">
           <h2 class="project-title about-thanks reveal">
             Thanks for browsing<br />my portfolio!
           </h2>

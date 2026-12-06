@@ -566,6 +566,14 @@ body.menu-open .site-nav.nav-under {
   border: 5px solid #fff; /* thick white frame */
   border-radius: 12px; /* rounded corners */
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* soft shadow behind */
+  transition: rotate 0.3s ease;
+}
+
+/* Profile photo tilts slightly left on hover (mouse only) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-feature img:hover {
+    rotate: -2deg;
+  }
 }
 
 .about-feature p {
@@ -766,9 +774,34 @@ body.menu-open .site-nav.nav-under {
   column-count: 3;
   column-gap: 0.5rem;
   width: min(1000px, calc(100vw - 3rem));
-  margin: 9rem 0 0 50%;
+  margin: 0 0 0 50%; /* space above comes from .about-grid-band */
   transform: translateX(-50%);
   position: relative; /* lets the sticker sit on its corner */
+}
+
+/* Grid-paper band behind the collage, the full width of the page
+   (it wraps the collage in about.html). It reaches a little above the
+   pin and below the stars, and fades out at the top and bottom so it has
+   no hard edges. --grid-size is the size of each square; --grid-line is
+   the line colour. The negative bottom margin keeps "Thanks for browsing"
+   the same distance below the collage as before (it sits in the fade). */
+.about-grid-band {
+  --grid-size: 28px;
+  --grid-line: rgba(31, 35, 40, 0.06);
+  margin: 2rem 0 -6rem; /* top + padding-top = the 9rem gap above the collage */
+  padding: 7rem 0 6rem;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
 }
 
 /* Pin overlaid on the collage's top-left corner. The pin's head is in
