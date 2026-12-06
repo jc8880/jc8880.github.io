@@ -282,20 +282,20 @@ body.menu-open .site-nav.nav-under {
 
 .nav-toggle span {
   display: block;
-  height: 2.75px;
+  height: 3px;
   background: var(--color-text);
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 /* The two lines turn into an X while the menu is open. Each moves
    half of (line height + gap) so they cross in the middle:
-   (2.75px + 5px) / 2 = 3.875px. Update this if you change either value. */
+   (3px + 5px) / 2 = 4px. Update this if you change either value. */
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(3.875px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(2) {
-  transform: translateY(-3.875px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 .nav-toggle:focus-visible {
