@@ -29,6 +29,23 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
+    <!-- Marks that JavaScript is on, so the "connect" section can start hidden
+         and fade in as it scrolls into view (see .reveal in css/style.css).
+         Without JavaScript it just shows normally. -->
+    <script>
+      document.documentElement.classList.add("js");
+      // Resolves once the page-to-page fade (view transition) has finished,
+      // so the section only starts fading in after it (see script.js).
+      window.revealReady = new Promise((resolve) => {
+        if (!("onpagereveal" in window)) return resolve();
+        addEventListener(
+          "pagereveal",
+          (e) => (e.viewTransition ? e.viewTransition.finished.then(resolve, resolve) : resolve()),
+          { once: true }
+        );
+        setTimeout(resolve, 1500); // safety net
+      });
+    </script>
     <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
     <script type="speculationrules">
       {
@@ -150,7 +167,7 @@
       <!-- ===== Connect (links to the contact section on the About page) ===== -->
       <section class="home-connect">
         <div class="container">
-          <a href="about.html#contact" class="home-connect-link">
+          <a href="about.html#contact" class="home-connect-link reveal">
             <h2 class="project-title about-connect">
               Want to connect with me?
             </h2>

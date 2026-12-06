@@ -908,7 +908,7 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* About page: each section starts invisible and a little higher up, then
+/* About page sections and the Work page's "connect" link: each starts invisible and a little higher up, then
    drifts down into place and fades in as it scrolls into view
    (.is-visible is added by script.js). Uses the `translate` property, not
    `transform`, so it doesn't clash with the collage's centring transform.
