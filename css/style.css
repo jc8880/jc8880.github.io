@@ -244,6 +244,8 @@ body.menu-open .site-nav.nav-under {
 /* Links */
 .nav-link {
   display: inline-flex;
+  flex-direction: column; /* text, then the hidden bold copy below */
+  justify-content: center;
   align-items: center;
   min-height: 37px;
   padding: 0 16px;
@@ -251,13 +253,41 @@ body.menu-open .site-nav.nav-under {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
-  color: var(--color-muted);
-  transition: color 0.28s ease;
+  color: var(--color-text); /* charcoal */
+  transition: translate 0.28s ease;
 }
 
-.nav-link:hover,
+/* The link for the page you're on is a bit bolder */
 .nav-link.is-active {
-  color: var(--color-text);
+  font-weight: 650;
+}
+
+/* Every link reserves the width of its bold version, so bolding the
+   current page's link doesn't nudge the links and name beside it.
+   It's an invisible, zero-height bold copy of the link text (from the
+   link's data-text attribute in the HTML; keep it matching the text). */
+.nav-link::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 650;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hovered link lifts up slightly (mouse only, so a tapped link on a
+   phone doesn't stay raised) */
+@media (hover: hover) {
+  .nav-link:hover {
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:hover {
+    translate: none;
+  }
 }
 
 .nav-links a:focus-visible {
@@ -1236,6 +1266,16 @@ body.menu-open .site-nav.nav-under {
     min-height: 72px;
     padding: 0 1.5rem;
     font-size: 28px;
+  }
+
+  /* No current-page bolding in the mobile menu, so the full-width rows
+     don't need to reserve the bold width either */
+  .nav-link.is-active {
+    font-weight: 600;
+  }
+
+  .nav-link::after {
+    display: none;
   }
 
   /* Stop the page behind the menu from scrolling */
