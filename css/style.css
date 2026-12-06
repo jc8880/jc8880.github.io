@@ -373,13 +373,14 @@ body.menu-open .site-nav.nav-under {
   transition: color 0.2s;
 }
 
-/* "Contact Me" on the About page: in the accent purple */
-.about-page .hero-link {
-  color: var(--color-accent);
+.hero-link:hover {
+  color: var(--color-accent); /* purple on hover */
 }
 
-.hero-link:hover {
-  color: var(--color-muted);
+/* "Contact Me" on the About page: always purple, no hover change */
+.about-page .hero-link {
+  color: var(--color-accent);
+  transition: none;
 }
 
 /* ---------- 6. Projects ---------- */
@@ -958,15 +959,11 @@ body.menu-open .site-nav.nav-under {
   align-items: center;
   gap: 0.6rem; /* space between text and arrow */
   color: var(--color-text);
-  transition: opacity 0.2s;
 }
 
 .home-connect-link .about-connect {
   margin: 0;
-}
-
-.home-connect-link:hover {
-  opacity: 0.7;
+  transition: color 0.2s;
 }
 
 .home-connect-arrow {
@@ -974,6 +971,17 @@ body.menu-open .site-nav.nav-under {
   height: auto;
   flex-shrink: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
+  transition: filter 0.2s;
+}
+
+/* Hover: heading turns purple, and the arrow goes back to its own
+   purple (arrow.svg is drawn in the accent colour) */
+.home-connect-link:hover .about-connect {
+  color: var(--color-accent);
+}
+
+.home-connect-link:hover .home-connect-arrow {
+  filter: none;
 }
 
 /* Large main image on a project page, below the description */
@@ -1188,28 +1196,32 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* Social icons */
+/* The LinkedIn/Instagram icons are inline <svg>s drawn in currentColor,
+   so they follow the link's colour like the Resume text does */
 .footer-icon {
   display: block;
-  transition: opacity 0.2s;
+  color: var(--color-text);
+  transition: color 0.2s;
 }
 
-.footer-icon img {
+.footer-icon :is(img, svg) {
+  display: block;
   height: 18px;
   width: auto;
 }
 
 /* Brand glyphs fill less of their SVG box than the file icon,
    so scale them up slightly to match visually */
-.footer-icon--brand img {
+.footer-icon--brand :is(img, svg) {
   height: 19.5px;
 }
 
 /* Larger icons on the About page, keeping the same brand/file ratio */
-.about-social .footer-icon img {
+.about-social .footer-icon :is(img, svg) {
   height: 22px;
 }
 
-.about-social .footer-icon--brand img {
+.about-social .footer-icon--brand :is(img, svg) {
   height: 24px;
 }
 
@@ -1218,7 +1230,6 @@ body.menu-open .site-nav.nav-under {
   display: flex;
   align-items: center;
   gap: 0.2rem;
-  color: inherit;
   text-decoration: none;
 }
 
@@ -1228,7 +1239,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 .footer-icon:hover {
-  opacity: 0.6;
+  color: var(--color-accent); /* purple on hover */
 }
 
 /* ---------- 8. Responsive (mobile) ---------- */
