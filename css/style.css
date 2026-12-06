@@ -322,6 +322,9 @@ body.menu-open .site-nav.nav-under {
   /* Stays pinned in place while the sections below scroll up over it */
   position: sticky;
   top: 0;
+  /* Its own layer, explicitly below the sections (z-index 2). Helps
+     phone browsers keep it behind them during the overscroll bounce. */
+  z-index: 0;
 }
 /* Sections after the hero sit on top of it with a solid background,
    so they slide over and cover it as you scroll */
