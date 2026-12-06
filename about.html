@@ -3,19 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light">
-    <style>html{background:#fff}</style>
+    <meta name="color-scheme" content="light" />
+    <style>
+      html {
+        background: #fff;
+      }
+    </style>
     <meta name="description" content="About Joshua Chin." />
     <title>About - Joshua Chin</title>
 
     <!-- Styles -->
     <!-- Preload fonts so they are ready before the first paint -->
-    <link rel="preload" href="assets/fonts/Assistant/Assistant-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link
+      rel="preload"
+      href="assets/fonts/Assistant/Assistant-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="css/style.css" />
     <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
     <script type="speculationrules">
-      { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+      {
+        "prefetch": [
+          { "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+        ]
+      }
     </script>
   </head>
   <body>
@@ -50,16 +70,22 @@
           <!-- Photo beside the intro text (stacks on narrow screens).
                Placeholder copy: replace the last three sentences with the real text -->
           <div class="about-feature">
-            <img src="assets/images/about/20261202_182749-resize.jpg" alt="Photo of Josh" />
+            <img
+              src="assets/images/about/20261202_182749-resize.jpg"
+              alt="Photo of Josh"
+            />
             <div class="about-feature-text">
               <p>
-                I am a recent design graduate from Simon Fraser University.
-                I enjoy turning ideas into clear, thoughtful visuals across print, web, and motion.
+                I am a recent design graduate from Simon Fraser University. I
+                enjoy turning ideas into clear, thoughtful visuals across print,
+                web, and motion.
               </p>
               <p>
-                I am always looking for new ways to learn, grow, and collaborate on meaningful projects.
-                My work focuses on making experiences that feel simple, intuitive, and engaging.
-                Outside of design, I love traveling, sketching, and finding inspiration in the places I visit.
+                I am always looking for new ways to learn, grow, and collaborate
+                on meaningful projects. My work focuses on making experiences
+                that feel simple, intuitive, and engaging. Outside of design, I
+                love traveling, sketching, and finding inspiration in the places
+                I visit.
                 <a href="#contact" class="hero-link">Contact Me!</a>
               </p>
             </div>
@@ -68,38 +94,94 @@
                A grid of coloured squares; hovering, tapping or tabbing to one
                grows it and shows the interest. --tile-color sets each square's
                colour, and --tile-text its text colour (leave it out for white). -->
-          <h2 class="project-title interests-title" id="interests-title">Some of the things I ❤️</h2>
+          <h2 class="project-title interests-title" id="interests-title">
+            Some of the things I ❤️
+          </h2>
           <p class="interests-hint">(touch to reveal)</p>
           <ul class="interests" aria-labelledby="interests-title">
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4"><span>Roller Coasters</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #c8433a"><span>Pop Music</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #2b2f36"><span>Cats</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #e4e6e9; --tile-text: #1f2328"><span>Environmental Sustainability</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4"><span>Theme Parks</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #5756a4"><span>Map Design</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #c8433a"><span>Strawberries</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #2b2f36"><span>Travel</span></li>
-            <li class="interest" tabindex="0" style="--tile-color: #e4e6e9; --tile-text: #1f2328"><span>Sketching</span></li>
+            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+              <span>Roller Coasters</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #c8433a">
+              <span>Confessional Pop Music</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
+              <span>Designing Maps</span>
+            </li>
+            <li
+              class="interest"
+              tabindex="0"
+              style="--tile-color: #e4e6e9; --tile-text: #1f2328"
+            >
+              <span>Environmental Sustainability</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+              <span>Theme Parks</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #5756a4">
+              <span>A Late-Night Ice Cream Run</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #c8433a">
+              <span>A Cozy Scarf</span>
+            </li>
+            <li class="interest" tabindex="0" style="--tile-color: #2b2f36">
+              <span>Cats</span>
+            </li>
+            <li
+              class="interest"
+              tabindex="0"
+              style="--tile-color: #e4e6e9; --tile-text: #1f2328"
+            >
+              <span>2 AM Sketching</span>
+            </li>
           </ul>
 
           <!-- ===== Photo collage =====
                Photos from assets/images/about/, each kept at its own shape and
                stacked in columns. Add, remove or reorder <img> lines freely. -->
           <div class="about-collage">
-            <img src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg" alt="Close-up of an illustrated theme park map on a screen" />
-            <img src="assets/images/about/IMG_5933.jpg" alt="Neon sign of a retro diner at night" />
-            <img src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg" alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page" />
-            <img src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg" alt="Holding a coffee cup on a busy downtown street" />
-            <img src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg" alt="Colourful storefronts, including a record shop" />
-            <img src="assets/images/about/IMG_6067.jpg" alt="Orange roller coaster track with green supports against a blue sky" />
-            <img src="assets/images/about/digitalPainting_areyouleavingme.jpg" alt="Digital painting of a figure kneeling beneath a tree under a starry night sky" />
-            <img src="assets/images/about/IMG_3313.jpg" alt="Calico kitten giving a high five" />
+            <img
+              src="assets/images/about/0C0947F1-7C84-41B6-9248-97B9D24419A7.jpg"
+              alt="Close-up of an illustrated theme park map on a screen"
+            />
+            <img
+              src="assets/images/about/IMG_5933.jpg"
+              alt="Neon sign of a retro diner at night"
+            />
+            <img
+              src="assets/images/about/03A7FD35-FC81-4895-AFC8-B62DD6858E15.jpg"
+              alt="Pencil sketch of a Ferris wheel in progress, with an eraser on the page"
+            />
+            <img
+              src="assets/images/about/69C4A20D-D0F4-486A-80AD-E06B5787217E.jpg"
+              alt="Holding a coffee cup on a busy downtown street"
+            />
+            <img
+              src="assets/images/about/DE825086-26FA-40C8-A6C6-75E55B4D55D9.jpg"
+              alt="Colourful storefronts, including a record shop"
+            />
+            <img
+              src="assets/images/about/IMG_6067.jpg"
+              alt="Orange roller coaster track with green supports against a blue sky"
+            />
+            <img
+              src="assets/images/about/digitalPainting_areyouleavingme.jpg"
+              alt="Digital painting of a figure kneeling beneath a tree under a starry night sky"
+            />
+            <img
+              src="assets/images/about/IMG_3313.jpg"
+              alt="Calico kitten giving a high five"
+            />
           </div>
 
-          <h2 class="project-title about-thanks">Thanks for browsing<br />my portfolio!</h2>
+          <h2 class="project-title about-thanks">
+            Thanks for browsing<br />my portfolio!
+          </h2>
 
           <div class="about-connect-block" id="contact">
-            <h2 class="project-title about-connect">Want to connect with me?</h2>
+            <h2 class="project-title about-connect">
+              Want to connect with me?
+            </h2>
             <p>
               You can contact me at
               <a href="mailto:joshchin8880@gmail.com">joshchin8880@gmail.com</a>
@@ -108,7 +190,9 @@
                 class="copy-email"
                 data-copy="joshchin8880@gmail.com"
               >
-                <span class="copy-email-label" aria-live="polite">Copy email address</span>
+                <span class="copy-email-label" aria-live="polite"
+                  >Copy email address</span
+                >
               </button>
             </p>
             <ul class="about-social">
@@ -120,7 +204,10 @@
                   rel="noopener"
                   aria-label="LinkedIn"
                 >
-                  <img src="assets/images/icons/linkedin-in-brands-solid-full.svg" alt="" />
+                  <img
+                    src="assets/images/icons/linkedin-in-brands-solid-full.svg"
+                    alt=""
+                  />
                 </a>
               </li>
               <li>
@@ -131,7 +218,10 @@
                   rel="noopener"
                   aria-label="Instagram"
                 >
-                  <img src="assets/images/icons/instagram-brands-solid-full.svg" alt="" />
+                  <img
+                    src="assets/images/icons/instagram-brands-solid-full.svg"
+                    alt=""
+                  />
                 </a>
               </li>
               <li>
