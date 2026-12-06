@@ -285,7 +285,11 @@ if (revealItems.length && "IntersectionObserver" in window) {
     // the bottom of the screen so it's clearly on screen when it moves
     { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
   );
-  revealItems.forEach((item) => revealObserver.observe(item));
+  // Wait for the page-to-page fade to finish first (window.revealReady is
+  // set in about.html's <head>), so the two animations don't overlap
+  (window.revealReady || Promise.resolve()).then(() =>
+    revealItems.forEach((item) => revealObserver.observe(item))
+  );
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }

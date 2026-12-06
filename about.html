@@ -34,6 +34,18 @@
          Without JavaScript they just show normally. -->
     <script>
       document.documentElement.classList.add("js");
+      // Resolves once the page-to-page fade (view transition) has finished,
+      // so the sections only start fading in after it (see script.js).
+      // Otherwise some phone browsers show the fade-in, jump, and play it again.
+      window.revealReady = new Promise((resolve) => {
+        if (!("onpagereveal" in window)) return resolve();
+        addEventListener(
+          "pagereveal",
+          (e) => (e.viewTransition ? e.viewTransition.finished.then(resolve, resolve) : resolve()),
+          { once: true }
+        );
+        setTimeout(resolve, 1500); // safety net
+      });
     </script>
     <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
     <script type="speculationrules">
