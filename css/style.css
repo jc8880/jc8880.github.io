@@ -444,7 +444,7 @@ body.menu-open .site-nav.nav-under {
   padding: 1.25rem;
   text-align: center;
   color: var(--card-text, #fff);
-  background: color-mix(in srgb, var(--card-color, var(--color-accent)) 85%, transparent);
+  background: color-mix(in srgb, var(--card-color, var(--color-accent)) 80%, transparent);
   transition: opacity 0.25s ease;
 }
 
@@ -683,7 +683,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 .home-connect-arrow {
-  width: 0.9rem; /* arrow size */
+  width: 0.85rem; /* arrow size */
   height: auto;
   flex-shrink: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
@@ -963,7 +963,7 @@ body.menu-open .site-nav.nav-under {
   }
 
   /* The button's box (what highlights when it's tapped or focused) fills
-     the full height of the nav's background bar, and is square. Negative
+     the full height of the nav's background bar. Negative
      margins let it overlap the bar's padding without making the nav
      taller, and push it out to the bar's right edge. */
   .nav-toggle {
@@ -971,9 +971,13 @@ body.menu-open .site-nav.nav-under {
        to 8px below it (see .site-nav::before) */
     --toggle-size: calc(var(--nav-top) + 39px + 8px);
     display: flex;
-    width: var(--toggle-size);
+    /* Lines stay 17px wide, with their right end lined up with the
+       page content (1.5rem from the screen edge, like the cards). The
+       tap area spans from the screen edge to the same distance on the
+       other side, so the lines sit in its centre. */
+    width: calc(1.5rem + 17px + 1.5rem);
     height: var(--toggle-size);
-    padding: 0 calc((var(--toggle-size) - 17px) / 2); /* lines stay 17px wide */
+    padding: 0 1.5rem;
     margin: calc(-1 * var(--nav-top)) -1.5rem -8px 0;
   }
 
