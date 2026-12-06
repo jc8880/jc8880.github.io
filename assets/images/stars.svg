@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-2 -6 172 142">
+  <!-- Three sticker-style stars in the site's colours: red (#c8433a),
+       purple (#5756a4) and charcoal (#2b2f36), each with a white outline
+       like the pin. Change a fill/stroke colour to recolour a star, or the
+       translate/scale/rotate on a <g> to move, resize or tilt it.
+
+       Each star is drawn twice: a white copy with a thick stroke (the
+       outline), then the coloured star on top. The white stroke-width is
+       larger on smaller stars so every outline ends up the same width. -->
+  <defs>
+    <!-- One 5-point star, centred on 0,0 and about 100 units across -->
+    <path id="star" stroke-linejoin="round"
+      d="M0 -50 L12.34 -16.99 L47.55 -15.45 L19.97 6.49 L29.39 40.45 L0 21
+         L-29.39 40.45 L-19.97 6.49 L-47.55 -15.45 L-12.34 -16.99 Z"/>
+  </defs>
+
+  <!-- Large red star -->
+  <g transform="translate(54 58) rotate(-8) scale(0.95)">
+    <use xlink:href="#star" href="#star" fill="#fff" stroke="#fff" stroke-width="16.5"/>
+    <use xlink:href="#star" href="#star" fill="#c8433a" stroke="#c8433a" stroke-width="6"/>
+  </g>
+
+  <!-- Medium purple star -->
+  <g transform="translate(132 32) rotate(14) scale(0.5)">
+    <use xlink:href="#star" href="#star" fill="#fff" stroke="#fff" stroke-width="26"/>
+    <use xlink:href="#star" href="#star" fill="#5756a4" stroke="#5756a4" stroke-width="6"/>
+  </g>
+
+  <!-- Small charcoal star -->
+  <g transform="translate(127 100) rotate(-16) scale(0.32)">
+    <use xlink:href="#star" href="#star" fill="#fff" stroke="#fff" stroke-width="37"/>
+    <use xlink:href="#star" href="#star" fill="#2b2f36" stroke="#2b2f36" stroke-width="6"/>
+  </g>
+</svg>

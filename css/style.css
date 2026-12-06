@@ -677,6 +677,40 @@ body.menu-open .site-nav.nav-under {
   width: min(1000px, calc(100vw - 3rem));
   margin: 9rem 0 0 50%;
   transform: translateX(-50%);
+  position: relative; /* lets the sticker sit on its corner */
+}
+
+/* Pin overlaid on the collage's top-left corner. The pin's head is in
+   the top-left of the graphic and its needle points down-right, into the
+   photo. Negative top/left values pull the head out over the corner;
+   change them to move it. */
+.about-collage .about-sticker {
+  position: absolute;
+  top: -63px;
+  left: -8px;
+  z-index: 1;
+  width: 96px;
+  margin: 0;
+  transform: rotate(0deg); /* change to tilt the pin */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  pointer-events: none; /* clicks pass through to the photo below */
+}
+
+/* Three stars near the collage's bottom-right corner, shifted left so
+   they sit over the bottom-right photo. "bottom" moves them up/down;
+   "right" is the gap from the collage's right edge (bigger = further
+   left). Negative right values would push them past the edge, which can
+   cause sideways scrolling on narrow screens. */
+.about-collage .about-stars {
+  position: absolute;
+  bottom: -56px;
+  right: 110px;
+  z-index: 1;
+  width: 135px;
+  margin: 0;
+  /* Same shadow as the pin, so the white outlines show against the page */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
 }
 
 .about-collage img {
@@ -689,6 +723,19 @@ body.menu-open .site-nav.nav-under {
 @media (max-width: 600px) {
   .about-collage {
     column-count: 2;
+  }
+
+  /* Smaller pin that stays within the screen's side margin */
+  .about-collage .about-sticker {
+    top: -43px;
+    left: -2px;
+    width: 68px;
+  }
+
+  .about-collage .about-stars {
+    bottom: -40px;
+    right: 8px;
+    width: 90px;
   }
 }
 
