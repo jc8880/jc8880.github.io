@@ -521,6 +521,11 @@ body.menu-open .site-nav.nav-under {
   text-align: center;
 }
 
+/* The email address: same colour as the sentence around it */
+.about-connect-block a[href^="mailto:"] {
+  color: inherit;
+}
+
 /* About page interests: a grid of coloured squares, 3 across and 3 down.
    Each square sets its colour in about.html with style="--tile-color: ...",
    plus "--tile-text: ..." for dark text on light colours. */
@@ -860,7 +865,8 @@ body.menu-open .site-nav.nav-under {
 
 /* Small "copy email" button beside the email on the About page */
 .copy-email {
-  margin-left: 0.5rem;
+  display: block; /* on its own line, below the contact sentence */
+  margin: 0.6rem auto 0; /* centred */
   padding: 0.25rem 0.7rem;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius);
@@ -869,7 +875,6 @@ body.menu-open .site-nav.nav-under {
   font: inherit;
   font-size: 0.8rem;
   white-space: nowrap; /* always one line */
-  vertical-align: middle;
   cursor: pointer;
   transition: opacity 0.2s;
 }
@@ -884,7 +889,7 @@ body.menu-open .site-nav.nav-under {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 2rem;
 }
 
 /* Social icons */
