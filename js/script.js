@@ -119,6 +119,22 @@ if (siteNav) {
 
   siteNav.addEventListener("focusin", reveal);
 }
+
+// ---------- Home page: hide the hero once it's covered ----------
+// The hero stays pinned while the sections slide up over it. Once you've
+// scrolled past its height it's fully covered, so hide it. Otherwise a
+// phone's overscroll bounce at the bottom of the page can briefly show it.
+const hero = document.querySelector(".hero");
+
+if (hero) {
+  const updateHero = () => {
+    hero.classList.toggle("hero-covered", window.scrollY >= hero.offsetHeight);
+  };
+  updateHero();
+  window.addEventListener("scroll", updateHero, { passive: true });
+  window.addEventListener("resize", updateHero);
+}
+
 // ---------- Interests: scroll wave ----------
 // As you scroll past the grid of squares on the About page, each square
 // in turn (top-left to bottom-right) grows and shows its interest, then
