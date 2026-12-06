@@ -718,7 +718,7 @@ body.menu-open .site-nav.nav-under {
      (0 to 1) on each square in turn, top-left to bottom-right, so each
      one grows and shows its name, then shrinks as the next one grows */
   position: relative;
-  transform: scale(calc(1 + 0.75 * var(--expand, 0))); /* up to 1.75x (2.2x when hovered or opened) */
+  transform: scale(calc(1 + 0.6 * var(--expand, 0))); /* up to 1.6x (2.2x when hovered or opened) */
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, calc(0.35 * var(--expand, 0)));
 }
 
@@ -908,24 +908,26 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* About page: each section starts invisible and a little higher up,
-   then drifts down into place and fades in as it scrolls into view
+/* About page: each section starts invisible and a little higher up, then
+   drifts down into place and fades in as it scrolls into view
    (.is-visible is added by script.js). Uses the `translate` property, not
    `transform`, so it doesn't clash with the collage's centring transform.
    Only applies when JavaScript is on (the "js" class set in about.html),
-   so the page still shows everything without it. */
+   so the page still shows everything without it.
+   The transition is only on .is-visible, so when a section scrolls off
+   screen it resets instantly (out of sight) and can play again on return. */
 .js .reveal {
   opacity: 0;
-  translate: 0 -20px;
-  transition:
-    opacity 0.9s ease,
-    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
-  transition-delay: var(--reveal-delay, 0s); /* staggers sections that appear together */
+  translate: 0 -12px;
 }
 
 .js .reveal.is-visible {
   opacity: 1;
   translate: none;
+  transition:
+    opacity 0.35s ease-out, /* quick fade, so it's mostly opaque early on */
+    translate 1s cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
+  transition-delay: var(--reveal-delay, 0s); /* staggers sections that appear together */
 }
 
 @media (prefers-reduced-motion: reduce) {

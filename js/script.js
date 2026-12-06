@@ -266,29 +266,43 @@ collagePhotos.forEach((photo) => {
 });
 
 // ---------- About sections fade in on scroll ----------
-// Each .reveal element fades in and settles into place the first time
-// it scrolls into view. Elements that come into view together (like the
-// top of the page on load) appear one after another, 0.12s apart.
+// Each .reveal element fades in and settles into place whenever it
+// scrolls into view, and resets once it's fully off screen so the
+// animation plays again on return. Elements that come into view together
+// (like the top of the page on load) appear one after another, 0.12s apart.
 const revealItems = document.querySelectorAll(".reveal");
 if (revealItems.length && "IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
+  const showObserver = new IntersectionObserver(
     (entries) => {
       let order = 0;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        if (entry.target.classList.contains("is-visible")) return;
         entry.target.style.setProperty("--reveal-delay", `${order++ * 0.12}s`);
         entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target); // only animate once
       });
     },
     // Starts once the element is 10% into view, measured a little above
     // the bottom of the screen so it's clearly on screen when it moves
     { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
   );
+  const hideObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) entry.target.classList.remove("is-visible");
+      });
+    },
+    // Only resets once the element is well clear of the screen, so it
+    // never resets while still visible
+    { threshold: 0, rootMargin: "80px 0px 80px 0px" }
+  );
   // Wait for the page-to-page fade to finish first (window.revealReady is
   // set in about.html's <head>), so the two animations don't overlap
   (window.revealReady || Promise.resolve()).then(() =>
-    revealItems.forEach((item) => revealObserver.observe(item))
+    revealItems.forEach((item) => {
+      showObserver.observe(item);
+      hideObserver.observe(item);
+    })
   );
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
