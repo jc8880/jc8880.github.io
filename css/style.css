@@ -1022,9 +1022,10 @@ body.menu-open .site-nav.nav-under {
    walkthrough video by the "Explore the live site" link.
    To undo: delete this block and the matching HTML in sunquest.html. */
 .site-embed {
-  /* Almost the full width of the screen: breaks out of the page column,
-     leaving a 1.5rem gap at each side (change 3rem to adjust: it's both gaps) */
-  width: calc(100vw - 3rem);
+  /* At most 800px wide; on smaller screens, the screen width minus a
+     1.5rem gap at each side. Change 800px to adjust the size on large
+     screens (the height follows, keeping the 16:9 shape). */
+  width: min(800px, calc(100vw - 3rem));
   position: relative;
   left: 50%;
   transform: translateX(-50%); /* centered on the screen */
@@ -1038,10 +1039,27 @@ body.menu-open .site-nav.nav-under {
   scroll-margin-top: 8px; /* where the site stops when scrolled to: 18px was just below the top of the screen; 8px scrolls 10px further */
 }
 
+/* Zooms the embedded site out: the iframe is drawn bigger than the box,
+   then shrunk back down to fit, so the site's content appears smaller
+   (like zooming out in the browser). --embed-scale is the zoom:
+   1 = normal size, 0.75 = 75%, 0.5 = half size. */
+.site-embed {
+  --embed-scale: 0.6;
+}
+
+/* Phones: zoomed out less, so the text stays readable */
+@media (max-width: 700px) {
+  .site-embed {
+    --embed-scale: 0.75;
+  }
+}
+
 .site-embed iframe {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% / var(--embed-scale));
+  height: calc(100% / var(--embed-scale));
+  transform: scale(var(--embed-scale));
+  transform-origin: top left;
   border: 0;
 }
 
