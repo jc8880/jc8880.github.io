@@ -194,11 +194,38 @@ if (interests) {
 // section straight away, but photos above it may still be loading, and
 // as they appear they push the section further down. Once everything
 // has loaded, jump to it again (unless the visitor has started scrolling).
+//
+// The contact section (#contact) is instead centred on the screen, both
+// when arriving from another page (e.g. the home page's "Want to connect
+// with me?") and when clicking a link to it on the same page ("Let's
+// connect!"). Its CSS scroll-margin-top gets the first jump roughly
+// centred; this then lines it up exactly.
 const linkedSection = arrivedAtSection && document.getElementById(location.hash.slice(1));
+
+function scrollToCentre(el, behavior) {
+  const rect = el.getBoundingClientRect();
+  const top = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+  window.scrollTo({ top: Math.max(0, top), behavior });
+}
 
 if (linkedSection) {
   window.addEventListener("load", () => {
-    if (!visitorActed) linkedSection.scrollIntoView({ behavior: "instant" });
+    if (visitorActed) return;
+    if (linkedSection.id === "contact") scrollToCentre(linkedSection, "instant");
+    else linkedSection.scrollIntoView({ behavior: "instant" });
+  });
+}
+
+const contactSection = document.getElementById("contact");
+
+if (contactSection) {
+  document.querySelectorAll('a[href="#contact"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollToCentre(contactSection, reduceMotion ? "auto" : "smooth");
+      history.replaceState(null, "", "#contact"); // keep the address bar the same as before
+    });
   });
 }
 

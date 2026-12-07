@@ -614,6 +614,9 @@ body.menu-open .site-nav.nav-under {
 .about-connect-block {
   margin: 14rem 0 8rem;
   text-align: center;
+  /* Linking to #contact stops with the block roughly centred on the
+     screen (script.js then centres it exactly) */
+  scroll-margin-top: calc(50vh - 6rem);
 }
 
 /* The email address: same colour as the sentence around it */
@@ -954,6 +957,20 @@ body.menu-open .site-nav.nav-under {
   color: #000;
 }
 
+/* About page only: the heading in the larger font, same as the line
+   under the page title (.project-tagline) */
+.about-connect-block .about-connect {
+  /* Always one line: on small screens the text shrinks to fit instead
+     of wrapping (smallest size lowered from 2.25rem so phones fit) */
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 5.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 1rem;
+}
+
 /* Home page: "Want to connect with me?" block at the bottom.
    The whole heading + arrow links to about.html#contact. */
 .home-connect {
@@ -1005,10 +1022,15 @@ body.menu-open .site-nav.nav-under {
    walkthrough video by the "Explore the live site" link.
    To undo: delete this block and the matching HTML in sunquest.html. */
 .site-embed {
-  width: 100%;
-  max-width: 850px; /* overall size on large screens; centered */
+  /* Almost the full width of the screen: breaks out of the page column,
+     leaving a 1.5rem gap at each side (change 3rem to adjust: it's both gaps) */
+  width: calc(100vw - 3rem);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%); /* centered on the screen */
+  margin-top: 1rem; /* gap between the "Explore" heading and the site */
   aspect-ratio: 16 / 9; /* desktop-style window */
-  margin: 1rem auto 0; /* gap between the "Explore" heading and the site */
+  max-height: 100vh; /* never taller than the screen */
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1199,7 +1221,7 @@ body.menu-open .site-nav.nav-under {
   justify-content: center;
   align-items: center;
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 3.5rem; /* space above the icons, below the contact line */
 }
 
 /* Social icons */
