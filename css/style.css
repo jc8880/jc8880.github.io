@@ -337,7 +337,7 @@ body.menu-open .site-nav.nav-under {
    .project-title, .project-tagline, then a short line), centered. The
    short text's second line is the "Explore my work below" link. */
 .hero {
-  padding-top: calc(var(--nav-height) + 1rem); /* same as .project-page */
+  padding-top: var(--nav-height); /* same as .project-page */
   padding-bottom: 1rem;
   text-align: center;
   /* Stays pinned in place while the sections below scroll up over it */
@@ -366,7 +366,7 @@ body.menu-open .site-nav.nav-under {
 
 /* Link at the end of an intro's short text, same size, in black (instead
    of the default purple link colour): "Explore my work below" on the home
-   page, "Contact Me" on the About page */
+   page, "Let's connect!" on the About page */
 .hero-link {
   color: #000;
   white-space: nowrap;
@@ -377,7 +377,7 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-accent); /* purple on hover */
 }
 
-/* "Contact Me" on the About page: always purple, no hover change */
+/* "Let's connect!" on the About page: always purple, no hover change */
 .about-page .hero-link {
   color: var(--color-accent);
   transition: none;
@@ -511,9 +511,9 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* ---------- Project pages ---------- */
-/* Clear the floating nav, plus some breathing room */
+/* Clear the floating nav */
 .project-page {
-  padding-top: calc(var(--nav-height) + 1rem);
+  padding-top: var(--nav-height);
 }
 
 /* Project intro text (title, tagline, description above the main image):
@@ -588,6 +588,11 @@ body.menu-open .site-nav.nav-under {
 /* Space between the intro's paragraphs */
 .about-feature p + p {
   margin-top: 1em;
+}
+
+/* "Need a collaborator? Let's connect!": extra space above */
+.about-feature p.about-connect-line {
+  margin-top: 2em;
 }
 
 @media (max-width: 600px) {
