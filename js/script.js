@@ -297,26 +297,80 @@ collagePhotos.forEach((photo) => {
 // scrolls into view, and resets once it's fully off screen so the
 // animation plays again on return. Elements that come into view together
 // (like the top of the page on load) appear one after another, 0.12s apart.
+//
+// A .reveal-group (e.g. the Pavilion takeaway cards) plays its .reveal
+// items as one sequence instead: once the group is well into view, each
+// item appears data-reveal-step seconds (default 0.4) after the last,
+// however they were scrolled into view.
+//
+// An element with data-reveal-with="some-id" appears and resets together
+// with the element with that id instead of on its own. Adding
+// data-reveal-with-media="(media query)" limits that to screens matching
+// the query; otherwise it animates on its own like any other. (Used for
+// the "What's on this page" panel: beside the title on wide screens, so it
+// appears with the intro text; under the video on smaller ones.)
 const revealItems = document.querySelectorAll(".reveal");
 if (revealItems.length && "IntersectionObserver" in window) {
-  const showObserver = new IntersectionObserver(
-    (entries) => {
-      let order = 0;
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (entry.target.classList.contains("is-visible")) return;
-        entry.target.style.setProperty("--reveal-delay", `${order++ * 0.12}s`);
-        entry.target.classList.add("is-visible");
-      });
-    },
-    // Starts once the element is 10% into view, measured a little above
-    // the bottom of the screen so it's clearly on screen when it moves
-    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+  const groups = document.querySelectorAll(".reveal-group");
+  const isFollower = (el) =>
+    Boolean(el.dataset.revealWith) &&
+    (!el.dataset.revealWithMedia || matchMedia(el.dataset.revealWithMedia).matches);
+  const singles = [...revealItems].filter(
+    (el) => !el.closest(".reveal-group") && !el.dataset.revealWith
   );
+  const sometimesFollowers = [...revealItems].filter((el) => el.dataset.revealWith);
+  // Elements following this one right now (data-reveal-with its id)
+  const followers = (el) =>
+    el.id
+      ? [...document.querySelectorAll(`.reveal[data-reveal-with="${el.id}"]`)].filter(isFollower)
+      : [];
+
+  // Show one element (or a whole group, one item after another)
+  const show = (el, delay) => {
+    if (el.classList.contains("is-visible")) return delay;
+    el.classList.add("is-visible");
+    if (!el.classList.contains("reveal-group")) {
+      [el, ...followers(el)].forEach((item) => {
+        item.style.setProperty("--reveal-delay", `${delay}s`);
+        item.classList.add("is-visible");
+      });
+      return delay + 0.12;
+    }
+    const step = parseFloat(el.dataset.revealStep) || 0.4;
+    el.querySelectorAll(".reveal").forEach((item, i) => {
+      item.style.setProperty("--reveal-delay", `${delay + i * step}s`);
+      item.classList.add("is-visible");
+    });
+    return delay + 0.12;
+  };
+  const hide = (el) => {
+    el.classList.remove("is-visible");
+    followers(el).forEach((item) => item.classList.remove("is-visible"));
+    el.querySelectorAll(".reveal").forEach((item) => item.classList.remove("is-visible"));
+  };
+
+  const onShow = (entries) => {
+    let delay = 0;
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) delay = show(entry.target, delay);
+    });
+  };
+  // Starts once the element is 10% into view, measured a little above
+  // the bottom of the screen so it's clearly on screen when it moves
+  const showObserver = new IntersectionObserver(onShow, {
+    threshold: 0.1,
+    rootMargin: "0px 0px -40px 0px",
+  });
+  // Groups wait until a good part (35%) is in view, so the later items
+  // aren't still below the screen when their turn comes
+  const groupObserver = new IntersectionObserver(onShow, {
+    threshold: 0.35,
+    rootMargin: "0px 0px -40px 0px",
+  });
   const hideObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) entry.target.classList.remove("is-visible");
+        if (!entry.isIntersecting) hide(entry.target);
       });
     },
     // Only resets once the element is well clear of the screen, so it
@@ -324,15 +378,99 @@ if (revealItems.length && "IntersectionObserver" in window) {
     { threshold: 0, rootMargin: "80px 0px 80px 0px" }
   );
   // Wait for the page-to-page fade to finish first (window.revealReady is
-  // set in about.html's <head>), so the two animations don't overlap
-  (window.revealReady || Promise.resolve()).then(() =>
-    revealItems.forEach((item) => {
+  // set in the page's <head>), so the two animations don't overlap
+  (window.revealReady || Promise.resolve()).then(() => {
+    singles.forEach((item) => {
       showObserver.observe(item);
       hideObserver.observe(item);
-    })
-  );
+    });
+    groups.forEach((group) => {
+      groupObserver.observe(group);
+      hideObserver.observe(group);
+    });
+    // Elements that only follow on some screens: watch them on their own
+    // whenever they aren't following (and switch when the window resizes)
+    sometimesFollowers.forEach((item) => {
+      const update = () => {
+        if (isFollower(item)) {
+          showObserver.unobserve(item);
+          hideObserver.unobserve(item);
+          const leader = document.getElementById(item.dataset.revealWith);
+          item.classList.toggle("is-visible", Boolean(leader?.classList.contains("is-visible")));
+        } else {
+          showObserver.observe(item);
+          hideObserver.observe(item);
+        }
+      };
+      update();
+      if (item.dataset.revealWithMedia) {
+        matchMedia(item.dataset.revealWithMedia).addEventListener("change", update);
+      }
+    });
+  });
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+// ---------- Poster carousel ----------
+// Arrows scroll the track one poster at a time; the counter and the
+// arrows' disabled state follow along (also when swiping on a phone).
+document.querySelectorAll(".carousel").forEach((carousel) => {
+  const track = carousel.querySelector(".carousel-track");
+  const slides = track.querySelectorAll(".carousel-slide");
+  const prev = carousel.querySelector(".carousel-arrow--prev");
+  const next = carousel.querySelector(".carousel-arrow--next");
+  const count = carousel.nextElementSibling?.classList.contains("carousel-count")
+    ? carousel.nextElementSibling
+    : null;
+
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const goTo = (i) => {
+    const index = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: index * track.clientWidth });
+  };
+  const update = () => {
+    const i = current();
+    prev.disabled = i <= 0;
+    next.disabled = i >= slides.length - 1;
+    if (count) count.textContent = `${i + 1} / ${slides.length}`;
+  };
+
+  prev.addEventListener("click", () => goTo(current() - 1));
+  next.addEventListener("click", () => goTo(current() + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); }
+  });
+  track.addEventListener("scroll", update, { passive: true });
+  update();
+});
+
+// ---------- On this page ----------
+// Top-left list of the page's sections.
+const pageToc = document.querySelector(".page-toc");
+if (pageToc) {
+  // Position: level with the top of the page title (as it sits when the
+  // page is at the top), and lined up with the left edge of the page
+  // content, like the "Deliverable Overview" and "Takeaways" headings
+  const title = document.querySelector(".project-page h1");
+  const container = document.querySelector(".project-page .container");
+  const place = () => {
+    if (title) {
+      // offsetTop ignores the title's fade-in shift, so this is where it settles
+      let top = 0;
+      for (let el = title; el; el = el.offsetParent) top += el.offsetTop;
+      pageToc.style.top = `${top - 4}px`; // - the label's top padding
+    }
+    if (container) {
+      const left = container.getBoundingClientRect().left + window.scrollX;
+      const padding = parseFloat(getComputedStyle(container).paddingLeft);
+      pageToc.style.left = `${left + padding}px`;
+    }
+  };
+  place();
+  window.addEventListener("resize", place);
+  document.fonts?.ready.then(place); // text can shift once the fonts load
 }
 
 // ---------- Footer year ----------

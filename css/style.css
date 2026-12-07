@@ -332,6 +332,63 @@ body.menu-open .site-nav.nav-under {
   outline-offset: 2px;
 }
 
+/* ----- On this page (project pages) -----
+   "What's on this page" in light grey, with the page's sections listed
+   below. Smaller screens: in the page flow, under the main video, in the
+   text column. Wide screens: at the top-left of the page, level with the
+   title (scrolls away with it). */
+.page-toc {
+  max-width: var(--text-width);
+  margin: 3rem auto 0;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 1000px) {
+  .page-toc {
+    position: absolute; /* stays at the top of the page, not on screen */
+    top: 6rem; /* script.js lines it up with the page title */
+    left: 1.5rem; /* script.js lines it up with the page content */
+    z-index: 99; /* under the nav's white bar as it scrolls away */
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.page-toc-label {
+  margin: 0;
+  padding-top: 0.25rem;
+  color: #b4b9be; /* light grey */
+}
+
+.page-toc-list {
+  margin: 0;
+  padding: 0.8rem 0 0;
+  list-style: none;
+}
+
+.page-toc-list li + li {
+  margin-top: 0.3rem;
+}
+
+.page-toc-list a {
+  color: #b4b9be;
+  transition: color 0.2s;
+}
+
+.page-toc-list a:hover {
+  color: var(--color-accent); /* purple */
+}
+
+/* Where its links land: the page normally stops a nav's height
+   (--nav-height) above a linked section, but jumping down the page hides
+   the nav, so stop just 2.5rem above the section's heading instead.
+   The Takeaways link points at its heading, not the section, to skip the
+   grid paper's padding above it. */
+#deliverables,
+#takeaways-heading {
+  scroll-margin-top: calc(2.5rem - var(--nav-height));
+}
+
 /* ---------- 5. Hero ---------- */
 /* Laid out exactly like the top of the About page (same classes:
    .project-title, .project-tagline, then a short line), centered. The
@@ -518,7 +575,7 @@ body.menu-open .site-nav.nav-under {
 
 /* Project intro text (title, tagline, description above the main image):
    narrower than the images, and centered on the page */
-.project-page .container > :is(h1.project-title, .project-tagline, p:not([class])) {
+.project-page .container > :is(h1.project-title, .project-tagline, p:not([class]), p.project-intro) {
   max-width: var(--text-width);
   margin-left: auto;
   margin-right: auto;
@@ -795,10 +852,16 @@ body.menu-open .site-nav.nav-under {
    the line colour. The negative bottom margin keeps "Thanks for browsing"
    the same distance below the collage as before (it sits in the fade). */
 .about-grid-band {
-  --grid-size: 28px;
-  --grid-line: rgba(31, 35, 40, 0.06);
   margin: 2rem 0 -6rem; /* top + padding-top = the 9rem gap above the collage */
   padding: 7rem 0 6rem;
+}
+
+/* The grid-paper look itself, shared by the About collage band and the
+   Pavilion page's Takeaways section */
+.about-grid-band,
+.grid-paper {
+  --grid-size: 28px;
+  --grid-line: rgba(31, 35, 40, 0.06);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
@@ -916,11 +979,11 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* About page sections and the Work page's "connect" link: each starts invisible and a little higher up, then
+/* About page sections, the Work page's "connect" link and the Pavilion page sections: each starts invisible and a little higher up, then
    drifts down into place and fades in as it scrolls into view
    (.is-visible is added by script.js). Uses the `translate` property, not
    `transform`, so it doesn't clash with the collage's centring transform.
-   Only applies when JavaScript is on (the "js" class set in about.html),
+   Only applies when JavaScript is on (the "js" class set in each page's <head>),
    so the page still shows everything without it.
    The transition is only on .is-visible, so when a section scrolls off
    screen it resets instantly (out of sight) and can play again on return. */
@@ -941,6 +1004,27 @@ body.menu-open .site-nav.nav-under {
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     translate: none; /* fade only, no movement */
+  }
+}
+
+/* Pavilion takeaway cards: a slower, longer fade-in, so each card is seen
+   arriving on its own (script.js also spaces them 0.4s apart, set by
+   data-reveal-step on the list in pavilion.html) */
+.js .takeaway-card.reveal {
+  translate: 0 -20px;
+}
+
+.js .takeaway-card.reveal.is-visible {
+  translate: none;
+  transition:
+    opacity 0.7s ease-out,
+    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .takeaway-card.reveal {
+    translate: none;
   }
 }
 
@@ -1015,6 +1099,237 @@ body.menu-open .site-nav.nav-under {
   max-width: 1000px; /* only kicks in on wide screens; matches the home page card grid */
   height: auto;
   margin: 6rem auto 0; /* centered once it's narrower than the column */
+}
+
+/* Trial (Pavilion): left edge lines up with the text above, right edge
+   with the page's content edge. To undo: remove this block and the
+   "project-main-image--text-left" class in pavilion.html */
+.project-main-image--text-left {
+  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+  width: calc(100% - var(--text-indent));
+  max-width: none;
+  margin-top: 4rem; /* closer to the text above (other pages: 6rem) */
+  margin-left: var(--text-indent);
+  margin-right: 0;
+}
+
+/* ----- Section heading on project pages -----
+   Same large type as .project-tagline, with space above */
+.section-heading {
+  margin: 13rem 0 2rem; /* big gap from the section above */
+  text-align: center;
+}
+
+/* Deliverable Overview: heading above the posters on narrow screens;
+   on wide screens the heading sits on the left, posters on the right */
+@media (min-width: 900px) {
+  .poster-section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start; /* heading lines up with the top of the poster */
+    gap: 3rem;
+    margin-top: 13rem; /* big gap from the section above */
+  }
+
+  .poster-section .section-heading {
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* ----- Poster carousel (Pavilion) -----
+   Shows one poster at a time; the arrows (or a swipe) scroll the
+   track sideways and it snaps to the next poster. */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hide the scrollbar (Firefox) */
+  /* Poster width (shrinks to fit narrow screens) */
+  width: min(480px, 100%);
+  flex-shrink: 1;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none; /* hide the scrollbar (Chrome, Safari) */
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+  scroll-snap-align: center;
+}
+
+.carousel-arrow {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.carousel-arrow .link-arrow {
+  margin: 0;
+  filter: brightness(0); /* turns the purple arrow.svg black */
+}
+
+.carousel-arrow:hover {
+  opacity: 0.7;
+}
+
+/* No arrow when there's nowhere to go (space is kept so the poster doesn't shift) */
+.carousel-arrow:disabled {
+  visibility: hidden;
+}
+
+.carousel-count {
+  color: var(--color-accent);
+  font-size: 0.85rem; /* same as "What's on this page" */
+}
+
+/* Big gap between the posters and the next section */
+.poster-section {
+  margin-bottom: 13rem;
+}
+
+/* ----- Takeaways (Pavilion) -----
+   One point per coloured rectangle, in a single column. On wide screens
+   the "Takeaways" heading sits on the left with the points on the right,
+   like Deliverable Overview above. Each card sets its colour in the HTML
+   with style="--card-color: ...", plus "--card-text: ..." for dark text.
+
+   The grid paper reaches 6rem past the heading and cards (padding) and
+   fades out at the top and bottom (see .grid-paper). The margins keep the
+   gaps at 13rem: the top -6rem combines with the posters' 13rem bottom
+   margin to leave 7rem (+ 6rem padding); the bottom 7rem replaces
+   Back/Next's 3rem (+ 6rem padding). */
+.takeaways {
+  margin: -6rem 0 7rem;
+  padding: 6rem 0;
+}
+
+.takeaways .section-heading {
+  margin-top: 0;
+}
+
+.takeaway-list {
+  display: grid;
+  gap: 0.5rem; /* same gap as the home page cards */
+  width: min(480px, 100%); /* same width as the posters */
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.takeaway-card {
+  position: relative; /* lets the arrow sit just outside its left edge */
+  padding: 1.5rem 1.75rem;
+  color: var(--card-text, #fff);
+  background: var(--card-color, var(--color-accent));
+}
+
+/* Black arrow outside each card's left edge, pointing at it;
+   slides right a little when the card is hovered */
+.takeaway-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.9rem;
+  width: 0.9rem;
+  height: 1rem;
+  margin-top: -0.5rem; /* centred on the card's height */
+  background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
+  filter: brightness(0); /* turns the purple arrow.svg black */
+  transition: transform 0.25s ease;
+}
+
+.takeaway-card:hover::before {
+  transform: translateX(0.4rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .takeaway-card::before {
+    transition: none;
+  }
+}
+
+/* Phones: make room for the arrows inside the screen edge */
+@media (max-width: 600px) {
+  .takeaway-list {
+    padding-left: 1.9rem;
+  }
+}
+
+/* Main point: same look as the home page card titles, a little smaller */
+.takeaway-card h3 {
+  margin: 0 0 0.5rem;
+  color: inherit; /* --card-text */
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Small text explaining the point */
+.takeaway-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* Wide screens: heading on the left, points on the right, both lined up
+   at the top (same breakpoint and layout as .poster-section) */
+@media (min-width: 900px) {
+  .takeaways-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .takeaways-layout .section-heading {
+    margin: 0;
+    text-align: left;
+  }
+
+  /* Leave room for the space the poster's right arrow takes up, so the
+     cards' edges line up with the poster above (arrow + its padding + gap) */
+  .takeaways-layout .takeaway-list {
+    margin-right: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+}
+
+/* On phones, tighten the arrows so the poster gets more width */
+@media (max-width: 600px) {
+  .carousel {
+    gap: 0.25rem;
+  }
+
+  .carousel-arrow {
+    padding: 0.25rem;
+    font-size: 1.5rem;
+  }
 }
 
 /* ----- Live site embed (Sunquest) -----
@@ -1199,6 +1514,13 @@ body.menu-open .site-nav.nav-under {
 .project-pager a:last-child {
   margin-left: auto;
   text-align: right;
+}
+
+/* Back/Next arrows: a little bigger than other link arrows (0.55em),
+   lowered so they stay centred on the text */
+.project-pager .link-arrow {
+  height: 0.7em;
+  vertical-align: -0.045em;
 }
 
 /* ---------- 7. Footer ---------- */
