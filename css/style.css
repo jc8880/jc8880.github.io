@@ -19,8 +19,10 @@
    doesn't flash between pages. */
 @font-face {
   font-family: "Assistant";
-  src: url("../assets/fonts/Assistant/Assistant-Latin.woff2") format("woff2"),
-       url("../assets/fonts/Assistant/Assistant-VariableFont_wght.ttf") format("truetype");
+  src:
+    url("../assets/fonts/Assistant/Assistant-Latin.woff2") format("woff2"),
+    url("../assets/fonts/Assistant/Assistant-VariableFont_wght.ttf")
+      format("truetype");
   font-weight: 200 800;
   font-style: normal;
   font-display: fallback;
@@ -28,8 +30,11 @@
 
 @font-face {
   font-family: "DM Serif Text";
-  src: url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2") format("woff2"),
-       url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular.ttf") format("truetype");
+  src:
+    url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2")
+      format("woff2"),
+    url("../assets/fonts/DM_Serif_Text/DMSerifText-Regular.ttf")
+      format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: fallback;
@@ -77,7 +82,8 @@
   --color-accent: #5756a4;
   --color-border: #e1e4e8;
 
-  --font-body: "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body:
+    "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-name: "DM Serif Text", Georgia, serif;
 
   --max-width: 1100px;
@@ -313,7 +319,9 @@ body.menu-open .site-nav.nav-under {
   display: block;
   height: 3px;
   background: var(--color-text);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
 }
 
 /* The two lines turn into an X while the menu is open. Each moves
@@ -418,7 +426,9 @@ body.menu-open .site-nav.nav-under {
 
 /* Same centered text column as the About page */
 .hero .container {
-  max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
+  max-width: calc(
+    var(--text-width) + 3rem
+  ); /* + the container's side padding */
 }
 
 /* Link at the end of an intro's short text, same size, in black (instead
@@ -471,7 +481,9 @@ body.menu-open .site-nav.nav-under {
   display: block;
   color: inherit;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s;
 }
 
 /* With an odd number of projects, the last card sits alone on its row:
@@ -480,7 +492,9 @@ body.menu-open .site-nav.nav-under {
   .project-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
-    width: calc(50% - 0.25rem); /* one column: half the grid minus half the 0.5rem gap */
+    width: calc(
+      50% - 0.25rem
+    ); /* one column: half the grid minus half the 0.5rem gap */
   }
 }
 
@@ -535,7 +549,11 @@ body.menu-open .site-nav.nav-under {
   padding: 1.25rem;
   text-align: center;
   color: var(--card-text, #fff);
-  background: color-mix(in srgb, var(--card-color, var(--color-accent)) 80%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--card-color, var(--color-accent)) 80%,
+    transparent
+  );
   transition: opacity 0.25s ease;
 }
 
@@ -575,7 +593,9 @@ body.menu-open .site-nav.nav-under {
 
 /* Project intro text (title, tagline, description above the main image):
    narrower than the images, and centered on the page */
-.project-page .container > :is(h1.project-title, .project-tagline, p:not([class]), p.project-intro) {
+.project-page
+  .container
+  > :is(h1.project-title, .project-tagline, p:not([class]), p.project-intro) {
   max-width: var(--text-width);
   margin-left: auto;
   margin-right: auto;
@@ -603,7 +623,9 @@ body.menu-open .site-nav.nav-under {
    in the same text column); the "Want to connect" block stays centered */
 
 .about-page .container {
-  max-width: calc(var(--text-width) + 3rem); /* + the container's side padding */
+  max-width: calc(
+    var(--text-width) + 3rem
+  ); /* + the container's side padding */
 }
 
 /* Intro text with a small photo beside it;
@@ -778,12 +800,16 @@ body.menu-open .site-nav.nav-under {
   line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0; /* tight, so long words like "Environmental" fit */
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
   /* Scroll wave: as you scroll past the grid, script.js sets --expand
      (0 to 1) on each square in turn, top-left to bottom-right, so each
      one grows and shows its name, then shrinks as the next one grows */
   position: relative;
-  transform: scale(calc(1 + 0.6 * var(--expand, 0))); /* up to 1.6x (2.2x when hovered or opened) */
+  transform: scale(
+    calc(1 + 0.6 * var(--expand, 0))
+  ); /* up to 1.6x (2.2x when hovered or opened) */
   box-shadow: 0 16px 32px -14px rgba(0, 0, 0, calc(0.35 * var(--expand, 0)));
 }
 
@@ -938,7 +964,9 @@ body.menu-open .site-nav.nav-under {
   line-height: 1.3;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   pointer-events: none;
 }
 
@@ -996,9 +1024,13 @@ body.menu-open .site-nav.nav-under {
   opacity: 1;
   translate: none;
   transition:
-    opacity 0.35s ease-out, /* quick fade, so it's mostly opaque early on */
-    translate 1s cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
-  transition-delay: var(--reveal-delay, 0s); /* staggers sections that appear together */
+    opacity 0.35s ease-out,
+    /* quick fade, so it's mostly opaque early on */ translate 1s
+      cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
+  transition-delay: var(
+    --reveal-delay,
+    0s
+  ); /* staggers sections that appear together */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1212,12 +1244,12 @@ body.menu-open .site-nav.nav-under {
    with style="--card-color: ...", plus "--card-text: ..." for dark text.
 
    The grid paper reaches 6rem past the heading and cards (padding) and
-   fades out at the top and bottom (see .grid-paper). The margins keep the
-   gaps at 13rem: the top -6rem combines with the posters' 13rem bottom
-   margin to leave 7rem (+ 6rem padding); the bottom 7rem replaces
-   Back/Next's 3rem (+ 6rem padding). */
+   fades out at the top and bottom (see .grid-paper). The top -6rem
+   combines with the posters' 13rem bottom margin to leave 7rem
+   (+ 6rem padding = 13rem). There's no bottom margin, so the Next
+   Project link sits closer: its 3rem margin + 6rem padding = 9rem. */
 .takeaways {
-  margin: -6rem 0 7rem;
+  margin: -6rem 0 1rem;
   padding: 6rem 0;
 }
 
@@ -1488,39 +1520,25 @@ body.menu-open .site-nav.nav-under {
 }
 
 .park-main-crop img {
-  width: 109.96%;          /* 3300 / 3001 */
+  width: 109.96%; /* 3300 / 3001 */
   max-width: none;
-  margin-left: -4.93%;     /* 148 / 3001 */
-  margin-top: -4.3%;       /* 129 / 3001 (vertical % is based on width) */
+  margin-left: -4.93%; /* 148 / 3001 */
+  margin-top: -4.3%; /* 129 / 3001 (vertical % is based on width) */
 }
 /* Bottom of each project page, above the footer:
-   "Back to projects" on the left, "Next: ..." on the right.
-   They always stay on one row; on narrow screens the "Next" text
-   wraps onto a second line instead of dropping below "Back". */
+   a single "Next: ..." link, centred. */
 .project-pager {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem 2rem;
-  margin-top: 3rem;
+  justify-content: center;
+  text-align: center;
 }
 
-/* "Back" keeps its width on one line */
-.project-pager a:first-child {
-  flex-shrink: 0;
-}
-
-/* "Next" stays on the right and wraps its own text if needed */
-.project-pager a:last-child {
-  margin-left: auto;
-  text-align: right;
-}
-
-/* Back/Next arrows: a little bigger than other link arrows (0.55em),
-   lowered so they stay centred on the text */
+/* Next arrow: beside the text, much bigger than other link arrows
+   (0.55em), lowered so it stays centred on the text */
 .project-pager .link-arrow {
-  height: 0.7em;
-  vertical-align: -0.045em;
+  height: 1.1em;
+  vertical-align: middle;
+  margin-left: 0.4em;
 }
 
 /* ---------- 7. Footer ---------- */
