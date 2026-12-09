@@ -1169,14 +1169,20 @@ body.menu-open .site-nav.nav-under {
   }
 
   .poster-section .section-note {
-    max-width: none; /* text runs the full width of the left column */
     margin: 1rem 0 0;
   }
 }
 
-/* Deliverable Overview heading and its small text are left-aligned */
+/* Overview small text: kept short (38ch) on all screens */
+.poster-section .section-note {
+  max-width: 38ch;
+}
+
+/* Deliverable Overview heading and its small text are left-aligned;
+   the heading is red (same red as the home page card) */
 .poster-section .section-heading {
   text-align: left;
+  color: #c8433a;
 }
 
 /* Single column: the heading and small text line up with the poster's
@@ -1206,14 +1212,15 @@ body.menu-open .site-nav.nav-under {
   text-align: left;
 }
 
-/* Small text: under the sketches and their arrows, same width as the
-   page intro text (not the 40ch default) */
+/* Small text: under the sketches and their arrows; kept short (38ch),
+   like the Overview text */
 .approach-section .section-note {
-  max-width: var(--text-width);
+  max-width: 38ch;
   margin: 1.5rem 0 0;
 }
 
-/* Case study: small text straight under the heading, same width */
+/* Case study: small text straight under the heading, same width as the
+   page intro text */
 .case-study-section .section-note {
   max-width: var(--text-width);
 }
