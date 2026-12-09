@@ -292,13 +292,13 @@ collagePhotos.forEach((photo) => {
   });
 });
 
-// ---------- About sections fade in on scroll ----------
+// ---------- Fade in on scroll (.reveal, any page) ----------
 // Each .reveal element fades in and settles into place whenever it
 // scrolls into view, and resets once it's fully off screen so the
 // animation plays again on return. Elements that come into view together
 // (like the top of the page on load) appear one after another, 0.12s apart.
 //
-// A .reveal-group (e.g. the Pavilion takeaway cards) plays its .reveal
+// A .reveal-group (e.g. a project page's takeaway cards) plays its .reveal
 // items as one sequence instead: once the group is well into view, each
 // item appears data-reveal-step seconds (default 0.4) after the last,
 // however they were scrolled into view.
@@ -412,9 +412,11 @@ if (revealItems.length && "IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-// ---------- Poster carousel ----------
-// Arrows scroll the track one poster at a time; the counter and the
+// ---------- Carousel ----------
+// Used by the carousel section on project pages (e.g. Pavilion's posters).
+// Arrows scroll the track one image at a time; the counter and the
 // arrows' disabled state follow along (also when swiping on a phone).
+// Works for any number of carousels on a page.
 document.querySelectorAll(".carousel").forEach((carousel) => {
   const track = carousel.querySelector(".carousel-track");
   const slides = track.querySelectorAll(".carousel-slide");
@@ -446,16 +448,18 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
   update();
 });
 
-// ---------- Sketch carousel ----------
-// The strip scrolls on its own (CSS animation). The arrows below jump it
-// forward or back by one sketch with a short glide, then it carries on.
-// With reduced motion (no animation) they scroll the strip instead.
-document.querySelectorAll(".sketch-marquee").forEach((marquee) => {
+// ---------- Scrolling image strip ----------
+// Used in project page text sections (e.g. Pavilion's sketches). The strip
+// scrolls on its own (CSS animation). The arrows below jump it forward or
+// back by one image with a short glide, then it carries on. With reduced
+// motion (no animation) they scroll the strip instead. Works for any
+// number of strips on a page.
+document.querySelectorAll(".image-strip").forEach((marquee) => {
   const controls = marquee.nextElementSibling;
-  if (!controls?.classList.contains("sketch-controls")) return;
-  const rows = [...marquee.querySelectorAll(".sketch-row")];
+  if (!controls?.classList.contains("image-strip-controls")) return;
+  const rows = [...marquee.querySelectorAll(".image-strip-row")];
 
-  // One sketch plus the gap after it, in pixels
+  // One image plus the gap after it, in pixels
   const stepPx = () =>
     rows[0].querySelector("li").offsetWidth +
     parseFloat(getComputedStyle(rows[0]).columnGap);
@@ -470,7 +474,7 @@ document.querySelectorAll(".sketch-marquee").forEach((marquee) => {
       return;
     }
     const duration = anims[0].effect.getComputedTiming().duration;
-    // Time the animation takes to move one sketch
+    // Time the animation takes to move one image
     const shift = leftover + (dir * duration * stepPx()) / rows[0].offsetWidth;
     const from = anims[0].currentTime;
     const t0 = performance.now();
@@ -490,17 +494,18 @@ document.querySelectorAll(".sketch-marquee").forEach((marquee) => {
     frame = requestAnimationFrame(step);
   };
 
-  controls.querySelector(".sketch-arrow--prev").addEventListener("click", () => nudge(-1));
-  controls.querySelector(".sketch-arrow--next").addEventListener("click", () => nudge(1));
+  controls.querySelector(".image-strip-arrow--prev").addEventListener("click", () => nudge(-1));
+  controls.querySelector(".image-strip-arrow--next").addEventListener("click", () => nudge(1));
 });
 
-// ---------- On this page ----------
-// Top-left list of the page's sections.
+// ---------- On this page (project pages) ----------
+// "What's on this page" list. On wide screens (see css/style.css) it sits
+// at the top-left; this places it.
 const pageToc = document.querySelector(".page-toc");
 if (pageToc) {
   // Position: level with the top of the page title (as it sits when the
   // page is at the top), and lined up with the left edge of the page
-  // content, like the "Deliverable Overview" and "Takeaways" headings
+  // content, like the "Overview" and "Takeaways" headings
   const title = document.querySelector(".project-page h1");
   const container = document.querySelector(".project-page .container");
   const place = () => {

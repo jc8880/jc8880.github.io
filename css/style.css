@@ -1,14 +1,21 @@
 /* ==========================================================
    style.css — All site styling
-   Sections:
-   1. Variables (colors, fonts, spacing)
+   In file order:
+   - Fonts and page transitions
+   1. Variables (colours, fonts, widths)
    2. Base / reset
-   3. Layout helpers
-   4. Navigation
-   5. Hero
-   6. Projects
-   7. Footer
-   8. Responsive (mobile)
+   3. Layout helpers (container, grid paper)
+   4. Navigation (+ "On this page" list on project pages)
+   5. Hero (home page intro)
+   6. Projects (home page cards, "Want to connect" link)
+   7. Project pages: intro, main image, PROJECT PAGE SECTIONS (body
+      sections and Takeaways), live site embed (Sunquest), link arrows,
+      captions, Park sketch image, Next project link
+   8. About page: intro, contact block, interests, photo collage
+   9. Fade-in on scroll (.reveal, any page)
+   10. Footer (+ About page contact buttons and icons)
+   11. Responsive (mobile nav, smaller section padding, one-column cards)
+   Most other screen-size rules sit right next to the styles they change.
    ========================================================== */
 
 /* ---------- Fonts (self-hosted in assets/fonts) ----------
@@ -88,6 +95,8 @@
 
   --max-width: 1100px;
   --text-width: 605px; /* text column: hero, project intros, About page */
+  --note-width: 38ch; /* small text under section headings (.section-note) */
+  --caption-width: 62ch; /* image captions */
   --nav-height: 88px; /* space reserved for the floating nav */
   --radius: 8px;
 }
@@ -144,23 +153,25 @@ section {
   padding: 5rem 0;
 }
 
-.section-title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: var(--color-accent);
-  color: #fff;
-  border-radius: var(--radius);
-  font-weight: 600;
-  transition: opacity 0.2s;
-}
-
-.btn:hover {
-  opacity: 0.85;
+/* Grid-paper background: faint square grid that fades out at the top and
+   bottom so it has no hard edges. Used behind the About page collage and
+   the project pages' Takeaways. --grid-size is the size of each square;
+   --grid-line is the line colour. */
+.grid-paper {
+  --grid-size: 28px;
+  --grid-line: rgba(31, 35, 40, 0.06);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
 }
 
 /* ---------- 4. Navigation ---------- */
@@ -363,15 +374,13 @@ body.menu-open .site-nav.nav-under {
 }
 
 .page-toc-label {
-  margin: 0;
   padding-top: 0.25rem;
   color: #b4b9be; /* light grey */
 }
 
 .page-toc-list {
-  margin: 0;
   padding: 0.8rem 0 0;
-  list-style: none;
+  list-style: none; /* an <ol>, so the base "ul" rule doesn't cover it */
 }
 
 .page-toc-list li + li {
@@ -387,15 +396,8 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-accent); /* purple */
 }
 
-/* Where its links land: each link points at a section's heading (the
-   id goes on the .section-heading), and every section heading stops 2.5rem
-   below the top of the screen. The page normally leaves a nav's height
-   (--nav-height) above a linked spot, but jumping down the page hides the
-   nav, so that space isn't needed. A new section just needs its id on its
-   heading. */
-.section-heading {
-  scroll-margin-top: calc(2.5rem - var(--nav-height));
-}
+/* Where its links land: each link points at a section's heading (the id
+   goes on the .section-heading); see "Section heading" further down. */
 
 /* ---------- 5. Hero ---------- */
 /* Laid out exactly like the top of the About page (same classes:
@@ -424,11 +426,11 @@ body.menu-open .site-nav.nav-under {
   background: var(--color-bg);
 }
 
-/* Same centered text column as the About page */
-.hero .container {
-  max-width: calc(
-    var(--text-width) + 3rem
-  ); /* + the container's side padding */
+/* Home page intro and About page: a centered text column
+   (--text-width + the container's 1.5rem side padding) */
+.hero .container,
+.about-page .container {
+  max-width: calc(var(--text-width) + 3rem);
 }
 
 /* Link at the end of an intro's short text, same size, in black (instead
@@ -529,7 +531,6 @@ body.menu-open .site-nav.nav-under {
 
 /* Card thumbnail — cropped to fill a fixed-height box */
 .project-image {
-  display: block;
   width: 100%;
   aspect-ratio: 5 / 4;
   object-fit: cover;
@@ -585,7 +586,45 @@ body.menu-open .site-nav.nav-under {
   font-weight: 600;
 }
 
-/* ---------- Project pages ---------- */
+/* ----- Home page: "Want to connect with me?" -----
+   Block at the bottom of the home page.
+   The whole heading + arrow links to about.html#contact. */
+.home-connect {
+  text-align: center;
+  padding: 8rem 0 12rem; /* space above (projects) and below (footer) */
+}
+
+.home-connect-link {
+  display: inline-flex; /* heading and arrow side by side */
+  align-items: center;
+  gap: 0.6rem; /* space between text and arrow */
+  color: var(--color-text);
+}
+
+.home-connect-link .about-connect {
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.home-connect-arrow {
+  width: 0.85rem; /* arrow size */
+  height: auto;
+  flex-shrink: 0;
+  filter: brightness(0); /* turns the purple arrow.svg black */
+  transition: filter 0.2s;
+}
+
+/* Hover: heading turns purple, and the arrow goes back to its own
+   purple (arrow.svg is drawn in the accent colour) */
+.home-connect-link:hover .about-connect {
+  color: var(--color-accent);
+}
+
+.home-connect-link:hover .home-connect-arrow {
+  filter: none;
+}
+
+/* ---------- 7. Project pages ---------- */
 /* Clear the floating nav */
 .project-page {
   padding-top: var(--nav-height);
@@ -620,14 +659,659 @@ body.menu-open .site-nav.nav-under {
   margin: 1px 0 1rem; /* small gap to the heading above; gap to the short description below */
 }
 
-/* About page: the intro is laid out like the project pages (left-aligned,
-   in the same text column); the "Want to connect" block stays centered */
-
-.about-page .container {
-  max-width: calc(
-    var(--text-width) + 3rem
-  ); /* + the container's side padding */
+/* Large main image on a project page, below the description */
+.project-main-image {
+  display: block;
+  width: 100%;
+  max-width: 1000px; /* only kicks in on wide screens; matches the home page card grid */
+  height: auto;
+  margin: 6rem auto 0; /* centered once it's narrower than the column */
 }
+
+/* Optional variant (add class "project-main-image--text-left", as on
+   pavilion.html): left edge lines up with the intro text above, right
+   edge with the page's content edge, and a little closer to the text */
+.project-main-image--text-left {
+  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+  width: calc(100% - var(--text-indent));
+  max-width: none;
+  margin-top: 4rem; /* closer to the text above (other pages: 6rem) */
+  margin-left: var(--text-indent);
+  margin-right: 0;
+}
+
+/* ====================================================================
+   PROJECT PAGE SECTIONS
+   Every project page follows the same structure (pavilion.html is the
+   working example; copy it to start a new page):
+
+   1. Intro: title, tagline, intro text, main image or video, and the
+      "What's on this page" list. See "Project pages" and "On this page".
+
+   2. Body: any number of sections, in any order, each built from one of
+      these blocks. Section names and headings differ per page; only the
+      classes matter.
+      - Carousel section (.carousel-section): heading and small text on the
+        left, a one-at-a-time carousel on the right (e.g. Pavilion's
+        posters). See "Carousel section" and "Carousel".
+      - Text section (.text-section): heading and small text, with
+        anything under it. Optional pieces to drop in:
+          .image-strip  a strip of small images that scrolls on its own
+          .image-pair      two captioned images side by side
+        See "Text sections", "Scrolling image strip" and "Image pair".
+
+   3. Takeaways: heading and coloured cards on a grid-paper band.
+      See "Takeaways".
+
+   Shared by all of them: .section-heading (big heading) and
+   .section-note (small text under it); widths are set once in :root
+   (--text-width, --note-width, --caption-width).
+   ==================================================================== */
+
+/* ----- Section heading -----
+   Same large type as .project-tagline, with space above.
+   "What's on this page" links stop with the heading 2.5rem below the top
+   of the screen: the page normally leaves a nav's height (--nav-height)
+   above a linked spot, but jumping down the page hides the nav, so that
+   space isn't needed. Any section just needs an id on its heading and a
+   matching link in the list. */
+.section-heading {
+  margin: 13rem 0 2rem; /* big gap from the section above */
+  text-align: center;
+  scroll-margin-top: calc(2.5rem - var(--nav-height));
+}
+
+/* ----- Carousel section (.carousel-section) -----
+   Heading and small text (in .carousel-intro) above the carousel on narrow
+   screens; on wide screens the text sits on the left, carousel on the
+   right */
+@media (min-width: 900px) {
+  .carousel-section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start; /* heading lines up with the top of the poster */
+    gap: 4rem; /* space between the text side and the poster side */
+    margin-top: 13rem; /* big gap from the section above */
+  }
+
+  .carousel-section .section-heading {
+    margin: 0;
+  }
+
+  .carousel-section .section-note {
+    margin: 1rem 0 0;
+  }
+}
+
+/* Carousel section heading: red (same red as the home page card).
+   Delete this rule to keep it the normal text colour. */
+.carousel-section .section-heading {
+  color: #c8433a;
+}
+
+/* Single column: the heading and small text line up with the carousel
+   image's left edge. Same width as the image (.carousel-track), minus the
+   space each arrow takes up beside it (arrow 1.5rem + .carousel gap
+   0.9rem). Only the carousel section does this (its arrows sit beside
+   the image); every other section runs between the page margins. */
+@media (max-width: 899px) {
+  .carousel-intro {
+    width: min(480px, 100% - 4.8rem);
+    margin: 0 auto;
+  }
+}
+
+/* Phones: the carousel image runs between the page margins (its arrows
+   move below it), so the heading and small text do too */
+@media (max-width: 600px) {
+  .carousel-intro {
+    width: auto;
+  }
+}
+
+/* ----- Text sections (.text-section) -----
+   Left-aligned heading and small text, with everything running between
+   the page's side margins (like the intro at the top). Used for most
+   body sections (e.g. Pavilion's Sketches and Case study); a new one
+   only needs this class. */
+.text-section .section-heading {
+  max-width: var(--text-width);
+}
+
+/* Left-aligned body section headings (Takeaways handles its own) */
+.carousel-section .section-heading,
+.text-section .section-heading {
+  text-align: left;
+}
+
+/* Small text placed under a scrolling image strip (after its arrows)
+   rather than straight under the heading */
+.image-strip-controls + .section-note {
+  margin: 1.5rem 0 0;
+}
+
+/* ----- Image pair (.image-pair) -----
+   Two captioned images side by side at the same height (flex-grow = each
+   image's width / height, set as --ratio on each <figure> in the HTML);
+   stacked below 900px. Works in any text section. */
+.image-pair {
+  display: flex;
+  gap: 1rem;
+}
+
+.image-pair figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.image-pair img {
+  width: 100%;
+  height: auto;
+}
+
+/* Caption under each image: centered (same look as .section-note) */
+.image-pair figcaption {
+  max-width: var(--caption-width);
+  margin: 0.75rem auto 0; /* centered under the image */
+  text-align: center;
+}
+
+/* Stacked at the same point the carousel section and Takeaways go to one column */
+@media (max-width: 899px) {
+  .image-pair {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+/* ----- Scrolling image strip (.image-strip) -----
+   Small square images (e.g. Pavilion's sketches) in a strip that scrolls
+   left on its own and loops, with arrows below (.image-strip-controls) to
+   move it along. The HTML lists the images twice (the second list is a
+   copy); both lists move by their own width, so the copy slides into the
+   original's place and the loop is seamless. Works in any text section. */
+.image-strip {
+  display: flex;
+  overflow: hidden;
+}
+
+.image-strip-row {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding-right: 0.5rem; /* same as the gap, so the copy follows on evenly */
+  animation: image-strip-scroll 55s linear infinite; /* lower = faster */
+}
+
+.image-strip-row img {
+  /* Image size. Big enough that the strip never shows the same image
+     twice at once: all the images in one list (each size + 0.5rem gap)
+     must be wider than the widest strip (1052px) plus one image. With 6
+     images that's at least ~200px; with fewer images, go bigger. */
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Arrows below the strip (same arrows as the poster carousel) */
+.image-strip-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+@keyframes image-strip-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Reduced motion: no movement; the strip can be scrolled sideways instead */
+@media (prefers-reduced-motion: reduce) {
+  .image-strip {
+    overflow-x: auto;
+  }
+
+  .image-strip-row {
+    animation: none;
+  }
+
+  .image-strip-row[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Small text under a section heading, in any body section */
+.section-note {
+  max-width: var(--note-width);
+  margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
+  text-align: left;
+  /* Evens out the line lengths, so a short word at the end of a line
+     moves down instead of leaving the last line short */
+  text-wrap: balance;
+}
+
+/* Small text look, shared by section notes and image captions */
+.section-note,
+.image-pair figcaption {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ----- Carousel (.carousel, inside a carousel section) -----
+   Shows one image at a time (e.g. Pavilion's posters); the arrows (or a
+   swipe) scroll the track sideways and it snaps to the next image. The
+   "1 / 2" count below updates itself (js/script.js). */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem; /* space between the arrows and the poster */
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hide the scrollbar (Firefox) */
+  /* Image width (shrinks to fit narrow screens). A fixed width plus
+     max-width, not min(480px, 100%): the percentage made the carousel's
+     grid column far wider than the image, leaving blank space at its sides */
+  width: 480px;
+  max-width: 100%;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none; /* hide the scrollbar (Chrome, Safari) */
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  scroll-snap-align: center;
+}
+
+.carousel-arrow {
+  flex-shrink: 0;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.carousel-arrow .link-arrow {
+  margin: 0;
+  filter: brightness(0); /* turns the purple arrow.svg black */
+}
+
+.carousel-arrow:hover {
+  opacity: 0.7;
+}
+
+/* No arrow when there's nowhere to go (space is kept so the image doesn't shift) */
+.carousel-arrow:disabled {
+  visibility: hidden;
+}
+
+.carousel-count {
+  color: var(--color-accent);
+  font-size: 0.85rem; /* same as "What's on this page" */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+}
+
+/* Phones: the carousel image takes the full width between the page
+   margins, and the arrows move below it, on either side of the "1 / 2"
+   count.
+   .carousel steps aside (display: contents) so the arrows, poster and
+   count can all be placed on one grid. */
+@media (max-width: 600px) {
+  .carousel-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .carousel-wrap .carousel {
+    display: contents;
+  }
+
+  .carousel-wrap .carousel-track {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .carousel-wrap .carousel-arrow--prev {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .carousel-wrap .carousel-count {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .carousel-wrap .carousel-arrow--next {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .carousel-arrow {
+    font-size: 1.5rem; /* smaller arrows */
+  }
+}
+
+/* Big gap after every body section (before the next one or Takeaways) */
+.carousel-section,
+.text-section {
+  margin-bottom: 13rem;
+}
+
+/* ----- Takeaways (.takeaways, last section of every project page) -----
+   One point per coloured rectangle, in a single column. On wide screens
+   the heading sits on the left with the points on the right, like the
+   carousel section. Each card sets its colour in the HTML with
+   style="--card-color: ...", plus "--card-text: ..." for dark text.
+   Keep id="takeaways-heading" on the heading so the "What's on this
+   page" link and aria-labelledby find it.
+
+   The grid paper reaches 6rem past the heading and cards (padding) and
+   fades out at the top and bottom (see .grid-paper). The top -6rem
+   combines with the last body section's 13rem bottom margin to leave
+   7rem (+ 6rem padding = 13rem). There's no bottom margin, so the Next
+   Project link sits closer: its 3rem margin + 6rem padding = 9rem. */
+.takeaways {
+  margin: -6rem 0 1rem;
+  padding: 6rem 0;
+}
+
+.takeaways .section-heading {
+  margin-top: 0; /* centered in the single column, left on wide screens */
+}
+
+.takeaway-list {
+  display: grid;
+  gap: 0.5rem; /* same gap as the home page cards */
+  /* On wide screens the right edge lines up with the page margin, like
+     the other body sections */
+  width: 520px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.takeaway-card {
+  position: relative; /* lets the arrow sit just outside its left edge */
+  padding: 1.5rem 1.75rem;
+  color: var(--card-text, #fff);
+  background: var(--card-color, var(--color-accent));
+}
+
+/* Black arrow outside each card's left edge, pointing at it;
+   slides right a little when the card is hovered with a mouse */
+.takeaway-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.9rem;
+  width: 0.9rem;
+  height: 1rem;
+  margin-top: -0.5rem; /* centred on the card's height */
+  background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
+  filter: brightness(0); /* turns the purple arrow.svg black */
+  transition: transform 0.25s ease;
+}
+
+/* Mouse hover only: a tap on a touch screen doesn't move the arrow */
+@media (hover: hover) {
+  .takeaway-card:hover::before {
+    transform: translateX(0.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .takeaway-card::before {
+    transition: none;
+  }
+}
+
+/* Single column: the cards fill the width up to 520px (centered), with
+   room on the left for the arrows */
+@media (max-width: 899px) {
+  .takeaway-list {
+    width: 100%;
+    max-width: 520px;
+    padding-left: 1.9rem;
+  }
+}
+
+/* Main point: same look as the home page card titles, a little smaller */
+.takeaway-card h3 {
+  margin: 0 0 0.5rem;
+  color: inherit; /* --card-text */
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Small text explaining the point */
+.takeaway-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* Wide screens: heading on the left, points on the right, both lined up
+   at the top (same breakpoint and layout as the carousel section) */
+@media (min-width: 900px) {
+  .takeaways-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 4rem; /* same as .carousel-section */
+  }
+
+  .takeaways-layout .section-heading {
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* ----- Live site embed (Sunquest) -----
+   A live, scrollable/clickable copy of the website, opened below the
+   walkthrough video by the "Explore the live site" link. */
+.site-embed {
+  /* At most 800px wide; on smaller screens, the screen width minus a
+     1.5rem gap at each side. Change 800px to adjust the size on large
+     screens (the height follows, keeping the 16:9 shape). */
+  width: min(800px, calc(100vw - 3rem));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%); /* centered on the screen */
+  margin-top: 1rem; /* gap between the "Explore" heading and the site */
+  aspect-ratio: 16 / 9; /* desktop-style window */
+  max-height: 100vh; /* never taller than the screen */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* When opened, the page scrolls so the top of the site stops 8px below
+     the top of the screen (the nav hides while scrolling down) */
+  scroll-margin-top: 8px;
+  /* Zooms the embedded site out: the iframe is drawn bigger than the box,
+     then shrunk back down to fit, so the site's content appears smaller
+     (like zooming out in the browser). 1 = normal size, 0.75 = 75%,
+     0.5 = half size. */
+  --embed-scale: 0.6;
+}
+
+/* Phones: zoomed out less, so the text stays readable */
+@media (max-width: 700px) {
+  .site-embed {
+    --embed-scale: 0.75;
+  }
+}
+
+.site-embed iframe {
+  display: block;
+  width: calc(100% / var(--embed-scale));
+  height: calc(100% / var(--embed-scale));
+  transform: scale(var(--embed-scale));
+  transform-origin: top left;
+  border: 0;
+}
+
+/* "Explore the live site" heading: same look as the project title
+   (.project-title), centered, with lots of space above (video) and
+   below (Back / Next links) */
+.embed-open-heading {
+  margin: 6rem 0;
+  text-align: center;
+}
+
+/* Once the live site is opened, keep it close under the heading */
+.embed-open-heading:has([aria-expanded="true"]) {
+  margin-bottom: 0;
+}
+
+/* ...and put the big gap after the opened site instead */
+.site-embed-panel {
+  margin-bottom: 6rem;
+}
+
+/* The button inside takes on the heading's look (buttons don't
+   inherit letter-spacing or line-height on their own) */
+.embed-open-heading .link-button {
+  text-transform: none; /* not all caps like the title */
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+/* Both development site links (the button above and "Open the development
+   site in a new tab") are black with black arrows, like the Work page's
+   contact link, and fade a little on hover */
+.embed-open-heading .link-button,
+.site-embed-panel .project-caption a {
+  color: #000;
+  transition: opacity 0.2s;
+}
+
+.embed-open-heading .link-button:hover,
+.site-embed-panel .project-caption a:hover {
+  opacity: 0.7;
+}
+
+.embed-open-heading .link-arrow,
+.site-embed-panel .project-caption .link-arrow {
+  filter: brightness(0); /* turns the purple arrow.svg black */
+}
+
+/* "Explore the live site": a button styled like a link */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Arrow points down while the live site is closed, up once it's open */
+.link-arrow--down {
+  transform: rotate(90deg);
+}
+
+.link-button[aria-expanded="true"] .link-arrow--down {
+  transform: rotate(-90deg);
+}
+
+/* On phones a wide window would be very short, so make it taller */
+@media (max-width: 600px) {
+  .site-embed {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Arrow icon inside text links (Back / Next / Watch on YouTube).
+   Sized to the text so it scales with the link's font size. */
+.link-arrow {
+  display: inline-block;
+  height: 0.55em;
+  width: auto;
+  vertical-align: 0.03em; /* lifts the arrow off the baseline so it sits centered on the text */
+  margin: 0 0.2em; /* extra space between the arrow and the text */
+}
+
+/* Same icon flipped to point left, for "Back" */
+.link-arrow--left {
+  transform: scaleX(-1);
+}
+
+/* Small centered caption under a main image or video */
+.project-caption {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Park sketch main image: the PNG (3300 x 2550) has a white border
+   baked in (~148px left/right, ~129px top/bottom). This box shows only
+   the illustration (3001 x 2290) and hides the border, so on narrow
+   screens the drawing itself fills the width.
+   Max width 864px = the illustration's size when the full image was
+   950px wide, so large screens look the same as before. */
+.park-main-crop {
+  width: 100%;
+  max-width: 864px;
+  aspect-ratio: 3001 / 2290;
+  margin: 6rem auto 0;
+  overflow: hidden;
+}
+
+.park-main-crop img {
+  width: 109.96%; /* 3300 / 3001 */
+  max-width: none;
+  margin-left: -4.93%; /* 148 / 3001 */
+  margin-top: -4.3%; /* 129 / 3001 (vertical % is based on width) */
+}
+
+/* Bottom of each project page, above the footer:
+   a single "Next: ..." link, centred. */
+.project-pager {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Next arrow: beside the text, much bigger than other link arrows
+   (0.55em), lowered so it stays centred on the text */
+.project-pager .link-arrow {
+  height: 1.1em;
+  vertical-align: middle;
+  margin-left: 0.4em;
+}
+
+/* ---------- 8. About page ---------- */
+/* The intro is laid out like the project pages (left-aligned, in the same
+   text column, set with the home page hero above); the "Want to connect"
+   block stays centered */
 
 /* Intro text with a small photo beside it;
    stacks (photo on top) on narrow screens */
@@ -643,7 +1327,6 @@ body.menu-open .site-nav.nav-under {
   flex: 0 0 170px;
   width: 170px;
   height: auto;
-  display: block;
   border: 5px solid #fff; /* thick white frame */
   border-radius: 12px; /* rounded corners */
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* soft shadow behind */
@@ -684,7 +1367,6 @@ body.menu-open .site-nav.nav-under {
 
   .about-feature img {
     flex-basis: auto;
-    width: 170px;
     align-self: center; /* centre the photo above the text */
     margin-top: 1rem; /* extra space above the photo on mobile */
   }
@@ -730,16 +1412,11 @@ body.menu-open .site-nav.nav-under {
   margin: 9rem auto 0; /* space below the intro */
 }
 
-/* "Some things I love": same large style as the tagline under the
-   page title (.project-tagline), beside the grid */
+/* "Some things I love": large type from .project-tagline (its class in
+   about.html), beside the grid */
 .interests-title {
   margin: 0;
   text-align: left;
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  text-transform: none;
-  letter-spacing: normal;
 }
 
 /* "(touch to reveal)": small grey note under the title */
@@ -801,6 +1478,8 @@ body.menu-open .site-nav.nav-under {
   line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0; /* tight, so long words like "Environmental" fit */
+  cursor: pointer;
+  outline: none; /* an open square is the focus indicator (see :focus-visible) */
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -823,22 +1502,20 @@ body.menu-open .site-nav.nav-under {
 /* Tapping or clicking a square opens it (class "is-open", set in
    script.js) and it stays open, so visitors can open as many as they like;
    tapping it again closes it. Hovering with a mouse or tabbing to a square
-   also grows it while the pointer or focus is on it. */
-.interest {
-  cursor: pointer;
-  outline: none;
+   also grows it while the pointer or focus is on it. All three look the
+   same; only how high they stack differs. */
+.interest.is-open,
+.interest:focus-visible {
+  transform: scale(2.2);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
 }
 
 .interest.is-open {
   z-index: 2 !important; /* above the square the scroll wave expanded */
-  transform: scale(2.2);
-  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
 }
 
 .interest:focus-visible {
   z-index: 3 !important; /* above open squares too */
-  transform: scale(2.2);
-  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.35);
 }
 
 .interest.is-open span,
@@ -874,33 +1551,12 @@ body.menu-open .site-nav.nav-under {
 
 /* Grid-paper band behind the collage, the full width of the page
    (it wraps the collage in about.html). It reaches a little above the
-   pin and below the stars, and fades out at the top and bottom so it has
-   no hard edges. --grid-size is the size of each square; --grid-line is
-   the line colour. The negative bottom margin keeps "Thanks for browsing"
+   pin and below the stars (the look itself is .grid-paper, in Layout
+   helpers; both classes are on the band). The negative bottom margin keeps "Thanks for browsing"
    the same distance below the collage as before (it sits in the fade). */
 .about-grid-band {
   margin: 2rem 0 -6rem; /* top + padding-top = the 9rem gap above the collage */
   padding: 7rem 0 6rem;
-}
-
-/* The grid-paper look itself, shared by the About collage band and the
-   Pavilion page's Takeaways section */
-.about-grid-band,
-.grid-paper {
-  --grid-size: 28px;
-  --grid-line: rgba(31, 35, 40, 0.06);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  background-position: center;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 4rem,
-    #000 calc(100% - 4rem),
-    transparent
-  );
 }
 
 /* Pin overlaid on the collage's top-left corner. The pin's head is in
@@ -937,7 +1593,6 @@ body.menu-open .site-nav.nav-under {
 }
 
 .about-collage img {
-  display: block;
   width: 100%;
 }
 
@@ -1008,13 +1663,38 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* About page sections, the Work page's "connect" link and the Pavilion page sections: each starts invisible and a little higher up, then
+/* "Thanks for browsing!": small heading under the photo collage */
+.about-thanks {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--color-accent); /* purple */
+}
+
+/* The heading itself: small gap before the contact line */
+.about-connect {
+  margin: 0 0 0.5rem;
+  color: #000;
+}
+
+/* About page only: large type from .project-tagline (its class in
+   about.html; the home page's copy uses the smaller .project-title) */
+.about-connect-block .about-connect {
+  /* Always one line: on small screens the text shrinks to fit instead
+     of wrapping (smallest size lowered from .project-tagline's 2.25rem
+     so phones fit) */
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 5.5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+/* ---------- 9. Fade-in on scroll (.reveal, any page) ---------- */
+/* Each .reveal element starts invisible and a little higher up, then
    drifts down into place and fades in as it scrolls into view
    (.is-visible is added by script.js). Uses the `translate` property, not
    `transform`, so it doesn't clash with the collage's centring transform.
-   Only applies when JavaScript is on (the "js" class set in each page's <head>),
-   so the page still shows everything without it.
-   The transition is only on .is-visible, so when a section scrolls off
+   Only applies when JavaScript is on (the "js" class set in each page's
+   <head>), so the page still shows everything without it.
+   The transition is only on .is-visible, so when an element scrolls off
    screen it resets instantly (out of sight) and can play again on return. */
 .js .reveal {
   opacity: 0;
@@ -1024,14 +1704,12 @@ body.menu-open .site-nav.nav-under {
 .js .reveal.is-visible {
   opacity: 1;
   translate: none;
+  /* Quick fade, so it's mostly opaque early on; the movement starts fast
+     and lands softly */
   transition:
     opacity 0.35s ease-out,
-    /* quick fade, so it's mostly opaque early on */ translate 1s
-      cubic-bezier(0.22, 1, 0.36, 1); /* fast start, soft landing */
-  transition-delay: var(
-    --reveal-delay,
-    0s
-  ); /* staggers sections that appear together */
+    translate 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s); /* staggers items that appear together */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1040,9 +1718,9 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* Pavilion takeaway cards: a slower, longer fade-in, so each card is seen
-   arriving on its own (script.js also spaces them 0.4s apart, set by
-   data-reveal-step on the list in pavilion.html) */
+/* Takeaway cards (project pages): a slower, longer fade-in, so each card
+   is seen arriving on its own (script.js also spaces them 0.4s apart, set
+   by data-reveal-step on the list in the HTML) */
 .js .takeaway-card.reveal {
   translate: 0 -20px;
 }
@@ -1061,688 +1739,7 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* "Thanks for browsing!": small heading under the photo collage */
-.about-thanks {
-  margin-top: 2rem;
-  text-align: center;
-  color: var(--color-accent); /* purple */
-}
-
-/* The heading itself: small gap before the contact line */
-.about-connect {
-  margin: 0 0 0.5rem;
-  color: #000;
-}
-
-/* About page only: the heading in the larger font, same as the line
-   under the page title (.project-tagline) */
-.about-connect-block .about-connect {
-  /* Always one line: on small screens the text shrinks to fit instead
-     of wrapping (smallest size lowered from 2.25rem so phones fit) */
-  white-space: nowrap;
-  font-size: clamp(1.25rem, 5.5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  text-transform: none;
-  letter-spacing: normal;
-  margin-bottom: 1rem;
-}
-
-/* Home page: "Want to connect with me?" block at the bottom.
-   The whole heading + arrow links to about.html#contact. */
-.home-connect {
-  text-align: center;
-  padding: 8rem 0 12rem; /* space above (projects) and below (footer) */
-}
-
-.home-connect-link {
-  display: inline-flex; /* heading and arrow side by side */
-  align-items: center;
-  gap: 0.6rem; /* space between text and arrow */
-  color: var(--color-text);
-}
-
-.home-connect-link .about-connect {
-  margin: 0;
-  transition: color 0.2s;
-}
-
-.home-connect-arrow {
-  width: 0.85rem; /* arrow size */
-  height: auto;
-  flex-shrink: 0;
-  filter: brightness(0); /* turns the purple arrow.svg black */
-  transition: filter 0.2s;
-}
-
-/* Hover: heading turns purple, and the arrow goes back to its own
-   purple (arrow.svg is drawn in the accent colour) */
-.home-connect-link:hover .about-connect {
-  color: var(--color-accent);
-}
-
-.home-connect-link:hover .home-connect-arrow {
-  filter: none;
-}
-
-/* Large main image on a project page, below the description */
-.project-main-image {
-  display: block;
-  width: 100%;
-  max-width: 1000px; /* only kicks in on wide screens; matches the home page card grid */
-  height: auto;
-  margin: 6rem auto 0; /* centered once it's narrower than the column */
-}
-
-/* Trial (Pavilion): left edge lines up with the text above, right edge
-   with the page's content edge. To undo: remove this block and the
-   "project-main-image--text-left" class in pavilion.html */
-.project-main-image--text-left {
-  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
-  width: calc(100% - var(--text-indent));
-  max-width: none;
-  margin-top: 4rem; /* closer to the text above (other pages: 6rem) */
-  margin-left: var(--text-indent);
-  margin-right: 0;
-}
-
-/* ----- Section heading on project pages -----
-   Same large type as .project-tagline, with space above */
-.section-heading {
-  margin: 13rem 0 2rem; /* big gap from the section above */
-  text-align: center;
-}
-
-/* Deliverable Overview: heading above the posters on narrow screens;
-   on wide screens the heading sits on the left, posters on the right */
-@media (min-width: 900px) {
-  .poster-section {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start; /* heading lines up with the top of the poster */
-    gap: 4rem; /* space between the text side and the poster side */
-    margin-top: 13rem; /* big gap from the section above */
-  }
-
-  .poster-section .section-heading {
-    margin: 0;
-  }
-
-  .poster-section .section-note {
-    margin: 1rem 0 0;
-  }
-}
-
-/* Overview small text: kept short (38ch) on all screens */
-.poster-section .section-note {
-  max-width: 38ch;
-}
-
-/* Deliverable Overview heading and its small text are left-aligned;
-   the heading is red (same red as the home page card) */
-.poster-section .section-heading {
-  text-align: left;
-  color: #c8433a;
-}
-
-/* Single column: the heading and small text line up with the poster's
-   left edge. Same width as the poster (.carousel-track), minus the space
-   each arrow takes up beside it (arrow 1.5rem + .carousel gap 0.9rem) */
-@media (max-width: 899px) {
-  .poster-intro {
-    width: min(480px, 100% - 4.8rem);
-    margin: 0 auto;
-  }
-}
-
-/* Phones: the poster runs between the page margins (its arrows move
-   below it), so the heading and small text do too */
-@media (max-width: 600px) {
-  .poster-intro {
-    width: auto;
-  }
-}
-
-/* ----- Our Approach and Real-world case study (Pavilion) -----
-   Heading and small text, left-aligned, and everything in these sections
-   runs between the page's side margins (like the intro at the top) */
-.approach-section .section-heading,
-.case-study-section .section-heading {
-  max-width: var(--text-width);
-  text-align: left;
-}
-
-/* Small text: under the sketches and their arrows; kept short (38ch),
-   like the Overview text */
-.approach-section .section-note {
-  max-width: 38ch;
-  margin: 1.5rem 0 0;
-}
-
-/* Case study: small text straight under the heading, same width as the
-   page intro text */
-.case-study-section .section-note {
-  max-width: var(--text-width);
-}
-
-/* ----- Case study images (Pavilion) -----
-   Two captioned images side by side at the same height (flex-grow = each
-   image's width / height, set as --ratio in the HTML); stacked below 900px */
-.study-pair {
-  display: flex;
-  gap: 1rem;
-}
-
-.study-pair figure {
-  flex: var(--ratio) 1 0;
-  min-width: 0;
-  margin: 0;
-}
-
-.study-pair img {
-  width: 100%;
-  height: auto;
-}
-
-/* Caption under each image: same look as the small text (.section-note) */
-.study-pair figcaption {
-  max-width: 62ch;
-  margin: 0.75rem auto 0; /* centered under the image */
-  text-align: center;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  opacity: 0.8;
-}
-
-/* Stacked at the same point the Overview and Takeaways layouts go to one column */
-@media (max-width: 899px) {
-  .study-pair {
-    flex-direction: column;
-    gap: 2rem;
-  }
-}
-
-/* ----- Sketch carousel (Pavilion) -----
-   Small square sketches in a strip that scrolls left on its own and
-   loops. Both lists move by their own width, so the copy slides into
-   the original's place and the loop is seamless. */
-.sketch-marquee {
-  display: flex;
-  overflow: hidden;
-}
-
-.sketch-row {
-  display: flex;
-  flex-shrink: 0;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0 0.5rem 0 0; /* same as the gap, so the copy follows on evenly */
-  list-style: none;
-  animation: sketch-scroll 55s linear infinite; /* lower = faster */
-}
-
-.sketch-row img {
-  /* Sketch size. Big enough that the strip never shows the same sketch
-     twice at once: 6 sketches (plus gaps) must be wider than the widest
-     strip (1052px) plus one sketch, so at least ~200px */
-  width: 210px;
-  height: 210px;
-  object-fit: cover;
-}
-
-/* Arrows below the strip (same arrows as the poster carousel) */
-.sketch-controls {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 0.75rem;
-}
-
-@keyframes sketch-scroll {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-/* Reduced motion: no movement; the strip can be scrolled sideways instead */
-@media (prefers-reduced-motion: reduce) {
-  .sketch-marquee {
-    overflow-x: auto;
-  }
-
-  .sketch-row {
-    animation: none;
-  }
-
-  .sketch-row[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-/* Small text under a section heading (e.g. Deliverable Overview) */
-.section-note {
-  max-width: 40ch;
-  margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
-  font-size: 0.95rem;
-  line-height: 1.5;
-  text-align: left;
-  opacity: 0.8;
-}
-
-/* ----- Poster carousel (Pavilion) -----
-   Shows one poster at a time; the arrows (or a swipe) scroll the
-   track sideways and it snaps to the next poster. */
-.carousel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem; /* space between the arrows and the poster */
-}
-
-.carousel-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none; /* hide the scrollbar (Firefox) */
-  /* Poster width (shrinks to fit narrow screens). A fixed width plus
-     max-width, not min(480px, 100%): the percentage made the poster's
-     grid column far wider than the poster, leaving blank space at its sides */
-  width: 480px;
-  max-width: 100%;
-  flex-shrink: 1;
-}
-
-.carousel-track::-webkit-scrollbar {
-  display: none; /* hide the scrollbar (Chrome, Safari) */
-}
-
-.carousel-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
-  display: block;
-  scroll-snap-align: center;
-}
-
-.carousel-arrow {
-  flex-shrink: 0;
-  padding: 0.25rem;
-  border: 0;
-  background: none;
-  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
-  line-height: 1;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.carousel-arrow .link-arrow {
-  margin: 0;
-  filter: brightness(0); /* turns the purple arrow.svg black */
-}
-
-.carousel-arrow:hover {
-  opacity: 0.7;
-}
-
-/* No arrow when there's nowhere to go (space is kept so the poster doesn't shift) */
-.carousel-arrow:disabled {
-  visibility: hidden;
-}
-
-.carousel-count {
-  color: var(--color-accent);
-  font-size: 0.85rem; /* same as "What's on this page" */
-}
-
-/* Big gap between these sections and the next one */
-.poster-section,
-.approach-section,
-.case-study-section {
-  margin-bottom: 13rem;
-}
-
-/* ----- Takeaways (Pavilion) -----
-   One point per coloured rectangle, in a single column. On wide screens
-   the "Takeaways" heading sits on the left with the points on the right,
-   like Deliverable Overview above. Each card sets its colour in the HTML
-   with style="--card-color: ...", plus "--card-text: ..." for dark text.
-
-   The grid paper reaches 6rem past the heading and cards (padding) and
-   fades out at the top and bottom (see .grid-paper). The top -6rem
-   combines with the posters' 13rem bottom margin to leave 7rem
-   (+ 6rem padding = 13rem). There's no bottom margin, so the Next
-   Project link sits closer: its 3rem margin + 6rem padding = 9rem. */
-.takeaways {
-  margin: -6rem 0 1rem;
-  padding: 6rem 0;
-}
-
-.takeaways .section-heading {
-  margin-top: 0; /* centered in the single column, left on wide screens */
-}
-
-.takeaway-list {
-  display: grid;
-  gap: 0.5rem; /* same gap as the home page cards */
-  /* On wide screens the right edge lines up with the page margin, like
-     the case study images */
-  width: 520px;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.takeaway-card {
-  position: relative; /* lets the arrow sit just outside its left edge */
-  padding: 1.5rem 1.75rem;
-  color: var(--card-text, #fff);
-  background: var(--card-color, var(--color-accent));
-}
-
-/* Black arrow outside each card's left edge, pointing at it;
-   slides right a little when the card is hovered with a mouse */
-.takeaway-card::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -1.9rem;
-  width: 0.9rem;
-  height: 1rem;
-  margin-top: -0.5rem; /* centred on the card's height */
-  background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
-  filter: brightness(0); /* turns the purple arrow.svg black */
-  transition: transform 0.25s ease;
-}
-
-/* Mouse hover only: a tap on a touch screen doesn't move the arrow */
-@media (hover: hover) {
-  .takeaway-card:hover::before {
-    transform: translateX(0.4rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .takeaway-card::before {
-    transition: none;
-  }
-}
-
-/* Single column: the cards fill the width up to 520px (centered), with
-   room on the left for the arrows */
-@media (max-width: 899px) {
-  .takeaway-list {
-    width: 100%;
-    max-width: 520px;
-    padding-left: 1.9rem;
-  }
-}
-
-/* Main point: same look as the home page card titles, a little smaller */
-.takeaway-card h3 {
-  margin: 0 0 0.5rem;
-  color: inherit; /* --card-text */
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
-  font-weight: 800;
-  line-height: 1.15;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* Small text explaining the point */
-.takeaway-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  opacity: 0.85;
-}
-
-/* Wide screens: heading on the left, points on the right, both lined up
-   at the top (same breakpoint and layout as .poster-section) */
-@media (min-width: 900px) {
-  .takeaways-layout {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: 4rem; /* same as .poster-section */
-  }
-
-  .takeaways-layout .section-heading {
-    margin: 0;
-    text-align: left;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    scroll-behavior: auto;
-  }
-}
-
-/* Phones: the poster takes the full width between the page margins, and
-   the arrows move below it, on either side of the "1 / 2" count.
-   .carousel steps aside (display: contents) so the arrows, poster and
-   count can all be placed on one grid. */
-@media (max-width: 600px) {
-  .poster-carousel-wrap {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .poster-carousel-wrap .carousel {
-    display: contents;
-  }
-
-  .poster-carousel-wrap .carousel-track {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: 100%;
-  }
-
-  .poster-carousel-wrap .carousel-arrow--prev {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: end;
-  }
-
-  .poster-carousel-wrap .carousel-count {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0;
-  }
-
-  .poster-carousel-wrap .carousel-arrow--next {
-    grid-column: 3;
-    grid-row: 2;
-    justify-self: start;
-  }
-
-  .carousel-arrow {
-    font-size: 1.5rem; /* smaller arrows */
-  }
-}
-
-/* ----- Live site embed (Sunquest) -----
-   A live, scrollable/clickable copy of the website, opened below the
-   walkthrough video by the "Explore the live site" link.
-   To undo: delete this block and the matching HTML in sunquest.html. */
-.site-embed {
-  /* At most 800px wide; on smaller screens, the screen width minus a
-     1.5rem gap at each side. Change 800px to adjust the size on large
-     screens (the height follows, keeping the 16:9 shape). */
-  width: min(800px, calc(100vw - 3rem));
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%); /* centered on the screen */
-  margin-top: 1rem; /* gap between the "Explore" heading and the site */
-  aspect-ratio: 16 / 9; /* desktop-style window */
-  max-height: 100vh; /* never taller than the screen */
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  /* When auto-scrolled to, the top of the site stops just below the nav */
-  scroll-margin-top: 8px; /* where the site stops when scrolled to: 18px was just below the top of the screen; 8px scrolls 10px further */
-}
-
-/* Zooms the embedded site out: the iframe is drawn bigger than the box,
-   then shrunk back down to fit, so the site's content appears smaller
-   (like zooming out in the browser). --embed-scale is the zoom:
-   1 = normal size, 0.75 = 75%, 0.5 = half size. */
-.site-embed {
-  --embed-scale: 0.6;
-}
-
-/* Phones: zoomed out less, so the text stays readable */
-@media (max-width: 700px) {
-  .site-embed {
-    --embed-scale: 0.75;
-  }
-}
-
-.site-embed iframe {
-  display: block;
-  width: calc(100% / var(--embed-scale));
-  height: calc(100% / var(--embed-scale));
-  transform: scale(var(--embed-scale));
-  transform-origin: top left;
-  border: 0;
-}
-
-/* "Explore the live site" heading: same look as the project title
-   (.project-title), centered, with lots of space above (video) and
-   below (Back / Next links) */
-.embed-open-heading {
-  margin: 6rem 0;
-  text-align: center;
-}
-
-/* Once the live site is opened, keep it close under the heading */
-.embed-open-heading:has([aria-expanded="true"]) {
-  margin-bottom: 0;
-}
-
-/* ...and put the big gap after the opened site instead */
-.site-embed-panel {
-  margin-bottom: 6rem;
-}
-
-/* The button inside takes on the heading's look (buttons don't
-   inherit text-transform or letter-spacing on their own), in black */
-.embed-open-heading .link-button {
-  text-transform: none; /* was "inherit" (all caps, like the title) */
-  letter-spacing: inherit;
-  line-height: inherit;
-  color: #000;
-}
-
-/* Both development site links (the button above and "Open the development
-   site in a new tab") are black with black arrows, like the Work page's
-   contact link, and fade a little on hover */
-.embed-open-heading .link-button,
-.site-embed-panel .project-caption a {
-  color: #000;
-  transition: opacity 0.2s;
-}
-
-.embed-open-heading .link-button:hover,
-.site-embed-panel .project-caption a:hover {
-  opacity: 0.7;
-}
-
-.embed-open-heading .link-arrow,
-.site-embed-panel .project-caption .link-arrow {
-  filter: brightness(0); /* turns the purple arrow.svg black */
-}
-
-/* "Explore the live site": a button styled like a link */
-.link-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--color-accent);
-  cursor: pointer;
-}
-
-/* Arrow points down while the live site is closed, up once it's open */
-.link-arrow--down {
-  transform: rotate(90deg);
-}
-
-.link-button[aria-expanded="true"] .link-arrow--down {
-  transform: rotate(-90deg);
-}
-
-/* On phones a wide window would be very short, so make it taller */
-@media (max-width: 600px) {
-  .site-embed {
-    aspect-ratio: 3 / 4;
-  }
-}
-/* ----- end Live site embed ----- */
-
-/* Arrow icon inside text links (Back / Next / Watch on YouTube).
-   Sized to the text so it scales with the link's font size. */
-.link-arrow {
-  display: inline-block;
-  height: 0.55em;
-  width: auto;
-  vertical-align: 0.03em; /* lifts the arrow off the baseline so it sits centered on the text */
-  margin: 0 0.2em; /* extra space between the arrow and the text */
-}
-
-/* Same icon flipped to point left, for "Back" */
-.link-arrow--left {
-  transform: scaleX(-1);
-}
-
-/* Small centered caption under a main image or video */
-.project-caption {
-  margin: 0.75rem 0 0;
-  text-align: center;
-  font-size: 0.95rem;
-}
-
-/* Park sketch main image: the PNG (3300 x 2550) has a white border
-   baked in (~148px left/right, ~129px top/bottom). This box shows only
-   the illustration (3001 x 2290) and hides the border, so on narrow
-   screens the drawing itself fills the width.
-   Max width 864px = the illustration's size when the full image was
-   950px wide, so large screens look the same as before. */
-.park-main-crop {
-  width: 100%;
-  max-width: 864px;
-  aspect-ratio: 3001 / 2290;
-  margin: 6rem auto 0;
-  overflow: hidden;
-}
-
-.park-main-crop img {
-  width: 109.96%; /* 3300 / 3001 */
-  max-width: none;
-  margin-left: -4.93%; /* 148 / 3001 */
-  margin-top: -4.3%; /* 129 / 3001 (vertical % is based on width) */
-}
-/* Bottom of each project page, above the footer:
-   a single "Next: ..." link, centred. */
-.project-pager {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-}
-
-/* Next arrow: beside the text, much bigger than other link arrows
-   (0.55em), lowered so it stays centred on the text */
-.project-pager .link-arrow {
-  height: 1.1em;
-  vertical-align: middle;
-  margin-left: 0.4em;
-}
-
-/* ---------- 7. Footer ---------- */
+/* ---------- 10. Footer ---------- */
 .site-footer {
   padding: 1rem 0;
   color: var(--color-muted);
@@ -1830,21 +1827,18 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-accent); /* purple on hover */
 }
 
-/* ---------- 8. Responsive (mobile) ---------- */
+/* ---------- 11. Responsive (mobile) ---------- */
 /* Narrow screens: the name + link box no longer fit side by side,
    so the name moves to the left edge and the links go into a menu */
 @media (max-width: 480px) {
   .site-nav {
     left: 1.5rem;
     right: 1.5rem;
-    transform: none;
     width: auto;
     justify-content: space-between;
   }
 
   .site-nav-name {
-    position: static;
-    margin: 0;
     padding: 0;
   }
 

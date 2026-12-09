@@ -88,14 +88,24 @@
     </header>
 
     <main>
-      <!-- ===== Project: Pavilion ===== -->
+      <!-- ===== Project: Pavilion =====
+         Project page template: copy this file for a new project. The page
+         has three parts, each marked below:
+           1. INTRO: title, tagline, intro text, main image/video, "On this page"
+           2. BODY: any number of sections, each a carousel section
+              (.carousel-section) or a text section (.text-section), with
+              optional image strip (.image-strip) or image pair
+              (.image-pair). Rename the headings and ids freely.
+           3. TAKEAWAYS: heading + coloured cards
+         To add a body section: put an id on its heading and add a
+         matching link to "On this page". Styles and a full guide:
+         "PROJECT PAGE SECTIONS" in css/style.css -->
       <section id="project" class="project-page">
         <div class="container">
           <h1 class="project-title reveal">Spatial Interaction</h1>
           <p class="project-tagline reveal">How people gather</p>
-          <!-- Placeholder copy: replace with the real project description -->
           <p class="project-intro reveal" id="project-intro">
-            A pavilion designed to fit into the walkways of Surrey BC's Hollland
+            A pavilion designed to fit into the walkways of Surrey BC's Holland
             Park. I worked with a small team to sketch a pavilion design,
             conduct a case study, and capture a final animation.
           </p>
@@ -113,10 +123,11 @@
             aria-label="Animated fly-through of the pavilion"
           ></video>
 
-          <!-- ===== On this page =====
+          <!-- ===== On this page (end of INTRO) =====
              List of the page's sections. Wide screens: moved up to the top-left,
              level with the title (script.js). Smaller screens: sits here, under
-             the video. Each link points at a section's id. Styles and behaviour:
+             the video. Each link points at the id on a section's heading; keep
+             one link per body section, in page order. Styles and behaviour:
              "On this page" in css/style.css and js/script.js -->
           <aside
             class="page-toc reveal"
@@ -136,12 +147,14 @@
             </ol>
           </aside>
 
-          <!-- ===== Overview: poster carousel =====
-             One poster at a time; arrows (or swipe on phones) switch
-             between them. Styles: "Poster carousel" in css/style.css,
-             behaviour: "Poster carousel" in js/script.js -->
-          <div class="poster-section">
-            <div class="poster-intro">
+          <!-- ===== BODY: Overview (carousel section) =====
+             Heading and small text beside a carousel showing one image at a
+             time (here, posters); arrows (or swipe on phones) switch between
+             them. Add or remove <img class="carousel-slide"> to change the
+             images. Styles: "Carousel section" and "Carousel" in
+             css/style.css, behaviour: "Carousel" in js/script.js -->
+          <div class="carousel-section">
+            <div class="carousel-intro">
               <h2
                 class="project-tagline section-heading reveal"
                 id="deliverables"
@@ -155,7 +168,7 @@
               </p>
             </div>
             <div
-              class="poster-carousel-wrap reveal"
+              class="carousel-wrap reveal"
               role="group"
               aria-roledescription="carousel"
               aria-label="Pavilion posters"
@@ -208,23 +221,26 @@
             </div>
           </div>
 
-          <!-- ===== Sketches =====
-             Large heading with small text below, left-aligned like the
-             Overview heading. Styles: "Our Approach" in css/style.css -->
-          <div class="approach-section">
+          <!-- ===== BODY: Sketches (text section + scrolling image strip) =====
+             Large heading, image strip, then small text. Styles: "Text
+             sections" and "Scrolling image strip" in css/style.css -->
+          <div class="text-section">
             <h2 class="project-tagline section-heading reveal" id="approach">
               Avoiding imitation
             </h2>
-            <!-- Sketch carousel: a strip of sketches that scrolls on its own,
-               with arrows below to move it along. Each is cropped from pavilionSketchFull.jpg.
-               The second list is a copy so the loop has no gap; keep the two
-               lists the same. Styles: "Sketch carousel" in css/style.css -->
+            <!-- Scrolling image strip: scrolls on its own, with arrows below
+               to move it along. Here each image is a sketch cropped from
+               pavilionSketchFull.jpg. The second list is a copy so the loop
+               has no gap; keep the two lists the same (the copy has empty
+               alt text). If you use fewer images, make them bigger (see the
+               image size note in css/style.css). Styles: "Scrolling image
+               strip" in css/style.css -->
             <div
-              class="sketch-marquee reveal"
+              class="image-strip reveal"
               role="region"
               aria-label="Pavilion sketches"
             >
-              <ul class="sketch-row">
+              <ul class="image-strip-row">
                 <li>
                   <img
                     src="assets/images/pavilion/pavilionSketch2.jpg"
@@ -274,7 +290,7 @@
                   />
                 </li>
               </ul>
-              <ul class="sketch-row" aria-hidden="true">
+              <ul class="image-strip-row" aria-hidden="true">
                 <li>
                   <img
                     src="assets/images/pavilion/pavilionSketch2.jpg"
@@ -326,12 +342,13 @@
               </ul>
             </div>
 
-            <!-- Arrows: move the sketches along by one (the strip keeps
-               scrolling on its own). Behaviour: "Sketch carousel" in js/script.js -->
-            <div class="sketch-controls reveal">
+            <!-- Arrows: move the strip along by one image (it keeps
+               scrolling on its own). Behaviour: "Scrolling image strip" in
+               js/script.js -->
+            <div class="image-strip-controls reveal">
               <button
                 type="button"
-                class="carousel-arrow sketch-arrow--prev"
+                class="carousel-arrow image-strip-arrow--prev"
                 aria-label="Previous sketch"
               >
                 <img
@@ -342,7 +359,7 @@
               </button>
               <button
                 type="button"
-                class="carousel-arrow sketch-arrow--next"
+                class="carousel-arrow image-strip-arrow--next"
                 aria-label="Next sketch"
               >
                 <img
@@ -352,7 +369,6 @@
                 />
               </button>
             </div>
-            <!-- Placeholder copy: replace with the real text -->
             <p class="section-note reveal">
               We were cautioned about avoiding literal imitation of things like
               a leaf or wave shape, (avoid the oversized donut on a donut shop
@@ -360,23 +376,23 @@
             </p>
           </div>
 
-          <!-- ===== Real-world case study =====
-             Large heading with small text below, laid out like Sketches.
-             Styles: "Our Approach" in css/style.css -->
-          <div class="case-study-section">
+          <!-- ===== BODY: Real-world case study (text section + image pair) =====
+             Large heading with small text below, then two images.
+             Styles: "Text sections" and "Image pair" in css/style.css -->
+          <div class="text-section">
             <h2 class="project-tagline section-heading reveal" id="case-study">
               Real-world case study
             </h2>
-            <!-- Placeholder copy: replace with the real text -->
             <p class="section-note reveal">
               To better understand spatial interaction, we studied Hong Kong's
               Shellstar pavilion.
             </p>
 
-            <!-- Two study images side by side with captions (stacked on
-               phones). Each figure's --ratio is its image's width / height,
-               so both images come out the same height. Styles: "Case study images" in css/style.css -->
-            <div class="study-pair reveal">
+            <!-- Image pair: two images side by side with captions (stacked
+               below 900px). Each figure's --ratio is its image's width /
+               height, so both images come out the same height. Styles:
+               "Image pair" in css/style.css -->
+            <div class="image-pair reveal">
               <figure style="--ratio: 1.696">
                 <img
                   src="assets/images/pavilion/pavilionStudy1.png"
@@ -407,11 +423,12 @@
             </div>
           </div>
 
-          <!-- ===== Takeaways =====
+          <!-- ===== TAKEAWAYS (last section on every project page) =====
              One point per coloured rectangle, in a single column, with the
              heading on the left on wide screens. Copy an <li> to add a point;
              --card-color sets its colour, --card-text the text colour
-             (leave it out for white). Styles: "Takeaways" in css/style.css -->
+             (leave it out for white). Keep id="takeaways-heading" on the
+             heading. Styles: "Takeaways" in css/style.css -->
         </div>
 
         <!-- Grid-paper band behind Takeaways (like the About page collage):
