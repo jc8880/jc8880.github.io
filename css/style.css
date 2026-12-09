@@ -86,8 +86,10 @@
   --color-bg-alt: #f4f5f7;
   --color-text: #1f2328;
   --color-muted: #5b636e;
+  --color-text-soft: #333840; /* slightly softer text: project intro and small text */
   --color-accent: #5756a4;
   --color-border: #e1e4e8;
+  --color-faint: #b4b9be; /* light grey: "What's on this page", carousel count */
 
   --font-body:
     "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -375,7 +377,7 @@ body.menu-open .site-nav.nav-under {
 
 .page-toc-label {
   padding-top: 0.25rem;
-  color: #b4b9be; /* light grey */
+  color: var(--color-faint);
 }
 
 .page-toc-list {
@@ -388,7 +390,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 .page-toc-list a {
-  color: #b4b9be;
+  color: var(--color-faint);
   transition: color 0.2s;
 }
 
@@ -651,6 +653,11 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-text);
 }
 
+/* Intro text under the tagline (class "project-intro") */
+.project-intro {
+  color: var(--color-text-soft); /* same grey as the small text */
+}
+
 /* Larger line under the title */
 .project-tagline {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
@@ -888,16 +895,17 @@ body.menu-open .site-nav.nav-under {
   max-width: var(--note-width);
   margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
   text-align: left;
-  /* Evens out the line lengths, so a short word at the end of a line
-     moves down instead of leaving the last line short */
-  text-wrap: balance;
 }
 
 /* Small text look, shared by section notes and image captions */
 .section-note,
 .image-pair figcaption {
+  color: var(--color-text-soft); /* a little lighter than the body text */
   font-size: 0.95rem;
   line-height: 1.5;
+  /* Evens out the line lengths, so a short word at the end of a line
+     moves down instead of leaving the last line short */
+  text-wrap: balance;
 }
 
 /* ----- Carousel (.carousel, inside a carousel section) -----
@@ -943,16 +951,22 @@ body.menu-open .site-nav.nav-under {
   font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
   line-height: 1;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
+/* Arrows for the carousel and the scrolling image strip (both use
+   .carousel-arrow): black, turning purple on mouse hover */
 .carousel-arrow .link-arrow {
   margin: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
+  transition: filter 0.2s;
 }
 
-.carousel-arrow:hover {
-  opacity: 0.7;
+/* Hover: back to arrow.svg's own purple (mouse only, so a tapped arrow
+   on a phone doesn't stay purple) */
+@media (hover: hover) {
+  .carousel-arrow:hover .link-arrow {
+    filter: none;
+  }
 }
 
 /* No arrow when there's nowhere to go (space is kept so the image doesn't shift) */
@@ -961,8 +975,8 @@ body.menu-open .site-nav.nav-under {
 }
 
 .carousel-count {
-  color: var(--color-accent);
-  font-size: 0.85rem; /* same as "What's on this page" */
+  color: var(--color-faint); /* same grey and size as "What's on this page" */
+  font-size: 0.85rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
