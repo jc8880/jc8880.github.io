@@ -446,6 +446,54 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
   update();
 });
 
+// ---------- Sketch carousel ----------
+// The strip scrolls on its own (CSS animation). The arrows below jump it
+// forward or back by one sketch with a short glide, then it carries on.
+// With reduced motion (no animation) they scroll the strip instead.
+document.querySelectorAll(".sketch-marquee").forEach((marquee) => {
+  const controls = marquee.nextElementSibling;
+  if (!controls?.classList.contains("sketch-controls")) return;
+  const rows = [...marquee.querySelectorAll(".sketch-row")];
+
+  // One sketch plus the gap after it, in pixels
+  const stepPx = () =>
+    rows[0].querySelector("li").offsetWidth +
+    parseFloat(getComputedStyle(rows[0]).columnGap);
+
+  let frame = 0;
+  let leftover = 0; // part of a jump not finished yet (if clicked again quickly)
+
+  const nudge = (dir) => {
+    const anims = rows.flatMap((row) => row.getAnimations());
+    if (!anims.length) {
+      marquee.scrollBy({ left: dir * stepPx(), behavior: "smooth" });
+      return;
+    }
+    const duration = anims[0].effect.getComputedTiming().duration;
+    // Time the animation takes to move one sketch
+    const shift = leftover + (dir * duration * stepPx()) / rows[0].offsetWidth;
+    const from = anims[0].currentTime;
+    const t0 = performance.now();
+    const glide = 400; // ms
+    leftover = shift; // nothing moved yet
+
+    cancelAnimationFrame(frame);
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / glide);
+      const eased = 1 - Math.pow(1 - p, 3);
+      leftover = shift * (1 - eased);
+      let t = (from + (now - t0) + shift * eased) % duration;
+      if (t < 0) t += duration;
+      anims.forEach((anim) => (anim.currentTime = t));
+      if (p < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  controls.querySelector(".sketch-arrow--prev").addEventListener("click", () => nudge(-1));
+  controls.querySelector(".sketch-arrow--next").addEventListener("click", () => nudge(1));
+});
+
 // ---------- On this page ----------
 // Top-left list of the page's sections.
 const pageToc = document.querySelector(".page-toc");

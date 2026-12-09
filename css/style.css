@@ -387,13 +387,13 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-accent); /* purple */
 }
 
-/* Where its links land: the page normally stops a nav's height
-   (--nav-height) above a linked section, but jumping down the page hides
-   the nav, so stop just 2.5rem above the section's heading instead.
-   The Takeaways link points at its heading, not the section, to skip the
-   grid paper's padding above it. */
-#deliverables,
-#takeaways-heading {
+/* Where its links land: each link points at a section's heading (the
+   id goes on the .section-heading), and every section heading stops 2.5rem
+   below the top of the screen. The page normally leaves a nav's height
+   (--nav-height) above a linked spot, but jumping down the page hides the
+   nav, so that space isn't needed. A new section just needs its id on its
+   heading. */
+.section-heading {
   scroll-margin-top: calc(2.5rem - var(--nav-height));
 }
 
@@ -592,10 +592,11 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* Project intro text (title, tagline, description above the main image):
-   narrower than the images, and centered on the page */
+   narrower than the images, and centered on the page. Section headings
+   (e.g. Takeaways) are left out: they line up with the page margin */
 .project-page
   .container
-  > :is(h1.project-title, .project-tagline, p:not([class]), p.project-intro) {
+  > :is(h1.project-title, .project-tagline:not(.section-heading), p:not([class]), p.project-intro) {
   max-width: var(--text-width);
   margin-left: auto;
   margin-right: auto;
@@ -1159,14 +1160,165 @@ body.menu-open .site-nav.nav-under {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start; /* heading lines up with the top of the poster */
-    gap: 3rem;
+    gap: 4rem; /* space between the text side and the poster side */
     margin-top: 13rem; /* big gap from the section above */
   }
 
   .poster-section .section-heading {
     margin: 0;
-    text-align: left;
   }
+
+  .poster-section .section-note {
+    max-width: none; /* text runs the full width of the left column */
+    margin: 1rem 0 0;
+  }
+}
+
+/* Deliverable Overview heading and its small text are left-aligned */
+.poster-section .section-heading {
+  text-align: left;
+}
+
+/* Single column: the heading and small text line up with the poster's
+   left edge. Same width as the poster (.carousel-track), minus the space
+   each arrow takes up beside it (arrow 1.5rem + .carousel gap 0.9rem) */
+@media (max-width: 899px) {
+  .poster-intro {
+    width: min(480px, 100% - 4.8rem);
+    margin: 0 auto;
+  }
+}
+
+/* Phones: the arrows are smaller (1.25rem), see the end of the carousel styles */
+@media (max-width: 600px) {
+  .poster-intro {
+    width: min(480px, 100% - 4.3rem);
+  }
+}
+
+/* ----- Our Approach and Real-world case study (Pavilion) -----
+   Heading and small text, left-aligned, and everything in these sections
+   runs between the page's side margins (like the intro at the top) */
+.approach-section .section-heading,
+.case-study-section .section-heading {
+  max-width: var(--text-width);
+  text-align: left;
+}
+
+/* Small text: under the sketches and their arrows, same width as the
+   page intro text (not the 40ch default) */
+.approach-section .section-note {
+  max-width: var(--text-width);
+  margin: 1.5rem 0 0;
+}
+
+/* Case study: small text straight under the heading, same width */
+.case-study-section .section-note {
+  max-width: var(--text-width);
+}
+
+/* ----- Case study images (Pavilion) -----
+   Two captioned images side by side at the same height (flex-grow = each
+   image's width / height, set as --ratio in the HTML); stacked below 900px */
+.study-pair {
+  display: flex;
+  gap: 1rem;
+}
+
+.study-pair figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.study-pair img {
+  width: 100%;
+  height: auto;
+}
+
+/* Caption under each image: same look as the small text (.section-note) */
+.study-pair figcaption {
+  max-width: 62ch;
+  margin: 0.75rem auto 0; /* centered under the image */
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* Stacked at the same point the Overview and Takeaways layouts go to one column */
+@media (max-width: 899px) {
+  .study-pair {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+/* ----- Sketch carousel (Pavilion) -----
+   Small square sketches in a strip that scrolls left on its own and
+   loops. Both lists move by their own width, so the copy slides into
+   the original's place and the loop is seamless. */
+.sketch-marquee {
+  display: flex;
+  overflow: hidden;
+}
+
+.sketch-row {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.5rem 0 0; /* same as the gap, so the copy follows on evenly */
+  list-style: none;
+  animation: sketch-scroll 55s linear infinite; /* lower = faster */
+}
+
+.sketch-row img {
+  /* Sketch size. Big enough that the strip never shows the same sketch
+     twice at once: 6 sketches (plus gaps) must be wider than the widest
+     strip (1052px) plus one sketch, so at least ~200px */
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Arrows below the strip (same arrows as the poster carousel) */
+.sketch-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+@keyframes sketch-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Reduced motion: no movement; the strip can be scrolled sideways instead */
+@media (prefers-reduced-motion: reduce) {
+  .sketch-marquee {
+    overflow-x: auto;
+  }
+
+  .sketch-row {
+    animation: none;
+  }
+
+  .sketch-row[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Small text under a section heading (e.g. Deliverable Overview) */
+.section-note {
+  max-width: 40ch;
+  margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  opacity: 0.8;
 }
 
 /* ----- Poster carousel (Pavilion) -----
@@ -1176,7 +1328,7 @@ body.menu-open .site-nav.nav-under {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.9rem; /* space between the arrows and the poster */
 }
 
 .carousel-track {
@@ -1185,8 +1337,11 @@ body.menu-open .site-nav.nav-under {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none; /* hide the scrollbar (Firefox) */
-  /* Poster width (shrinks to fit narrow screens) */
-  width: min(480px, 100%);
+  /* Poster width (shrinks to fit narrow screens). A fixed width plus
+     max-width, not min(480px, 100%): the percentage made the poster's
+     grid column far wider than the poster, leaving blank space at its sides */
+  width: 480px;
+  max-width: 100%;
   flex-shrink: 1;
 }
 
@@ -1204,7 +1359,7 @@ body.menu-open .site-nav.nav-under {
 
 .carousel-arrow {
   flex-shrink: 0;
-  padding: 0.5rem;
+  padding: 0.25rem;
   border: 0;
   background: none;
   font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
@@ -1232,8 +1387,10 @@ body.menu-open .site-nav.nav-under {
   font-size: 0.85rem; /* same as "What's on this page" */
 }
 
-/* Big gap between the posters and the next section */
-.poster-section {
+/* Big gap between these sections and the next one */
+.poster-section,
+.approach-section,
+.case-study-section {
   margin-bottom: 13rem;
 }
 
@@ -1254,13 +1411,16 @@ body.menu-open .site-nav.nav-under {
 }
 
 .takeaways .section-heading {
-  margin-top: 0;
+  margin-top: 0; /* centered in the single column, left on wide screens */
 }
 
 .takeaway-list {
   display: grid;
   gap: 0.5rem; /* same gap as the home page cards */
-  width: min(480px, 100%); /* same width as the posters */
+  /* On wide screens the right edge lines up with the page margin, like
+     the case study images */
+  width: 520px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -1274,7 +1434,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* Black arrow outside each card's left edge, pointing at it;
-   slides right a little when the card is hovered */
+   slides right a little when the card is hovered with a mouse */
 .takeaway-card::before {
   content: "";
   position: absolute;
@@ -1288,8 +1448,11 @@ body.menu-open .site-nav.nav-under {
   transition: transform 0.25s ease;
 }
 
-.takeaway-card:hover::before {
-  transform: translateX(0.4rem);
+/* Mouse hover only: a tap on a touch screen doesn't move the arrow */
+@media (hover: hover) {
+  .takeaway-card:hover::before {
+    transform: translateX(0.4rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1298,9 +1461,12 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* Phones: make room for the arrows inside the screen edge */
-@media (max-width: 600px) {
+/* Single column: the cards fill the width up to 520px (centered), with
+   room on the left for the arrows */
+@media (max-width: 899px) {
   .takeaway-list {
+    width: 100%;
+    max-width: 520px;
     padding-left: 1.9rem;
   }
 }
@@ -1331,18 +1497,12 @@ body.menu-open .site-nav.nav-under {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
-    gap: 3rem;
+    gap: 4rem; /* same as .poster-section */
   }
 
   .takeaways-layout .section-heading {
     margin: 0;
     text-align: left;
-  }
-
-  /* Leave room for the space the poster's right arrow takes up, so the
-     cards' edges line up with the poster above (arrow + its padding + gap) */
-  .takeaways-layout .takeaway-list {
-    margin-right: 3rem;
   }
 }
 
@@ -1352,14 +1512,9 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* On phones, tighten the arrows so the poster gets more width */
+/* On phones, shrink the arrows so the poster gets more width */
 @media (max-width: 600px) {
-  .carousel {
-    gap: 0.25rem;
-  }
-
   .carousel-arrow {
-    padding: 0.25rem;
     font-size: 1.5rem;
   }
 }

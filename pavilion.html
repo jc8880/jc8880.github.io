@@ -1,168 +1,483 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <style>html{background:#fff}</style>
-  <meta name="description" content="Spatial Interaction project by Joshua Chin.">
-  <title>Spatial Interaction - Josh's portfolio</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <style>
+      html {
+        background: #fff;
+      }
+    </style>
+    <meta
+      name="description"
+      content="Spatial Interaction project by Joshua Chin."
+    />
+    <title>Spatial Interaction - Josh's portfolio</title>
 
-  <!-- Styles -->
-  <!-- Preload fonts so they are ready before the first paint -->
-  <link rel="preload" href="assets/fonts/Assistant/Assistant-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Marks that JavaScript is on, so the sections can start hidden and
+    <!-- Styles -->
+    <!-- Preload fonts so they are ready before the first paint -->
+    <link
+      rel="preload"
+      href="assets/fonts/Assistant/Assistant-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marks that JavaScript is on, so the sections can start hidden and
        fade in as they scroll into view, like the About page (see .reveal
        in css/style.css). Without JavaScript they just show normally. -->
-  <script>
-    document.documentElement.classList.add("js");
-    // Resolves once the page-to-page fade (view transition) has finished,
-    // so the sections only start fading in after it (see script.js).
-    window.revealReady = new Promise((resolve) => {
-      if (!("onpagereveal" in window)) return resolve();
-      addEventListener(
-        "pagereveal",
-        (e) =>
-          e.viewTransition
-            ? e.viewTransition.finished.then(resolve, resolve)
-            : resolve(),
-        { once: true },
-      );
-      setTimeout(resolve, 1500); // safety net
-    });
-  </script>
-  <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
-  <script type="speculationrules">
-    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
-  </script>
-</head>
-<body>
+    <script>
+      document.documentElement.classList.add("js");
+      // Resolves once the page-to-page fade (view transition) has finished,
+      // so the sections only start fading in after it (see script.js).
+      window.revealReady = new Promise((resolve) => {
+        if (!("onpagereveal" in window)) return resolve();
+        addEventListener(
+          "pagereveal",
+          (e) =>
+            e.viewTransition
+              ? e.viewTransition.finished.then(resolve, resolve)
+              : resolve(),
+          { once: true },
+        );
+        setTimeout(resolve, 1500); // safety net
+      });
+    </script>
+    <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          { "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ===== Navigation ===== -->
+    <header class="site-nav">
+      <a href="index.html" class="site-nav-name">Joshua Chin</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a
+          href="index.html"
+          class="nav-link is-active"
+          data-text="Work"
+          aria-current="page"
+          >Work</a
+        >
+        <a href="about.html" class="nav-link" data-text="About">About</a>
+      </nav>
+    </header>
 
-  <!-- ===== Navigation ===== -->
-  <header class="site-nav">
-    <a href="index.html" class="site-nav-name">Joshua Chin</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <span></span>
-      <span></span>
-    </button>
-    <nav class="nav-links" id="primary-nav" aria-label="Primary">
-      <a href="index.html" class="nav-link is-active" data-text="Work" aria-current="page">Work</a>
-      <a href="about.html" class="nav-link" data-text="About">About</a>
-    </nav>
-  </header>
+    <main>
+      <!-- ===== Project: Pavilion ===== -->
+      <section id="project" class="project-page">
+        <div class="container">
+          <h1 class="project-title reveal">Spatial Interaction</h1>
+          <p class="project-tagline reveal">How people gather</p>
+          <!-- Placeholder copy: replace with the real project description -->
+          <p class="project-intro reveal" id="project-intro">
+            A pavilion designed to fit into the walkways of Surrey BC's Hollland
+            Park. I worked with a small team to sketch a pavilion design,
+            conduct a case study, and capture a final animation.
+          </p>
 
-  <main>
-    <!-- ===== Project: Pavilion ===== -->
-    <section id="project" class="project-page">
-      <div class="container">
-        <h1 class="project-title reveal">Spatial Interaction</h1>
-        <p class="project-tagline reveal">Defining a Space</p>
-        <!-- Placeholder copy: replace with the real project description -->
-        <p class="project-intro reveal" id="project-intro">
-          This pavilion explores how simple structures shape the way people move, pause, and gather.
-          I developed the concept through sketches and models, testing how light, openness, and enclosure
-          change the feel of the space.
-        </p>
+          <!-- Images live in assets/images/pavilion/ -->
+          <!-- Main project video: trimmed clip (last ~6 seconds of the fly-through), looping -->
+          <video
+            class="project-main-image project-main-image--text-left reveal"
+            src="assets/images/pavilion/Pavillion%20Fly-Through-Trimmed.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Animated fly-through of the pavilion"
+          ></video>
 
-        <!-- Images live in assets/images/pavilion/ -->
-        <!-- Main project video: trimmed clip (last ~6 seconds of the fly-through), looping -->
-        <video
-          class="project-main-image project-main-image--text-left reveal"
-          src="assets/images/pavilion/Pavillion%20Fly-Through-Trimmed.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="auto"
-          aria-label="Animated fly-through of the pavilion"
-        ></video>
-
-        <!-- ===== On this page =====
+          <!-- ===== On this page =====
              List of the page's sections. Wide screens: moved up to the top-left,
              level with the title (script.js). Smaller screens: sits here, under
              the video. Each link points at a section's id. Styles and behaviour:
              "On this page" in css/style.css and js/script.js -->
-        <aside class="page-toc reveal" data-reveal-with="project-intro" data-reveal-with-media="(min-width: 1000px)" aria-labelledby="page-toc-label">
-          <p class="page-toc-label" id="page-toc-label">What's on this page</p>
-          <ol class="page-toc-list">
-            <li><a href="#project">Overview</a></li>
-            <li><a href="#deliverables">Deliverable Overview</a></li>
-            <li><a href="#takeaways-heading">Takeaways</a></li>
-          </ol>
-        </aside>
+          <aside
+            class="page-toc reveal"
+            data-reveal-with="project-intro"
+            data-reveal-with-media="(min-width: 1000px)"
+            aria-labelledby="page-toc-label"
+          >
+            <p class="page-toc-label" id="page-toc-label">
+              What's on this page
+            </p>
+            <ol class="page-toc-list">
+              <li><a href="#project">Intro</a></li>
+              <li><a href="#deliverables">Overview</a></li>
+              <li><a href="#approach">Sketches</a></li>
+              <li><a href="#case-study">Case Study</a></li>
+              <li><a href="#takeaways-heading">Takeaways</a></li>
+            </ol>
+          </aside>
 
-        <!-- ===== Deliverable Overview: poster carousel =====
+          <!-- ===== Overview: poster carousel =====
              One poster at a time; arrows (or swipe on phones) switch
              between them. Styles: "Poster carousel" in css/style.css,
              behaviour: "Poster carousel" in js/script.js -->
-        <div class="poster-section" id="deliverables">
-          <h2 class="project-tagline section-heading reveal">Deliverable Overview</h2>
-          <div class="poster-carousel-wrap reveal">
-            <div class="carousel" aria-roledescription="carousel" aria-label="Pavilion posters">
-              <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Previous poster" disabled>
-                <img class="link-arrow link-arrow--left" src="assets/images/icons/arrow.svg" alt="" />
-              </button>
-              <div class="carousel-track" tabindex="0">
-                <img class="carousel-slide" src="assets/images/pavilion/pavilionPoster1.png" width="3600" height="4800" alt="Pavilion poster 1" />
-                <img class="carousel-slide" src="assets/images/pavilion/pavilionPoster2.png" width="3600" height="4800" alt="Pavilion poster 2" loading="lazy" />
+          <div class="poster-section">
+            <div class="poster-intro">
+              <h2
+                class="project-tagline section-heading reveal"
+                id="deliverables"
+              >
+                A rib-like structure casts interesting shadows
+              </h2>
+              <p class="section-note reveal">
+                We delivered a "wave" design that considered how shadows
+                impacted the space and how to pull visitors further in by using
+                openness and funneling.
+              </p>
+            </div>
+            <div class="poster-carousel-wrap reveal">
+              <div
+                class="carousel"
+                aria-roledescription="carousel"
+                aria-label="Pavilion posters"
+              >
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--prev"
+                  aria-label="Previous poster"
+                  disabled
+                >
+                  <img
+                    class="link-arrow link-arrow--left"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
+                <div class="carousel-track" tabindex="0">
+                  <img
+                    class="carousel-slide"
+                    src="assets/images/pavilion/pavilionPoster1.png"
+                    width="3600"
+                    height="4800"
+                    alt="Pavilion poster 1"
+                  />
+                  <img
+                    class="carousel-slide"
+                    src="assets/images/pavilion/pavilionPoster2.png"
+                    width="3600"
+                    height="4800"
+                    alt="Pavilion poster 2"
+                    loading="lazy"
+                  />
+                </div>
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--next"
+                  aria-label="Next poster"
+                >
+                  <img
+                    class="link-arrow"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
               </div>
-              <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Next poster">
-                <img class="link-arrow" src="assets/images/icons/arrow.svg" alt="" />
+              <p class="project-caption carousel-count" aria-live="polite">
+                1 / 2
+              </p>
+            </div>
+          </div>
+
+          <!-- ===== Sketches =====
+             Large heading with small text below, left-aligned like the
+             Overview heading. Styles: "Our Approach" in css/style.css -->
+          <div class="approach-section">
+            <h2 class="project-tagline section-heading reveal" id="approach">
+              Avoiding imitation
+            </h2>
+            <!-- Sketch carousel: a strip of sketches that scrolls on its own,
+               with arrows below to move it along. Each is cropped from pavilionSketchFull.jpg.
+               The second list is a copy so the loop has no gap; keep the two
+               lists the same. Styles: "Sketch carousel" in css/style.css -->
+            <div
+              class="sketch-marquee reveal"
+              role="region"
+              aria-label="Pavilion sketches"
+            >
+              <ul class="sketch-row">
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch2.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: sweeping curved canopy on two legs"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch3.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: canopy that dips in the center, with two columns of contrasting size"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch4.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: distorted archway with a shape inspired by a wave"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch6.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: arch with a wide flowing roof and ribbed legs"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch7.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: curling canopy with a shape inspired by a leaf"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch8.jpg"
+                    width="600"
+                    height="600"
+                    alt="Sketch: extended arch covered in a triangle pattern"
+                  />
+                </li>
+              </ul>
+              <ul class="sketch-row" aria-hidden="true">
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch2.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch3.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch4.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch6.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch7.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/images/pavilion/pavilionSketch8.jpg"
+                    width="600"
+                    height="600"
+                    alt=""
+                  />
+                </li>
+              </ul>
+            </div>
+
+            <!-- Arrows: move the sketches along by one (the strip keeps
+               scrolling on its own). Behaviour: "Sketch carousel" in js/script.js -->
+            <div class="sketch-controls reveal">
+              <button
+                type="button"
+                class="carousel-arrow sketch-arrow--prev"
+                aria-label="Previous sketch"
+              >
+                <img
+                  class="link-arrow link-arrow--left"
+                  src="assets/images/icons/arrow.svg"
+                  alt=""
+                />
+              </button>
+              <button
+                type="button"
+                class="carousel-arrow sketch-arrow--next"
+                aria-label="Next sketch"
+              >
+                <img
+                  class="link-arrow"
+                  src="assets/images/icons/arrow.svg"
+                  alt=""
+                />
               </button>
             </div>
-            <p class="project-caption carousel-count" aria-live="polite">1 / 2</p>
+            <!-- Placeholder copy: replace with the real text -->
+            <p class="section-note reveal">
+              We were cautioned about avoiding literal imitation of things like
+              a leaf or wave shape, (avoid the oversized donut on a donut shop
+              trend), leading us to focus on non-literal shaping instead.
+            </p>
           </div>
-        </div>
 
-        <!-- ===== Takeaways =====
+          <!-- ===== Real-world case study =====
+             Large heading with small text below, laid out like Sketches.
+             Styles: "Our Approach" in css/style.css -->
+          <div class="case-study-section">
+            <h2 class="project-tagline section-heading reveal" id="case-study">
+              Real-world case study
+            </h2>
+            <!-- Placeholder copy: replace with the real text -->
+            <p class="section-note reveal">
+              To better understand spatial interaction, we studied Hong Kong's
+              Shellstar pavilion.
+            </p>
+
+            <!-- Two study images side by side with captions (stacked on
+               phones). Each figure's --ratio is its image's width / height,
+               so both images come out the same height. Styles: "Case study images" in css/style.css -->
+            <div class="study-pair reveal">
+              <figure style="--ratio: 1.696">
+                <img
+                  src="assets/images/pavilion/pavilionStudy1.png"
+                  width="1177"
+                  height="694"
+                  alt="Case study slide, Experience: the Shellstar pavilion's legs direct circulation around the centre, cut-outs let in sunlight and textured shadows, and the support structure divides the space, prompting exploration"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Circulation patterns follow the pavilion's form. The structure
+                  also textures the ground with shadows, enhancing its
+                  connection with the space.
+                </figcaption>
+              </figure>
+              <figure style="--ratio: 1.583">
+                <img
+                  src="assets/images/pavilion/pavilionStudy2.png"
+                  width="1205"
+                  height="761"
+                  alt="Case study slide, Form and function: about 1500 individual cells, a vortex-like form that draws visitors to the centre, and an iconic gathering place for festival attendees"
+                  loading="lazy"
+                />
+                <figcaption>
+                  How do we draw people in? This pavilion converges all entry
+                  points into the center.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- ===== Takeaways =====
              One point per coloured rectangle, in a single column, with the
              heading on the left on wide screens. Copy an <li> to add a point;
              --card-color sets its colour, --card-text the text colour
              (leave it out for white). Styles: "Takeaways" in css/style.css -->
-      </div>
+        </div>
 
-      <!-- Grid-paper band behind Takeaways (like the About page collage):
+        <!-- Grid-paper band behind Takeaways (like the About page collage):
            full screen width, so it sits outside the container -->
-      <section class="takeaways grid-paper" aria-labelledby="takeaways-heading">
-        <div class="container takeaways-layout">
-          <h2 class="project-tagline section-heading reveal" id="takeaways-heading">Takeaways</h2>
-          <!-- Placeholder points: replace with the real takeaways -->
-          <ul class="takeaway-list reveal-group" data-reveal-step="0.4">
-            <li class="takeaway-card reveal" style="--card-color: #2b2f36">
-              <h3>Openness Shapes Feeling</h3>
-              <p>Small changes in how open or enclosed the structure was completely shifted how the space felt to move through.</p>
-            </li>
-            <li class="takeaway-card reveal" style="--card-color: #e4e6e9; --card-text: #1f2328">
-              <h3>Models Reveal More</h3>
-              <p>Physical models exposed issues with scale and flow that sketches alone couldn't show.</p>
-            </li>
-            <li class="takeaway-card reveal" style="--card-color: #2b2f36">
-              <h3>Light Is Structure</h3>
-              <p>Light and shadow ended up defining the space as much as the walls and roof did.</p>
-            </li>
-          </ul>
+        <section
+          class="takeaways grid-paper"
+          aria-labelledby="takeaways-heading"
+        >
+          <div class="container takeaways-layout">
+            <h2
+              class="project-tagline section-heading reveal"
+              id="takeaways-heading"
+            >
+              Takeaways
+            </h2>
+            <ul class="takeaway-list reveal-group" data-reveal-step="0.4">
+              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                <h3>Design for Negative Space Too</h3>
+                <p>
+                  Negative space doesn't mean leaving things unfinished. It can
+                  create the opportunity to see what's there in a new way.
+                </p>
+              </li>
+              <li
+                class="takeaway-card reveal"
+                style="--card-color: #e4e6e9; --card-text: #1f2328"
+              >
+                <h3>You can guide users through form</h3>
+                <p>
+                  Rather than "telling" users where to go, forms like a funnel
+                  shape encourage movement towards the places we want them to be
+                  in.
+                </p>
+              </li>
+              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                <h3>Precedents Guide Decisions</h3>
+                <p>
+                  Analyzing the Shellstar Pavilion gave us real-world
+                  observations on how to approach integrating with the space.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="container">
+          <!-- Next project (in home page order), centred -->
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="sunquest.html" class="project-link"
+              >Next up: Web Design &amp; Branding&nbsp;<img
+                class="link-arrow"
+                src="assets/images/icons/arrow.svg"
+                alt=""
+            /></a>
+          </nav>
         </div>
       </section>
+    </main>
 
-      <div class="container">
-        <!-- Next project (in home page order), centred -->
-        <nav class="project-pager" aria-label="Project navigation">
-          <a href="sunquest.html" class="project-link">Next up: Web Design &amp; Branding&nbsp;<img class="link-arrow" src="assets/images/icons/arrow.svg" alt="" /></a>
-        </nav>
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>&copy; <span id="year"></span> Joshua Chin</p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; <span id="year"></span> Joshua Chin</p>
-    </div>
-  </footer>
-
-  <!-- Scripts (loaded last so the page content exists first) -->
-  <script src="js/script.js"></script>
-</body>
+    <!-- Scripts (loaded last so the page content exists first) -->
+    <script src="js/script.js"></script>
+  </body>
 </html>
