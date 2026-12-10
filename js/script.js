@@ -501,8 +501,8 @@ document.querySelectorAll(".image-strip").forEach((marquee) => {
 // ---------- On this page (project pages) ----------
 // "What's on this page" list. On wide screens (see css/style.css) it sits
 // at the top-left; this places it.
-const pageToc = document.querySelector(".page-toc");
-if (pageToc) {
+const pageContents = document.querySelector(".page-contents");
+if (pageContents) {
   // Position: level with the top of the page title (as it sits when the
   // page is at the top), and lined up with the left edge of the page
   // content, like the "Overview" and "Takeaways" headings
@@ -513,12 +513,12 @@ if (pageToc) {
       // offsetTop ignores the title's fade-in shift, so this is where it settles
       let top = 0;
       for (let el = title; el; el = el.offsetParent) top += el.offsetTop;
-      pageToc.style.top = `${top - 4}px`; // - the label's top padding
+      pageContents.style.top = `${top - 4}px`; // - the label's top padding
     }
     if (container) {
       const left = container.getBoundingClientRect().left + window.scrollX;
       const padding = parseFloat(getComputedStyle(container).paddingLeft);
-      pageToc.style.left = `${left + padding}px`;
+      pageContents.style.left = `${left + padding}px`;
     }
   };
   place();

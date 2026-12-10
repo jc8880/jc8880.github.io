@@ -123,29 +123,53 @@
             aria-label="Animated fly-through of the pavilion"
           ></video>
 
-          <!-- ===== On this page (end of INTRO) =====
-             List of the page's sections. Wide screens: moved up to the top-left,
-             level with the title (script.js). Smaller screens: sits here, under
-             the video. Each link points at the id on a section's heading; keep
-             one link per body section, in page order. Styles and behaviour:
-             "On this page" in css/style.css and js/script.js -->
-          <aside
-            class="page-toc reveal"
-            data-reveal-with="project-intro"
-            data-reveal-with-media="(min-width: 1000px)"
-            aria-labelledby="page-toc-label"
-          >
-            <p class="page-toc-label" id="page-toc-label">
-              What's on this page
-            </p>
-            <ol class="page-toc-list">
-              <li><a href="#project">Intro</a></li>
-              <li><a href="#deliverables">Overview</a></li>
-              <li><a href="#approach">Sketches</a></li>
-              <li><a href="#case-study">Case Study</a></li>
-              <li><a href="#takeaways-heading">Takeaways</a></li>
-            </ol>
-          </aside>
+          <!-- Project facts + "On this page", together under the main image.
+             Wide screens: the facts sit in three columns ("On this page" is
+             moved up beside the title). Smaller screens: "On this page" on
+             the left with the facts stacked beside it on the right.
+             Styles: "Project facts" in css/style.css -->
+          <div class="project-details">
+            <!-- ===== On this page =====
+               List of the page's sections. Wide screens: moved up to the
+               top-left, level with the title (script.js). Smaller screens:
+               sits here, beside the project facts. Each link points at the
+               id on a section's heading; keep one link per body section, in
+               page order. Styles and behaviour: "On this page" in
+               css/style.css and js/script.js -->
+            <aside
+              class="page-contents reveal"
+              data-reveal-with="project-intro"
+              data-reveal-with-media="(min-width: 1000px)"
+              aria-labelledby="page-contents-label"
+            >
+              <p class="page-contents-label" id="page-contents-label">
+                On this page
+              </p>
+              <ol class="page-contents-list">
+                <li><a href="#project">Intro</a></li>
+                <li><a href="#deliverables">Overview</a></li>
+                <li><a href="#approach">Sketches</a></li>
+                <li><a href="#case-study">Case Study</a></li>
+                <li><a href="#takeaways-heading">Takeaways</a></li>
+              </ol>
+            </aside>
+
+            <!-- Project facts: keep the three in this order -->
+            <dl class="project-facts reveal">
+              <div>
+                <dt>My role</dt>
+                <dd>Ideation, spatial research, imagery</dd>
+              </div>
+              <div>
+                <dt>Built by</dt>
+                <dd>Student team of three</dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd>Fall 2021</dd>
+              </div>
+            </dl>
+          </div>
 
           <!-- ===== BODY: Overview (carousel section) =====
              Heading and small text beside a carousel showing one image at a

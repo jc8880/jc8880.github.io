@@ -89,7 +89,7 @@
   --color-text-soft: #333840; /* slightly softer text: project intro and small text */
   --color-accent: #5756a4;
   --color-border: #e1e4e8;
-  --color-faint: #b4b9be; /* light grey: "What's on this page", carousel count */
+  --color-faint: #b4b9be; /* light grey: "What's on this page", carousel count, project facts headings */
 
   --font-body:
     "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -358,14 +358,14 @@ body.menu-open .site-nav.nav-under {
    below. Smaller screens: in the page flow, under the main video, in the
    text column. Wide screens: at the top-left of the page, level with the
    title (scrolls away with it). */
-.page-toc {
+.page-contents {
   max-width: var(--text-width);
   margin: 3rem auto 0;
   font-size: 0.85rem;
 }
 
 @media (min-width: 1000px) {
-  .page-toc {
+  .page-contents {
     position: absolute; /* stays at the top of the page, not on screen */
     top: 6rem; /* script.js lines it up with the page title */
     left: 1.5rem; /* script.js lines it up with the page content */
@@ -375,26 +375,26 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-.page-toc-label {
+.page-contents-label {
   padding-top: 0.25rem;
   color: var(--color-faint);
 }
 
-.page-toc-list {
+.page-contents-list {
   padding: 0.8rem 0 0;
   list-style: none; /* an <ol>, so the base "ul" rule doesn't cover it */
 }
 
-.page-toc-list li + li {
+.page-contents-list li + li {
   margin-top: 0.3rem;
 }
 
-.page-toc-list a {
+.page-contents-list a {
   color: var(--color-faint);
   transition: color 0.2s;
 }
 
-.page-toc-list a:hover {
+.page-contents-list a:hover {
   color: var(--color-accent); /* purple */
 }
 
@@ -687,13 +687,77 @@ body.menu-open .site-nav.nav-under {
   margin-right: 0;
 }
 
+/* Project facts and "On this page" (.project-details wraps both), under
+   the main image, at the same width as it. */
+.project-details {
+  max-width: 1000px; /* same as .project-main-image */
+  margin: 2rem auto 0;
+}
+
+/* Project facts: a small heading and text each (e.g. My role, Built with,
+   Timeline), the same small size as "What's on this page". Three columns
+   on wide screens. */
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-soft); /* same grey as the other small text */
+}
+
+/* Under a "--text-left" main image: the same left and right edges */
+.project-main-image--text-left + .project-details {
+  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+  width: calc(100% - var(--text-indent));
+  max-width: none;
+  margin-left: var(--text-indent);
+  margin-right: 0;
+}
+
+/* Heading in the light grey of "What's on this page" */
+.project-facts dt {
+  color: var(--color-faint);
+}
+
+.project-facts dd {
+  margin-top: 0.25rem;
+}
+
+/* Smaller screens (where "On this page" stays in the page, below 1000px):
+   "On this page" on the left, the facts stacked beside it on the right,
+   both starting at the top */
+@media (max-width: 999px) {
+  .project-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .project-facts {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .project-details .page-contents {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Line "What's on this page" up with the first fact's heading */
+  .project-details .page-contents-label {
+    padding-top: 0;
+  }
+}
+
 /* ====================================================================
    PROJECT PAGE SECTIONS
    Every project page follows the same structure (pavilion.html is the
    working example; copy it to start a new page):
 
-   1. Intro: title, tagline, intro text, main image or video, and the
-      "What's on this page" list. See "Project pages" and "On this page".
+   1. Intro: title, tagline, intro text, main image or video, project
+      facts (My role / Built with / Timeline) and the "What's on this
+      page" list (side by side on smaller screens). See "Project pages", "Project facts" and "On this page".
 
    2. Body: any number of sections, in any order, each built from one of
       these blocks. Section names and headings differ per page; only the
