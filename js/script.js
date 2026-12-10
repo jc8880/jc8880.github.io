@@ -333,6 +333,11 @@ if (revealItems.length && "IntersectionObserver" in window) {
       [el, ...followers(el)].forEach((item) => {
         item.style.setProperty("--reveal-delay", `${delay}s`);
         item.classList.add("is-visible");
+        // Mobile browsers won't start (or will pause) an autoplay video
+        // while it's invisible (opacity 0), so nudge it once it's shown
+        if (item.tagName === "VIDEO" && item.autoplay && item.paused) {
+          item.play().catch(() => {});
+        }
       });
       return delay + 0.12;
     }
