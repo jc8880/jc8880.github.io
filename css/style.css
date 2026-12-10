@@ -361,7 +361,7 @@ body.menu-open .site-nav.nav-under {
 .page-contents {
   max-width: var(--text-width);
   margin: 3rem auto 0;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 @media (min-width: 1000px) {
@@ -435,13 +435,18 @@ body.menu-open .site-nav.nav-under {
   max-width: calc(var(--text-width) + 3rem);
 }
 
-/* Link at the end of an intro's short text, same size, in black (instead
+/* Link at the end of an intro's short text, in black (instead
    of the default purple link colour): "Explore my work below" on the home
    page, "Let's connect!" on the About page */
 .hero-link {
   color: #000;
   white-space: nowrap;
   transition: color 0.2s;
+}
+
+/* "Explore my work below": the small text size, below the 1rem line above */
+.hero .hero-link {
+  font-size: 0.9rem;
 }
 
 .hero-link:hover {
@@ -701,7 +706,7 @@ body.menu-open .site-nav.nav-under {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--color-text-soft); /* same grey as the other small text */
 }
 
@@ -881,11 +886,14 @@ body.menu-open .site-nav.nav-under {
   height: auto;
 }
 
-/* Caption under each image: centered (same look as .section-note) */
-.image-pair figcaption {
+/* Caption under an image or video: centered (same look as .section-note).
+   .project-caption is the same caption as a plain <p> (Film, Sunquest) */
+.image-pair figcaption,
+.project-caption {
   max-width: var(--caption-width);
   margin: 0.75rem auto 0; /* centered under the image */
   text-align: center;
+  font-size: 0.9rem; /* same as "What's on this page" */
 }
 
 /* Stacked at the same point the carousel section and Takeaways go to one column */
@@ -957,15 +965,25 @@ body.menu-open .site-nav.nav-under {
 /* Small text under a section heading, in any body section */
 .section-note {
   max-width: var(--note-width);
+  font-size: 1rem; /* same as the intro paragraph */
   margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
   text-align: left;
 }
 
+/* Phones: small text and captions use the full width */
+@media (max-width: 600px) {
+  .section-note,
+  .image-pair figcaption,
+  .project-caption {
+    max-width: none;
+  }
+}
+
 /* Small text look, shared by section notes and image captions */
 .section-note,
-.image-pair figcaption {
+.image-pair figcaption,
+.project-caption {
   color: var(--color-text-soft); /* a little lighter than the body text */
-  font-size: 0.95rem;
   line-height: 1.5;
   /* Evens out the line lengths, so a short word at the end of a line
      moves down instead of leaving the last line short */
@@ -1040,7 +1058,7 @@ body.menu-open .site-nav.nav-under {
 
 .carousel-count {
   color: var(--color-faint); /* same grey and size as "What's on this page" */
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1192,7 +1210,7 @@ body.menu-open .site-nav.nav-under {
 /* Small text explaining the point */
 .takeaway-card p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.4;
   opacity: 0.85;
 }
@@ -1340,13 +1358,6 @@ body.menu-open .site-nav.nav-under {
 /* Same icon flipped to point left, for "Back" */
 .link-arrow--left {
   transform: scaleX(-1);
-}
-
-/* Small centered caption under a main image or video */
-.project-caption {
-  margin: 0.75rem 0 0;
-  text-align: center;
-  font-size: 0.95rem;
 }
 
 /* Park sketch main image: the PNG (3300 x 2550) has a white border
@@ -1501,8 +1512,8 @@ body.menu-open .site-nav.nav-under {
 .interests-hint {
   margin: 0.25rem 0 0;
   text-align: left;
-  font-size: 0.8rem;
-  color: var(--color-muted);
+  font-size: 0.9rem;
+  color: var(--color-faint); /* same light grey as "What's on this page" */
 }
 
 /* Narrow desktop windows: the page's side margin gets too thin for the
@@ -1693,7 +1704,7 @@ body.menu-open .site-nav.nav-under {
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.75); /* slightly see-through white */
   color: var(--color-text); /* the site's charcoal, same as body text */
-  font-size: 14px;
+  font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.3;
   opacity: 0;
@@ -1821,7 +1832,7 @@ body.menu-open .site-nav.nav-under {
 .site-footer {
   padding: 1rem 0;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 }
 
 /* Just the copyright line, centered */
@@ -1833,13 +1844,13 @@ body.menu-open .site-nav.nav-under {
 .copy-email {
   display: block; /* on its own line, below the contact sentence */
   margin: 0.6rem auto 0; /* centred */
-  padding: 0.25rem 0.7rem;
+  padding: 0.15rem 0.5rem;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-bg); /* white */
   color: var(--color-accent); /* purple text */
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   white-space: nowrap; /* always one line */
   cursor: pointer;
   transition: opacity 0.2s;
