@@ -970,15 +970,6 @@ body.menu-open .site-nav.nav-under {
   text-align: left;
 }
 
-/* Phones: small text and captions use the full width */
-@media (max-width: 600px) {
-  .section-note,
-  .image-pair figcaption,
-  .project-caption {
-    max-width: none;
-  }
-}
-
 /* Small text look, shared by section notes and image captions */
 .section-note,
 .image-pair figcaption,
@@ -988,6 +979,17 @@ body.menu-open .site-nav.nav-under {
   /* Evens out the line lengths, so a short word at the end of a line
      moves down instead of leaving the last line short */
   text-wrap: balance;
+}
+
+/* Phones: small text and captions use the full width and wrap normally
+   (comes after the shared look above so it overrides text-wrap) */
+@media (max-width: 600px) {
+  .section-note,
+  .image-pair figcaption,
+  .project-caption {
+    max-width: none;
+    text-wrap: wrap;
+  }
 }
 
 /* ----- Carousel (.carousel, inside a carousel section) -----
