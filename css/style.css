@@ -267,8 +267,8 @@ body.menu-open .site-nav.nav-under {
   justify-content: center;
   align-items: center;
   min-height: 37px;
-  padding: 0 16px;
-  font-size: 15px;
+  padding: 0 20px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -696,7 +696,7 @@ body.menu-open .site-nav.nav-under {
    the main image, at the same width as it. */
 .project-details {
   max-width: 1000px; /* same as .project-main-image */
-  margin: 2rem auto 0;
+  margin: 3rem auto 0;
 }
 
 /* Project facts: a small heading and text each (e.g. My role, Built with,
@@ -710,8 +710,18 @@ body.menu-open .site-nav.nav-under {
   color: var(--color-text-soft); /* same grey as the other small text */
 }
 
-/* Under a "--text-left" main image: the same left and right edges */
-.project-main-image--text-left + .project-details {
+/* Caption under a "--text-left" main image (film.html): centered under
+   the image rather than the whole column */
+.project-main-image--text-left + .project-caption {
+  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+  position: relative;
+  left: calc(var(--text-indent) / 2);
+}
+
+/* Under a "--text-left" main image (or its caption): the same left and
+   right edges */
+.project-main-image--text-left + .project-details,
+.project-main-image--text-left + .project-caption + .project-details {
   --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
   width: calc(100% - var(--text-indent));
   max-width: none;
@@ -1362,6 +1372,13 @@ body.menu-open .site-nav.nav-under {
   transform: scaleX(-1);
 }
 
+/* Slightly bigger arrow in the caption under a "--text-left" main image
+   (film.html's "Watch on YouTube") */
+.project-main-image--text-left + .project-caption .link-arrow {
+  height: 0.75em;
+  vertical-align: -0.05em; /* keeps the bigger arrow centered on the text */
+}
+
 /* Park sketch main image: the PNG (3300 x 2550) has a white border
    baked in (~148px left/right, ~129px top/bottom). This box shows only
    the illustration (3001 x 2290) and hides the border, so on narrow
@@ -1982,7 +1999,7 @@ body.menu-open .site-nav.nav-under {
     width: 100%;
     min-height: 72px;
     padding: 0 1.5rem;
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 
   /* No current-page bolding in the mobile menu, so the full-width rows

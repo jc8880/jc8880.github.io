@@ -89,13 +89,9 @@
 
     <main>
       <!-- ===== Project: Pavilion =====
-         Project page template: copy this file for a new project. The page
-         has three parts, each marked below:
            1. INTRO: title, tagline, intro text, main image/video, "On this page"
-           2. BODY: any number of sections, each a carousel section
-              (.carousel-section) or a text section (.text-section), with
-              optional image strip (.image-strip) or image pair
-              (.image-pair). Rename the headings and ids freely.
+           2. BODY: any number of text section, carousel section, image strip, etc.
+           any number of sections, each a carousel section
            3. TAKEAWAYS: heading + coloured cards
          To add a body section: put an id on its heading and add a
          matching link to "On this page". Styles and a full guide:
@@ -110,7 +106,6 @@
             conduct a case study, and capture a final animation.
           </p>
 
-          <!-- Images live in assets/images/pavilion/ -->
           <!-- Main project video: trimmed clip (last ~6 seconds of the fly-through), looping -->
           <video
             class="project-main-image project-main-image--text-left reveal"
@@ -166,7 +161,7 @@
               </div>
               <div>
                 <dt>Timeline</dt>
-                <dd>Fall of 2021</dd>
+                <dd>Fall 2021</dd>
               </div>
             </dl>
           </div>
@@ -448,15 +443,14 @@
           </div>
 
           <!-- ===== TAKEAWAYS (last section on every project page) =====
-             One point per coloured rectangle, in a single column, with the
-             heading on the left on wide screens. Copy an <li> to add a point;
+              Copy an <li> to add a point;
              --card-color sets its colour, --card-text the text colour
              (leave it out for white). Keep id="takeaways-heading" on the
              heading. Styles: "Takeaways" in css/style.css -->
         </div>
 
-        <!-- Grid-paper band behind Takeaways (like the About page collage):
-           full screen width, so it sits outside the container -->
+        <!-- Grid-paper band behind Takeaways: full screen width, so it sits
+           outside the container -->
         <section
           class="takeaways grid-paper"
           aria-labelledby="takeaways-heading"

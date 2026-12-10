@@ -1,85 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <style>html{background:#fff}</style>
-  <meta name="description" content="Storyboard &amp; Visual Media project by Joshua Chin.">
-  <title>Storyboard &amp; Visual Media - Josh's portfolio</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <style>
+      html {
+        background: #fff;
+      }
+    </style>
+    <meta
+      name="description"
+      content="Storyboard &amp; Visual Media project by Joshua Chin."
+    />
+    <title>Storyboard &amp; Visual Media - Josh's portfolio</title>
 
-  <!-- Styles -->
-  <!-- Preload fonts so they are ready before the first paint -->
-  <link rel="preload" href="assets/fonts/Assistant/Assistant-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
-  <script type="speculationrules">
-    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
-  </script>
-</head>
-<body>
+    <!-- Styles -->
+    <!-- Preload fonts so they are ready before the first paint -->
+    <link
+      rel="preload"
+      href="assets/fonts/Assistant/Assistant-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/DM_Serif_Text/DMSerifText-Regular-Latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Marks that JavaScript is on, so the sections can start hidden and
+       fade in as they scroll into view, like the About page (see .reveal
+       in css/style.css). Without JavaScript they just show normally. -->
+    <script>
+      document.documentElement.classList.add("js");
+      // Resolves once the page-to-page fade (view transition) has finished,
+      // so the sections only start fading in after it (see script.js).
+      window.revealReady = new Promise((resolve) => {
+        if (!("onpagereveal" in window)) return resolve();
+        addEventListener(
+          "pagereveal",
+          (e) =>
+            e.viewTransition
+              ? e.viewTransition.finished.then(resolve, resolve)
+              : resolve(),
+          { once: true },
+        );
+        setTimeout(resolve, 1500); // safety net
+      });
+    </script>
+    <!-- Prefetch pages when a link is hovered, so clicking feels instant -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          { "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ===== Navigation ===== -->
+    <header class="site-nav">
+      <a href="index.html" class="site-nav-name">Joshua Chin</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a
+          href="index.html"
+          class="nav-link is-active"
+          data-text="Work"
+          aria-current="page"
+          >Work</a
+        >
+        <a href="about.html" class="nav-link" data-text="About">About</a>
+      </nav>
+    </header>
 
-  <!-- ===== Navigation ===== -->
-  <header class="site-nav">
-    <a href="index.html" class="site-nav-name">Joshua Chin</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-      <span></span>
-      <span></span>
-    </button>
-    <nav class="nav-links" id="primary-nav" aria-label="Primary">
-      <a href="index.html" class="nav-link is-active" data-text="Work" aria-current="page">Work</a>
-      <a href="about.html" class="nav-link" data-text="About">About</a>
-    </nav>
-  </header>
+    <main>
+      <!-- ===== Project: Film =====
+           1. INTRO: title, tagline, intro text, main image/video, "On this page"
+           2. BODY: any number of text section, carousel section, image strip, etc.
+           any number of sections, each a carousel section
+           3. TAKEAWAYS: heading + coloured cards
+         To add a body section: put an id on its heading and add a
+         matching link to "On this page". Styles and a full guide:
+         "PROJECT PAGE SECTIONS" in css/style.css -->
+      <section id="project" class="project-page">
+        <div class="container">
+          <h1 class="project-title reveal">Storyboard &amp; Visual Media</h1>
+          <p class="project-tagline reveal">Student film: Headspace</p>
+          <p class="project-intro reveal" id="project-intro">
+            Headspace description is coming soon..
+          </p>
 
-  <main>
-    <!-- ===== Project: Film ===== -->
-    <section id="project" class="project-page">
-      <div class="container">
-        <h1 class="project-title">Storyboard &amp; Visual Media</h1>
-        <p class="project-tagline">Headspace: A Student Film</p>
-        <!-- Placeholder copy: replace with the real project description -->
-        <p>
-          Headspace is a short student film about the quiet moments that shape how we see ourselves.
-          I developed the storyboards and led the art direction, shaping each scene's mood through
-          framing, color, and set design.
-        </p>
+          <!-- Main project video: trimmed film intro, looping -->
+          <video
+            class="project-main-image project-main-image--text-left reveal"
+            src="assets/images/film/Film-IntroTrimCompressed.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Opening shots from the student film Headspace"
+          ></video>
+          <p class="project-caption reveal">
+            <a
+              href="https://www.youtube.com/watch?v=xZH84zDdJdU"
+              target="_blank"
+              rel="noopener"
+              >Watch on YouTube&nbsp;<img
+                class="link-arrow"
+                src="assets/images/icons/arrow.svg"
+                alt=""
+            /></a>
+          </p>
 
-        <!-- Images live in assets/images/film/ -->
-        <!-- Main project video: trimmed film intro, looping -->
-        <video
-          class="project-main-image"
-          src="assets/images/film/Film-IntroTrimCompressed.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="auto"
-          aria-label="Opening shots from the student film Headspace"
-        ></video>
-        <p class="project-caption">
-          <a href="https://www.youtube.com/watch?v=xZH84zDdJdU" target="_blank" rel="noopener"
-            >Watch on YouTube&nbsp;<img class="link-arrow" src="assets/images/icons/arrow.svg" alt="" /></a
-          >
-        </p>
+          <!-- Project facts + "On this page", together under the main image.
+             Styles: "Project facts" in css/style.css -->
+          <div class="project-details">
+            <!-- ===== On this page =====
+               One link per section, in page order. Styles and behaviour:
+               "On this page" in css/style.css and js/script.js -->
+            <aside
+              class="page-contents reveal"
+              data-reveal-with="project-intro"
+              data-reveal-with-media="(min-width: 1000px)"
+              aria-labelledby="page-contents-label"
+            >
+              <p class="page-contents-label" id="page-contents-label">
+                On this page
+              </p>
+              <ol class="page-contents-list">
+                <li><a href="#project">Intro</a></li>
+                <li><a href="#case-study">Case Study</a></li>
+                <li><a href="#takeaways-heading">Takeaways</a></li>
+              </ol>
+            </aside>
 
-        <!-- Next project (in home page order), centred -->
-        <nav class="project-pager" aria-label="Project navigation">
-          <a href="pavilion.html" class="project-link">Next up: Spatial Interaction&nbsp;<img class="link-arrow" src="assets/images/icons/arrow.svg" alt="" /></a>
-        </nav>
+            <!-- Project facts -->
+            <dl class="project-facts reveal">
+              <div>
+                <dt>My role</dt>
+                <dd>Storyboard, production design, casting</dd>
+              </div>
+              <div>
+                <dt>Built by</dt>
+                <dd>Student team of four</dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd>Spring 2022</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- ===== BODY: Real-world case study (text section + image pair) =====
+             Large heading with small text below, then two images.
+             Styles: "Text sections" and "Image pair" in css/style.css -->
+          <div class="text-section">
+            <h2 class="project-tagline section-heading reveal" id="case-study">
+              Placeholder section
+            </h2>
+            <p class="section-note reveal">text coming soon</p>
+
+            <!-- Image pair: each figure's --ratio is its image's width /
+               height, so both images come out the same height -->
+            <div class="image-pair reveal">
+              <figure style="--ratio: 1.696">
+                <img
+                  src="assets/images/pavilion/pavilionStudy1.png"
+                  width="1177"
+                  height="694"
+                  alt="Case study slide, Experience: the Shellstar pavilion's legs direct circulation around the centre, cut-outs let in sunlight and textured shadows, and the support structure divides the space, prompting exploration"
+                  loading="lazy"
+                />
+                <figcaption>img caption</figcaption>
+              </figure>
+              <figure style="--ratio: 1.583">
+                <img
+                  src="assets/images/pavilion/pavilionStudy2.png"
+                  width="1205"
+                  height="761"
+                  alt="Case study slide, Form and function: about 1500 individual cells, a vortex-like form that draws visitors to the centre, and an iconic gathering place for festival attendees"
+                  loading="lazy"
+                />
+                <figcaption>img caption</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- ===== TAKEAWAYS (last section on every project page) =====
+              Copy an <li> to add a point;
+             --card-color sets its colour, --card-text the text colour
+             (leave it out for white). Keep id="takeaways-heading" on the
+             heading. Styles: "Takeaways" in css/style.css -->
+        </div>
+
+        <!-- Grid-paper band behind Takeaways: full screen width, so it sits
+           outside the container -->
+        <section
+          class="takeaways grid-paper"
+          aria-labelledby="takeaways-heading"
+        >
+          <div class="container takeaways-layout">
+            <h2
+              class="project-tagline section-heading reveal"
+              id="takeaways-heading"
+            >
+              Takeaways
+            </h2>
+            <ul class="takeaway-list reveal-group" data-reveal-step="0.4">
+              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                <h3>takeaway 1</h3>
+                <p>text coming soon</p>
+              </li>
+              <li
+                class="takeaway-card reveal"
+                style="--card-color: #e4e6e9; --card-text: #1f2328"
+              >
+                <h3>takeaway 2</h3>
+                <p>text coming soon</p>
+              </li>
+              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                <h3>takeaway 3</h3>
+                <p>text coming soon</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="container">
+          <!-- Next project (in home page order), centred -->
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="pavilion.html" class="project-link"
+              >Next up: Spatial Interaction&nbsp;<img
+                class="link-arrow"
+                src="assets/images/icons/arrow.svg"
+                alt=""
+            /></a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>&copy; <span id="year"></span> Joshua Chin</p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>&copy; <span id="year"></span> Joshua Chin</p>
-    </div>
-  </footer>
-
-  <!-- Scripts (loaded last so the page content exists first) -->
-  <script src="js/script.js"></script>
-</body>
+    <!-- Scripts (loaded last so the page content exists first) -->
+    <script src="js/script.js"></script>
+  </body>
 </html>
