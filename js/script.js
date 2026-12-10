@@ -450,7 +450,7 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
 
 // ---------- Scrolling image strip ----------
 // Used in project page text sections (e.g. Pavilion's sketches). The strip
-// scrolls on its own (CSS animation). The arrows below jump it forward or
+// scrolls on its own (CSS animation). The arrows over it jump it forward or
 // back by one image with a short glide, then it carries on. With reduced
 // motion (no animation) they scroll the strip instead. Works for any
 // number of strips on a page.

@@ -144,7 +144,8 @@
               </p>
               <ol class="page-contents-list">
                 <li><a href="#project">Intro</a></li>
-                <li><a href="#case-study">Case Study</a></li>
+                <li><a href="#placeholder1">Placeholder1</a></li>
+                <li><a href="#placeholder2">Placeholder2</a></li>
                 <li><a href="#takeaways-heading">Takeaways</a></li>
               </ol>
             </aside>
@@ -170,34 +171,126 @@
              Large heading with small text below, then two images.
              Styles: "Text sections" and "Image pair" in css/style.css -->
           <div class="text-section">
-            <h2 class="project-tagline section-heading reveal" id="case-study">
-              Placeholder section
+            <h2
+              class="project-tagline section-heading reveal"
+              id="placeholder1"
+            >
+              Placeholder section1
             </h2>
             <p class="section-note reveal">text coming soon</p>
 
-            <!-- Image pair: each figure's --ratio is its image's width /
-               height, so both images come out the same height -->
+            <!-- Image pair: two images side by side with captions (stacked
+               below 900px). Each figure's --ratio is its image's width /
+               height, so both images come out the same height. Styles:
+               "Image pair" in css/style.css -->
             <div class="image-pair reveal">
-              <figure style="--ratio: 1.696">
+              <figure style="--ratio: 1.468">
                 <img
-                  src="assets/images/pavilion/pavilionStudy1.png"
-                  width="1177"
-                  height="694"
-                  alt="Case study slide, Experience: the Shellstar pavilion's legs direct circulation around the centre, cut-outs let in sunlight and textured shadows, and the support structure divides the space, prompting exploration"
+                  src="assets/images/film/filmEndA.jpg"
+                  width="1057"
+                  height="720"
+                  alt="Final frame of the film's ending, first version"
                   loading="lazy"
                 />
                 <figcaption>img caption</figcaption>
               </figure>
-              <figure style="--ratio: 1.583">
+              <figure style="--ratio: 1.778">
                 <img
-                  src="assets/images/pavilion/pavilionStudy2.png"
-                  width="1205"
-                  height="761"
-                  alt="Case study slide, Form and function: about 1500 individual cells, a vortex-like form that draws visitors to the centre, and an iconic gathering place for festival attendees"
+                  src="assets/images/film/filmEndB.jpg"
+                  width="1920"
+                  height="1080"
+                  alt="Final frame of the film's ending"
                   loading="lazy"
                 />
                 <figcaption>img caption</figcaption>
               </figure>
+            </div>
+          </div>
+
+          <!-- ===== BODY: Placeholder (carousel section) =====
+             Heading and small text beside a carousel; each slide stacks two
+             images (.carousel-slide-stack). Arrows (or swipe on phones)
+             switch slides. Same layout as Pavilion's posters; "plain" keeps
+             the heading the normal text colour. Styles: "Carousel section"
+             and "Carousel" in css/style.css, behaviour: "Carousel" in
+             js/script.js -->
+          <div class="carousel-section carousel-section--plain">
+            <div class="carousel-intro">
+              <h2
+                class="project-tagline section-heading reveal"
+                id="placeholder2"
+              >
+                Placeholder section2
+              </h2>
+              <p class="section-note reveal">text coming soon</p>
+            </div>
+            <div
+              class="carousel-wrap reveal"
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="Ending storyboard frames"
+            >
+              <div class="carousel">
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--prev"
+                  aria-label="Previous slide"
+                  disabled
+                >
+                  <img
+                    class="link-arrow link-arrow--left"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
+                <div class="carousel-track" tabindex="0">
+                  <div class="carousel-slide carousel-slide-stack">
+                    <img
+                      src="assets/images/film/filmEndRoughB.jpg"
+                      width="1920"
+                      height="1080"
+                      alt="Rough storyboard frame of the film's ending"
+                    />
+                    <img
+                      src="assets/images/film/filmEndB.jpg"
+                      width="1920"
+                      height="1080"
+                      alt="Final frame of the film's ending"
+                    />
+                  </div>
+                  <div class="carousel-slide carousel-slide-stack">
+                    <img
+                      src="assets/images/film/filmEndRoughA.jpg"
+                      width="1920"
+                      height="1080"
+                      alt="Rough storyboard frame of the film's ending, first version"
+                      loading="lazy"
+                    />
+                    <img
+                      class="crop-widescreen"
+                      src="assets/images/film/filmEndA.jpg"
+                      width="1057"
+                      height="720"
+                      alt="Final frame of the film's ending, first version"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="carousel-arrow carousel-arrow--next"
+                  aria-label="Next slide"
+                >
+                  <img
+                    class="link-arrow"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
+              </div>
+              <p class="project-caption carousel-count" aria-live="polite">
+                1 / 2
+              </p>
             </div>
           </div>
 

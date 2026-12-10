@@ -835,6 +835,12 @@ body.menu-open .site-nav.nav-under {
   color: #c8433a;
 }
 
+/* Add class "carousel-section--plain" (as on film.html) to keep the
+   heading the normal text colour instead */
+.carousel-section--plain .section-heading {
+  color: inherit;
+}
+
 /* Single column: the heading and small text line up with the carousel
    image's left edge. Same width as the image (.carousel-track), minus the
    space each arrow takes up beside it (arrow 1.5rem + .carousel gap
@@ -870,9 +876,9 @@ body.menu-open .site-nav.nav-under {
   text-align: left;
 }
 
-/* Small text placed under a scrolling image strip (after its arrows)
-   rather than straight under the heading */
-.image-strip-controls + .section-note {
+/* Small text placed under a scrolling image strip rather than straight
+   under the heading */
+.image-strip-wrap + .section-note {
   margin: 1.5rem 0 0;
 }
 
@@ -896,6 +902,7 @@ body.menu-open .site-nav.nav-under {
   height: auto;
 }
 
+
 /* Caption under an image or video: centered (same look as .section-note).
    .project-caption is the same caption as a plain <p> (Film, Sunquest) */
 .image-pair figcaption,
@@ -906,20 +913,35 @@ body.menu-open .site-nav.nav-under {
   font-size: 0.9rem; /* same as "What's on this page" */
 }
 
-/* Stacked at the same point the carousel section and Takeaways go to one column */
+/* Stacked at the same point the carousel section and Takeaways go to one
+   column. The whole section (heading, small text and images) narrows to
+   the text width (--text-width) and centres on the page, so the images
+   don't get huge on tablet-sized screens */
 @media (max-width: 899px) {
   .image-pair {
     flex-direction: column;
     gap: 2rem;
   }
+
+  .text-section:has(.image-pair) {
+    max-width: var(--text-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* ----- Scrolling image strip (.image-strip) -----
    Small square images (e.g. Pavilion's sketches) in a strip that scrolls
-   left on its own and loops, with arrows below (.image-strip-controls) to
-   move it along. The HTML lists the images twice (the second list is a
-   copy); both lists move by their own width, so the copy slides into the
-   original's place and the loop is seamless. Works in any text section. */
+   left on its own and loops, with arrows (.image-strip-controls) over its
+   left and right edges to move it along. The strip and arrows share a
+   wrapper (.image-strip-wrap). The HTML lists the images twice (the
+   second list is a copy); both lists move by their own width, so the copy
+   slides into the original's place and the loop is seamless. Works in any
+   text section. */
+.image-strip-wrap {
+  position: relative; /* the arrows are placed over the strip */
+}
+
 .image-strip {
   display: flex;
   overflow: hidden;
@@ -943,12 +965,21 @@ body.menu-open .site-nav.nav-under {
   object-fit: cover;
 }
 
-/* Arrows below the strip (same arrows as the poster carousel) */
+/* Arrows over the strip, one at each end, vertically centred (same arrows
+   as the poster carousel). The row lets clicks through to the strip; only
+   the buttons catch them. */
 .image-strip-controls {
+  position: absolute;
+  inset: 0;
   display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.5rem; /* gap between each arrow and the strip's edge */
+  pointer-events: none;
+}
+
+.image-strip-controls .carousel-arrow {
+  pointer-events: auto;
 }
 
 @keyframes image-strip-scroll {
@@ -1024,6 +1055,28 @@ body.menu-open .site-nav.nav-under {
      grid column far wider than the image, leaving blank space at its sides */
   width: 480px;
   max-width: 100%;
+}
+
+/* A slide that stacks two (or more) images, one under the other
+   (e.g. Film's ending frames). Add class "carousel-slide-stack" to a
+   <div class="carousel-slide"> and put the images inside. */
+.carousel-slide-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carousel-slide-stack img {
+  width: 100%;
+  height: auto;
+}
+
+/* Crops an image to widescreen (16:9), trimming the top and bottom
+   equally, so it matches 1920 x 1080 images beside it (e.g. Film's
+   filmEndA, which is 1057 x 720) */
+.crop-widescreen {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .carousel-track::-webkit-scrollbar {
