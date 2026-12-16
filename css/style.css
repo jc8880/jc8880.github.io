@@ -784,7 +784,9 @@ body.menu-open .site-nav.nav-under {
         anything under it. Optional pieces to drop in:
           .image-strip  a strip of small images that scrolls on its own
           .image-pair      two captioned images side by side
-        See "Text sections", "Scrolling image strip" and "Image pair".
+          .image-grid      a 3 x 2 grid of same-size images
+        See "Text sections", "Scrolling image strip", "Image pair" and
+        "Image grid".
 
    3. Takeaways: heading and coloured cards on a grid-paper band.
       See "Takeaways".
@@ -927,6 +929,47 @@ body.menu-open .site-nav.nav-under {
     max-width: var(--text-width);
     margin-left: auto;
     margin-right: auto;
+  }
+}
+
+/* ----- Image grid (.image-grid) -----
+   3 columns x 2 rows of same-size 16:9 images (cropped to fit). Works in
+   any text section. Drops to 2 columns on tablets and 1 on phones.
+   .image-grid-placeholder is a grey stand-in until real images go in. */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem; /* same as the home page cards (.project-grid) */
+}
+
+/* Each image is an .about-photo <figure> with an .about-photo-label
+   comment (hover / tap), styled in "About collage"; the grid gap does the
+   spacing, so drop that block's bottom margin */
+.image-grid .about-photo {
+  margin: 0;
+}
+
+.image-grid img,
+.image-grid-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.image-grid-placeholder {
+  background: #e4e6e9;
+}
+
+@media (max-width: 899px) {
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .image-grid {
+    grid-template-columns: 1fr;
   }
 }
 

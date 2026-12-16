@@ -279,7 +279,7 @@ document.querySelectorAll(".copy-email[data-copy]").forEach((button) => {
   });
 });
 
-// ---------- About collage labels ----------
+// ---------- Photo labels (About collage, Film highlights) ----------
 // On touch screens (no hover), tapping a photo shows its label;
 // tapping it again, or tapping another photo, hides it
 const collagePhotos = document.querySelectorAll(".about-photo");
