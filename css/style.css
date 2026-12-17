@@ -906,6 +906,12 @@ body.menu-open .site-nav.nav-under {
   gap: 1rem;
 }
 
+/* Add class "image-pair--spaced" for a bigger gap between the text above
+   and the images (Film's storyboards) */
+.image-pair--spaced {
+  margin-top: 5rem;
+}
+
 .image-pair figure {
   flex: var(--ratio) 1 0;
   min-width: 0;
@@ -923,7 +929,7 @@ body.menu-open .site-nav.nav-under {
 .image-pair figcaption,
 .project-caption {
   max-width: var(--caption-width);
-  margin: 0.75rem auto 0; /* centered under the image */
+  margin: 0.5rem auto 0; /* centered under the image */
   text-align: center;
   font-size: 0.9rem; /* same as "What's on this page" */
 }
@@ -968,7 +974,7 @@ body.menu-open .site-nav.nav-under {
 .image-grid .about-photo-label {
   position: static;
   max-width: var(--caption-width);
-  margin: 0.75rem auto 0;
+  margin: 0.5rem auto 0;
   padding: 0;
   border-radius: 0;
   background: none;
@@ -1142,10 +1148,6 @@ body.menu-open .site-nav.nav-under {
   margin: 0;
 }
 
-.carousel-slide-stack .project-caption {
-  margin-top: 0.5rem;
-}
-
 /* Crops an image to widescreen (16:9), trimming the top and bottom
    equally, so it matches 1920 x 1080 images beside it (e.g. Film's
    filmEndA, which is 1057 x 720) */
@@ -1197,6 +1199,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 .carousel-count {
+  margin-top: 0.75rem; /* the slide counter keeps its own gap (not a caption) */
   color: var(--color-faint); /* same grey and size as "What's on this page" */
   font-size: 0.9rem;
 }
