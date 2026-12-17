@@ -843,6 +843,12 @@ body.menu-open .site-nav.nav-under {
   color: inherit;
 }
 
+/* Golden yellow words in a heading: wrap them in
+   <span class="text-gold"> (Film's "High-contrast lighting") */
+.text-gold {
+  color: #b78f19; /* the yellow wall in filmEndRoughB.jpg (carousel, slide 1, #ac8b28), saturation boosted */
+}
+
 /* Single column: the heading and small text line up with the carousel
    image's left edge. Same width as the image (.carousel-track), minus the
    space each arrow takes up beside it (arrow 1.5rem + .carousel gap
@@ -876,6 +882,13 @@ body.menu-open .site-nav.nav-under {
 .carousel-section .section-heading,
 .text-section .section-heading {
   text-align: left;
+}
+
+/* Add class "section-heading--center" to centre a body section heading
+   over the full width at every screen size (Film's "Highlights") */
+.text-section .section-heading--center {
+  max-width: none;
+  text-align: center;
 }
 
 /* Small text placed under a scrolling image strip rather than straight
@@ -1104,8 +1117,19 @@ body.menu-open .site-nav.nav-under {
 }
 
 .carousel-slide-stack img {
+  display: block; /* no gap under the image before its caption */
   width: 100%;
   height: auto;
+}
+
+/* Each image can sit in a <figure> with a small caption under it
+   (<figcaption class="project-caption">) */
+.carousel-slide-stack figure {
+  margin: 0;
+}
+
+.carousel-slide-stack .project-caption {
+  margin-top: 0.5rem;
 }
 
 /* Crops an image to widescreen (16:9), trimming the top and bottom
@@ -1504,6 +1528,38 @@ body.menu-open .site-nav.nav-under {
   height: 1.1em;
   vertical-align: middle;
   margin-left: 0.4em;
+}
+
+/* Optional image above Takeaways (film.html), centred. A .photo-band
+   wraps the photo and the Takeaways section so one grid-paper band sits
+   behind both; the band takes over Takeaways' spacing (see .takeaways)
+   and the photo's bottom margin is the gap down to the Takeaways heading.
+   It's an .about-photo <figure>, so its .about-photo-label caption shows
+   on hover / tap (styled in "About collage") */
+.photo-band {
+  margin: -6rem 0 1rem;
+  padding: 6rem 0;
+}
+
+.photo-band .takeaways {
+  margin: 0;
+  padding: 0;
+}
+
+.about-photo.pager-image {
+  max-width: 420px;
+  margin: 0 auto 7rem;
+  rotate: 0.75deg; /* always tilted slightly right (caption tilts with it) */
+}
+
+.pager-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Same frame as the About page photo */
+  border: 5px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- 8. About page ---------- */

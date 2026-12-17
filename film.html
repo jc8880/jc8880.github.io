@@ -145,8 +145,8 @@
               </p>
               <ol class="page-contents-list">
                 <li><a href="#project">Intro</a></li>
-                <li><a href="#highlights">Highlights</a></li>
-                <li><a href="#concept">Our Concept</a></li>
+                <li><a href="#highlights">Film Highlights</a></li>
+                <li><a href="#conceptstoryboard">Concept & Storyboard</a></li>
                 <li><a href="#revisions">Revisions</a></li>
                 <li><a href="#takeaways-heading">Takeaways</a></li>
               </ol>
@@ -170,7 +170,7 @@
           </div>
 
           <!-- ===== BODY: Highlights (text section + image grid) =====
-             Heading, then a 2 x 2 grid of images. Each image is a <figure>
+             Heading, then grid of images. Each image is a <figure>
              whose <figcaption> is the comment that appears in the
              bottom-left corner on hover (or tap on phones), same as the
              About page photos. The grey boxes are placeholders: swap each
@@ -178,8 +178,11 @@
              <img src="..." alt="..." loading="lazy" />. Styles: "Image grid"
              and "About collage" labels in css/style.css -->
           <div class="text-section">
-            <h2 class="project-tagline section-heading reveal" id="highlights">
-              Highlights
+            <h2
+              class="project-title section-heading section-heading--center reveal"
+              id="highlights"
+            >
+              Film Highlights
             </h2>
             <div class="image-grid reveal">
               <figure class="about-photo">
@@ -221,10 +224,20 @@
              Large heading with small text below, then two images.
              Styles: "Text sections" and "Image pair" in css/style.css -->
           <div class="text-section">
-            <h2 class="project-tagline section-heading reveal" id="concept">
-              Concept
+            <h2
+              class="project-tagline section-heading reveal"
+              id="conceptstoryboard"
+            >
+              Our story to tell
             </h2>
-            <p class="section-note reveal">text coming soon</p>
+            <p class="section-note reveal">
+              text coming soon (the mockumentary concept origins - we narrowed
+              to key emotional moments)
+            </p>
+
+            <p class="section-note reveal">
+              text coming soon (storyboard - drafting up these moments)
+            </p>
 
             <!-- Image pair: two images side by side with captions (stacked
                below 900px). Each figure's --ratio is its image's width /
@@ -239,7 +252,7 @@
                   alt="Storyboard for the film's first scene"
                   loading="lazy"
                 />
-                <figcaption>img caption</figcaption>
+                <figcaption>Intro scene concept</figcaption>
               </figure>
               <figure style="--ratio: 1.194">
                 <img
@@ -249,14 +262,14 @@
                   alt="Storyboard with markup notes"
                   loading="lazy"
                 />
-                <figcaption>img caption</figcaption>
+                <figcaption>Storyboard during our filming sessions</figcaption>
               </figure>
             </div>
           </div>
 
           <!-- ===== BODY: Placeholder (carousel section) =====
              Heading and small text beside a carousel; each slide stacks two
-             images (.carousel-slide-stack). Arrows (or swipe on phones)
+             captioned images (.carousel-slide-stack). Arrows (or swipe on phones)
              switch slides. Same layout as Pavilion's posters; "plain" keeps
              the heading the normal text colour. Styles: "Carousel section"
              and "Carousel" in css/style.css, behaviour: "Carousel" in
@@ -264,15 +277,19 @@
           <div class="carousel-section carousel-section--plain">
             <div class="carousel-intro">
               <h2 class="project-tagline section-heading reveal" id="revisions">
-                Revisions
+                <span class="text-gold">High-contrast lighting</span> is key to
+                a convincing night shot
               </h2>
-              <p class="section-note reveal">text coming soon</p>
+              <p class="section-note reveal">
+                In our limited reshoot time, we prioritized ways to fix how flat
+                the ending initially felt. Lighting made the most impact.
+              </p>
             </div>
             <div
               class="carousel-wrap reveal"
               role="group"
               aria-roledescription="carousel"
-              aria-label="Ending storyboard frames"
+              aria-label="Ending shots before and after the reshoot"
             >
               <div class="carousel">
                 <button
@@ -289,35 +306,55 @@
                 </button>
                 <div class="carousel-track" tabindex="0">
                   <div class="carousel-slide carousel-slide-stack">
-                    <img
-                      src="assets/images/film/filmEndRoughB.jpg"
-                      width="1920"
-                      height="1080"
-                      alt="Rough storyboard frame of the film's ending"
-                    />
-                    <img
-                      src="assets/images/film/filmEndB.jpg"
-                      width="1920"
-                      height="1080"
-                      alt="Final frame of the film's ending"
-                    />
+                    <figure>
+                      <img
+                        src="assets/images/film/filmEndRoughB.jpg"
+                        width="1920"
+                        height="1080"
+                        alt="Before reshoot: an unmade bed against a bright yellow wall in flat daylight, a figure walking out of frame"
+                      />
+                      <figcaption class="project-caption">
+                        before reshoot
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="assets/images/film/filmEndB.jpg"
+                        width="1920"
+                        height="1080"
+                        alt="After reshoot: the same bed in darkness, lit by a single shaft of light as a figure walks past"
+                      />
+                      <figcaption class="project-caption">
+                        after reshoot
+                      </figcaption>
+                    </figure>
                   </div>
                   <div class="carousel-slide carousel-slide-stack">
-                    <img
-                      src="assets/images/film/filmEndRoughA.jpg"
-                      width="1920"
-                      height="1080"
-                      alt="Rough storyboard frame of the film's ending, first version"
-                      loading="lazy"
-                    />
-                    <img
-                      class="crop-widescreen"
-                      src="assets/images/film/filmEndA.jpg"
-                      width="1057"
-                      height="720"
-                      alt="Final frame of the film's ending, first version"
-                      loading="lazy"
-                    />
+                    <figure>
+                      <img
+                        src="assets/images/film/filmEndRoughA.jpg"
+                        width="1920"
+                        height="1080"
+                        alt="Before reshoot: crumpled paper on a desk in a brightly lit bedroom, a figure leaving through the doorway"
+                        loading="lazy"
+                      />
+                      <figcaption class="project-caption">
+                        before reshoot
+                      </figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        class="crop-widescreen"
+                        src="assets/images/film/filmEndA.jpg"
+                        width="1057"
+                        height="720"
+                        alt="After reshoot: crumpled, burnt paper on a bedside table beside a lamp, picked out by low light in a dark room"
+                        loading="lazy"
+                      />
+                      <figcaption class="project-caption">
+                        after reshoot
+                      </figcaption>
+                    </figure>
                   </div>
                 </div>
                 <button
@@ -337,58 +374,75 @@
               </p>
             </div>
           </div>
-
-          <!-- ===== TAKEAWAYS (last section on every project page) =====
-              Copy an <li> to add a point;
-             --card-color sets its colour, --card-text the text colour
-             (leave it out for white). Keep id="takeaways-heading" on the
-             heading. Styles: "Takeaways" in css/style.css -->
         </div>
 
-        <!-- Grid-paper band behind Takeaways: full screen width, so it sits
-           outside the container -->
-        <section
-          class="takeaways grid-paper"
-          aria-labelledby="takeaways-heading"
-        >
-          <div class="container takeaways-layout">
-            <h2
-              class="project-tagline section-heading reveal"
-              id="takeaways-heading"
-            >
-              Takeaways
-            </h2>
-            <ul class="takeaway-list reveal-group" data-reveal-step="0.4">
-              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
-                <h3>ALWAYS BE OPEN TO CHANGE</h3>
-                <p>
-                  The end sequence has the shots I'm most proud of, and we
-                  achieved it by being willing to revisit and reflect on our
-                  first takes.
-                </p>
-              </li>
-              <li
-                class="takeaway-card reveal"
-                style="--card-color: #e4e6e9; --card-text: #1f2328"
-              >
-                <h3>Confidence comes from doing it</h3>
-                <p>
-                  I wasn't sure where I'd fit on a film team, but ... (leaning
-                  into storyboarding and coordination turned a daunting project
-                  into a real end-to-end growth moment. PLACEHOLDER)
-                </p>
-              </li>
-              <li class="takeaway-card reveal" style="--card-color: #2b2f36">
-                <h3>Plan for Adaptability</h3>
-                <p>
-                  Working in a team comes with issues we can't control like
-                  sickness and conflicts. Next time, I'd plan room for pivots,
-                  improving our time for necessary reshoots.
-                </p>
-              </li>
-            </ul>
+        <!-- One grid-paper band (full screen width) behind both the
+           production still and Takeaways. The photo is centred above
+           Takeaways, with a caption on hover / tap (same as the Highlights
+           images). Styles: ".photo-band" and ".pager-image" in
+           css/style.css -->
+        <div class="photo-band grid-paper">
+          <div class="container">
+            <figure class="about-photo pager-image reveal">
+              <img
+                src="assets/images/film/filmBedroomSetupResize.jpg"
+                width="1125"
+                height="1500"
+                alt="Bedroom film set"
+                loading="lazy"
+              />
+              <figcaption class="about-photo-label">
+                production still - day one of filming!
+              </figcaption>
+            </figure>
           </div>
-        </section>
+
+          <!-- ===== TAKEAWAYS (last section on every project page) =====
+            Copy an <li> to add a point;
+           --card-color sets its colour, --card-text the text colour
+           (leave it out for white). Keep id="takeaways-heading" on the
+           heading. Styles: "Takeaways" in css/style.css -->
+
+          <section class="takeaways" aria-labelledby="takeaways-heading">
+            <div class="container takeaways-layout">
+              <h2
+                class="project-tagline section-heading reveal"
+                id="takeaways-heading"
+              >
+                Takeaways
+              </h2>
+              <ul class="takeaway-list reveal-group" data-reveal-step="0.4">
+                <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                  <h3>ALWAYS BE OPEN TO CHANGE</h3>
+                  <p>
+                    The end sequence has the shots I'm most proud of, and we
+                    achieved it by being willing to revisit and reflect on our
+                    first takes.
+                  </p>
+                </li>
+                <li
+                  class="takeaway-card reveal"
+                  style="--card-color: #e4e6e9; --card-text: #1f2328"
+                >
+                  <h3>Confidence comes from doing it</h3>
+                  <p>
+                    <!-- I wasn't sure where I'd fit on a film team, but ... (leaning
+                  into storyboarding and coordination turned a daunting project
+                  into a real end-to-end growth moment. PLACEHOLDER) -->
+                  </p>
+                </li>
+                <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                  <h3>Plan for Adaptability</h3>
+                  <p>
+                    Working in a team comes with issues we can't control like
+                    sickness and conflicts. Next time, I'd plan room for pivots,
+                    improving our time for necessary reshoots.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
 
         <div class="container">
           <!-- Next project (in home page order), centred -->
