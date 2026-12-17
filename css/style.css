@@ -923,6 +923,14 @@ body.menu-open .site-nav.nav-under {
   height: auto;
 }
 
+/* Grey stand-in box until a real image goes in: swap the <div> for an
+   <img> and set the figure's --ratio to that image's width / height */
+.image-pair-placeholder {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  background: #e4e6e9;
+}
+
 
 /* Caption under an image or video: centered (same look as .section-note).
    .project-caption is the same caption as a plain <p> (Film, Sunquest) */
@@ -1423,6 +1431,8 @@ body.menu-open .site-nav.nav-under {
 .embed-open-heading {
   margin: 6rem 0;
   text-align: center;
+  /* "On this page" link stops here like the section headings do */
+  scroll-margin-top: calc(2.5rem - var(--nav-height));
 }
 
 /* Once the live site is opened, keep it close under the heading */
@@ -1522,6 +1532,16 @@ body.menu-open .site-nav.nav-under {
   aspect-ratio: 3001 / 2290;
   margin: 6rem auto 0;
   overflow: hidden;
+}
+
+/* With "project-main-image--text-left" (as on parksketch.html): the
+   same gap to the intro text as Pavilion's main video, but always
+   centred on the page, up to 57rem (912px) wide. (The class also keeps
+   the project facts below lined up like Pavilion's.) */
+.park-main-crop.project-main-image--text-left {
+  width: 100%;
+  max-width: 57rem;
+  margin: 4rem auto 0;
 }
 
 .park-main-crop img {
