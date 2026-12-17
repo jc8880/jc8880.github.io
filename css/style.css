@@ -784,7 +784,7 @@ body.menu-open .site-nav.nav-under {
         anything under it. Optional pieces to drop in:
           .image-strip  a strip of small images that scrolls on its own
           .image-pair      two captioned images side by side
-          .image-grid      a 3 x 2 grid of same-size images
+          .image-grid      a 2 x 2 grid of same-size images
         See "Text sections", "Scrolling image strip", "Image pair" and
         "Image grid".
 
@@ -933,12 +933,12 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* ----- Image grid (.image-grid) -----
-   3 columns x 2 rows of same-size 16:9 images (cropped to fit). Works in
-   any text section. Drops to 2 columns on tablets and 1 on phones.
+   2 columns x 2 rows of same-size 16:9 images (cropped to fit). Works in
+   any text section. Drops to 1 column on phones.
    .image-grid-placeholder is a grey stand-in until real images go in. */
 .image-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem; /* same as the home page cards (.project-grid) */
 }
 
@@ -959,12 +959,6 @@ body.menu-open .site-nav.nav-under {
 
 .image-grid-placeholder {
   background: #e4e6e9;
-}
-
-@media (max-width: 899px) {
-  .image-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 600px) {
