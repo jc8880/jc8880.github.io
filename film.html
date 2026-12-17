@@ -170,13 +170,12 @@
           </div>
 
           <!-- ===== BODY: Highlights (text section + image grid) =====
-             Heading, then grid of images. Each image is a <figure>
-             whose <figcaption> is the comment that appears in the
-             bottom-left corner on hover (or tap on phones), same as the
-             About page photos. The grey boxes are placeholders: swap each
-             <div class="image-grid-placeholder"> for an
-             <img src="..." alt="..." loading="lazy" />. Styles: "Image grid"
-             and "About collage" labels in css/style.css -->
+             Heading, then a row of three clips that play (looping) only while
+             hovered or tapped (js/script.js, "Photo labels"). Each clip is a
+             <figure> whose <figcaption> is a regular caption under it that
+             appears on hover (or tap on phones), like the About page
+             photo labels. Styles: "Image grid" and "About collage" labels
+             in css/style.css -->
           <div class="text-section">
             <h2
               class="project-title section-heading section-heading--center reveal"
@@ -186,36 +185,43 @@
             </h2>
             <div class="image-grid reveal">
               <figure class="about-photo">
-                <div
-                  class="image-grid-placeholder"
-                  role="img"
-                  aria-label="Placeholder image 1"
-                ></div>
-                <figcaption class="about-photo-label">comment 1</figcaption>
+                <video
+                  src="assets/images/film/filmclipStudio.mp4#t=0.001"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Clip from the film: studio"
+                ></video>
+                <figcaption class="about-photo-label">
+                  Building the scene with a rented studio room
+                </figcaption>
               </figure>
               <figure class="about-photo">
-                <div
-                  class="image-grid-placeholder"
-                  role="img"
-                  aria-label="Placeholder image 2"
-                ></div>
-                <figcaption class="about-photo-label">comment 2</figcaption>
+                <video
+                  src="assets/images/film/filmclipNightstand.mp4#t=0.001"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Clip from the film: nightstand"
+                ></video>
+                <figcaption class="about-photo-label">
+                  "Rule of thirds" shot composition
+                </figcaption>
               </figure>
               <figure class="about-photo">
-                <div
-                  class="image-grid-placeholder"
-                  role="img"
-                  aria-label="Placeholder image 3"
-                ></div>
-                <figcaption class="about-photo-label">comment 3</figcaption>
-              </figure>
-              <figure class="about-photo">
-                <div
-                  class="image-grid-placeholder"
-                  role="img"
-                  aria-label="Placeholder image 4"
-                ></div>
-                <figcaption class="about-photo-label">comment 4</figcaption>
+                <video
+                  src="assets/images/film/filmclipPosters.mp4#t=0.001"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Clip from the film: posters"
+                ></video>
+                <figcaption class="about-photo-label">
+                  Establishing a character's personality
+                </figcaption>
               </figure>
             </div>
           </div>
@@ -424,19 +430,19 @@
                   class="takeaway-card reveal"
                   style="--card-color: #e4e6e9; --card-text: #1f2328"
                 >
-                  <h3>Confidence comes from doing it</h3>
-                  <p>
-                    <!-- I wasn't sure where I'd fit on a film team, but ... (leaning
-                  into storyboarding and coordination turned a daunting project
-                  into a real end-to-end growth moment. PLACEHOLDER) -->
-                  </p>
-                </li>
-                <li class="takeaway-card reveal" style="--card-color: #2b2f36">
-                  <h3>Plan for Adaptability</h3>
+                  <h3>Build in Adaptability</h3>
                   <p>
                     Working in a team comes with issues we can't control like
                     sickness and conflicts. Next time, I'd plan room for pivots,
                     improving our time for necessary reshoots.
+                  </p>
+                </li>
+                <li class="takeaway-card reveal" style="--card-color: #2b2f36">
+                  <h3>Confidence comes from doing it</h3>
+                  <p>
+                    I wasn't sure where I'd fit on my first film team, but
+                    pushing to stay involved helped me to build confidence in
+                    trusting my decisions.
                   </p>
                 </li>
               </ul>

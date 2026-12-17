@@ -784,7 +784,7 @@ body.menu-open .site-nav.nav-under {
         anything under it. Optional pieces to drop in:
           .image-strip  a strip of small images that scrolls on its own
           .image-pair      two captioned images side by side
-          .image-grid      a 2 x 2 grid of same-size images
+          .image-grid      a row of 3 same-size images
         See "Text sections", "Scrolling image strip", "Image pair" and
         "Image grid".
 
@@ -946,12 +946,12 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* ----- Image grid (.image-grid) -----
-   2 columns x 2 rows of same-size 16:9 images (cropped to fit). Works in
-   any text section. Drops to 1 column on phones.
+   One row of 3 same-size 4:3 images or looping clips (cropped to fit).
+   Works in any text section. Drops to 1 column on phones.
    .image-grid-placeholder is a grey stand-in until real images go in. */
 .image-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem; /* same as the home page cards (.project-grid) */
 }
 
@@ -962,10 +962,24 @@ body.menu-open .site-nav.nav-under {
   margin: 0;
 }
 
+/* Here the comment is a regular caption under the clip (same look as
+   .project-caption) instead of a white label on it. It still only shows
+   on hover / tap, and keeps its space while hidden so nothing jumps */
+.image-grid .about-photo-label {
+  position: static;
+  max-width: var(--caption-width);
+  margin: 0.75rem auto 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+}
+
 .image-grid img,
+.image-grid video,
 .image-grid-placeholder {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
 }

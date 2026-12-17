@@ -281,14 +281,28 @@ document.querySelectorAll(".copy-email[data-copy]").forEach((button) => {
 
 // ---------- Photo labels (About collage, Film highlights) ----------
 // On touch screens (no hover), tapping a photo shows its label;
-// tapping it again, or tapping another photo, hides it
+// tapping it again, or tapping another photo, hides it.
+// A clip (e.g. Film highlights) plays only while its label shows: on hover
+// with a mouse, or after a tap on touch screens.
 const collagePhotos = document.querySelectorAll(".about-photo");
+const setClipPlaying = (photo, playing) => {
+  const video = photo.querySelector("video");
+  if (!video) return;
+  if (playing) video.play().catch(() => {});
+  else video.pause();
+};
 collagePhotos.forEach((photo) => {
+  photo.addEventListener("mouseenter", () => setClipPlaying(photo, true));
+  photo.addEventListener("mouseleave", () => setClipPlaying(photo, false));
   photo.addEventListener("click", () => {
     if (window.matchMedia("(hover: hover)").matches) return; // mouse: hover handles it
     const show = !photo.classList.contains("show-label");
-    collagePhotos.forEach((other) => other.classList.remove("show-label"));
+    collagePhotos.forEach((other) => {
+      other.classList.remove("show-label");
+      setClipPlaying(other, false);
+    });
     photo.classList.toggle("show-label", show);
+    setClipPlaying(photo, show);
   });
 });
 
@@ -334,10 +348,13 @@ if (revealItems.length && "IntersectionObserver" in window) {
         item.style.setProperty("--reveal-delay", `${delay}s`);
         item.classList.add("is-visible");
         // Mobile browsers won't start (or will pause) an autoplay video
-        // while it's invisible (opacity 0), so nudge it once it's shown
-        if (item.tagName === "VIDEO" && item.autoplay && item.paused) {
-          item.play().catch(() => {});
-        }
+        // while it's invisible (opacity 0), so nudge it (or any inside it,
+        // e.g. the Film highlight clips) once it's shown
+        const videos =
+          item.tagName === "VIDEO" ? [item] : item.querySelectorAll("video");
+        videos.forEach((video) => {
+          if (video.autoplay && video.paused) video.play().catch(() => {});
+        });
       });
       return delay + 0.12;
     }
