@@ -843,6 +843,12 @@ body.menu-open .site-nav.nav-under {
   color: inherit;
 }
 
+/* Sage green text (Park Sketch's Overview heading and goal bullets): the green building block
+   at the top left of landscapeSketch_finalNoLabels.png */
+.carousel-section .text-park-green {
+  color: #4f7a45; /* darker shade of the image's #a3c69a */
+}
+
 /* Golden yellow words in a heading: wrap them in
    <span class="text-gold"> (Film's "High-contrast lighting") */
 .text-gold {
@@ -866,6 +872,35 @@ body.menu-open .site-nav.nav-under {
 @media (max-width: 600px) {
   .carousel-intro {
     width: auto;
+  }
+}
+
+/* A single image in place of the carousel (Park Sketch's Overview).
+   Single column: the heading, small text and image all share one width,
+   matching the Coming Soon section below (no arrows to make room for). */
+.carousel-section-image {
+  display: block;
+  width: 560px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 899px) {
+  /* Same max width as a text section with an image pair (Coming Soon) */
+  .carousel-section:has(.carousel-section-image) {
+    max-width: var(--text-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .carousel-section:has(.carousel-section-image) .carousel-intro {
+    width: auto;
+    margin: 0;
+  }
+
+  .carousel-section-image {
+    width: 100%;
+    margin-top: 2rem;
   }
 }
 
@@ -1077,6 +1112,18 @@ body.menu-open .site-nav.nav-under {
   object-fit: cover;
 }
 
+/* Add class "image-strip--large" for bigger images when there are only a
+   few (Park Sketch's 4 layers, 1000x773). 4 x (360px + gap) is wider than
+   the widest strip plus one image. Lower duration = faster. */
+.image-strip--large .image-strip-row {
+  animation-duration: 35s;
+}
+
+.image-strip--large .image-strip-row img {
+  width: 360px;
+  height: 278px;
+}
+
 /* Arrows over the strip, one at each end, vertically centred (same arrows
    as the poster carousel). The row lets clicks through to the strip; only
    the buttons catch them. */
@@ -1121,6 +1168,20 @@ body.menu-open .site-nav.nav-under {
   font-size: 1rem; /* same as the intro paragraph */
   margin: -1rem 0 2rem; /* tucks up under the heading's bottom gap */
   text-align: left;
+}
+
+/* Bullet list in small text (add class "section-list" to a
+   <ul class="section-note">), e.g. Park Sketch's goals. Sits close under
+   the line that introduces it. */
+.section-note.section-list {
+  margin-top: 1.5rem;
+  padding-left: 1.25rem;
+  list-style: disc; /* the base "ul" rule removes bullets */
+  text-wrap: wrap; /* normal line breaks, not balanced like other small text */
+}
+
+.section-list li + li {
+  margin-top: 1.25rem;
 }
 
 /* Small text look, shared by section notes and image captions */

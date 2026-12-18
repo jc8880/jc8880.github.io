@@ -141,7 +141,9 @@
               </p>
               <ol class="page-contents-list">
                 <li><a href="#project">Intro</a></li>
+                <li><a href="#overview">Overview</a></li>
                 <li><a href="#coming-soon">Coming Soon</a></li>
+                <li><a href="#layer">Layers (Coming Soon)</a></li>
                 <li><a href="#takeaways-heading">Takeaways</a></li>
               </ol>
             </aside>
@@ -163,6 +165,38 @@
             </dl>
           </div>
 
+          <!-- ===== BODY: Overview (carousel section, with one image) =====
+             Heading and small text beside a single image (same layout as
+             Pavilion's Overview, minus the carousel). (Pavilion's text for
+             now: replace.) Styles: "Carousel section" in css/style.css -->
+          <div class="carousel-section">
+            <div class="carousel-intro">
+              <h2
+                class="project-tagline section-heading text-park-green reveal"
+                id="overview"
+              >
+                a large heading
+              </h2>
+              <p class="section-note reveal">
+                This map is a previous 2024 example of an illustration based on
+                a real life park. My goals this time around were to:
+              </p>
+              <ul class="section-note section-list text-park-green reveal">
+                <li>Create a fully original park that feels real</li>
+                <li>Make it more fun and bright, but not chaotic</li>
+                <li>Have more well defined landscaping</li>
+              </ul>
+            </div>
+            <img
+              class="carousel-section-image reveal"
+              src="assets/images/parksketch/earlierParkSketch.png"
+              width="1100"
+              height="878"
+              alt="Earlier version of the park sketch"
+              loading="lazy"
+            />
+          </div>
+
           <!-- ===== BODY: Real-world case study (text section + image pair) =====
              Large heading with small text below, then two images.
              (Pavilion's content for now: replace.)
@@ -178,23 +212,147 @@
                height, so both images come out the same height. Styles:
                "Image pair" in css/style.css -->
             <div class="image-pair reveal">
-              <figure style="--ratio: 1.5">
-                <div
-                  class="image-pair-placeholder"
-                  role="img"
-                  aria-label="Image coming soon"
-                ></div>
+              <figure style="--ratio: 1.322">
+                <img
+                  src="assets/images/parksketch/parkSketchPaperDraft.jpg"
+                  width="1096"
+                  height="829"
+                  alt="Hand-drawn paper draft of the theme park map"
+                  loading="lazy"
+                />
                 <figcaption>img caption</figcaption>
               </figure>
-              <figure style="--ratio: 1.5">
-                <div
-                  class="image-pair-placeholder"
-                  role="img"
-                  aria-label="Image coming soon"
-                ></div>
+              <figure style="--ratio: 1.322">
+                <img
+                  src="assets/images/parksketch/parkSketchSiteOverlay.jpg"
+                  width="1096"
+                  height="829"
+                  alt="Park sketch overlaid on the site"
+                  loading="lazy"
+                />
                 <figcaption>img caption</figcaption>
               </figure>
             </div>
+          </div>
+
+          <!-- ===== BODY: Layers (text section + scrolling image strip) =====
+             Large heading, image strip, then small text. "image-strip--large"
+             makes the images bigger (only 4 of them). Styles: "Text
+             sections" and "Scrolling image strip" in css/style.css -->
+          <div class="text-section">
+            <h2 class="project-tagline section-heading reveal" id="layer">
+              Heading coming soon
+            </h2>
+            <!-- Scrolling image strip: scrolls on its own, with arrows over
+               its left and right edges to move it along. The second list
+               is a copy so the loop has no gap; keep the two lists the same
+               (the copy has empty alt text).
+               Styles: "Scrolling image strip" in css/style.css -->
+            <div class="image-strip-wrap reveal">
+              <div
+                class="image-strip image-strip--large"
+                role="region"
+                aria-label="Park sketch layers"
+              >
+                <ul class="image-strip-row">
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchOutlineLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt="Outline layer of the park sketch"
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchBaseLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt="Base layer of the park sketch"
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchPathLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt="Path layer of the park sketch"
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchDetailandLandscapeLayers.jpg"
+                      width="1000"
+                      height="773"
+                      alt="Detail and landscape layers of the park sketch"
+                    />
+                  </li>
+                </ul>
+                <ul class="image-strip-row" aria-hidden="true">
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchOutlineLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt=""
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchBaseLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt=""
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchPathLayer.jpg"
+                      width="1000"
+                      height="773"
+                      alt=""
+                    />
+                  </li>
+                  <li>
+                    <img
+                      src="assets/images/parksketch/parkSketchDetailandLandscapeLayers.jpg"
+                      width="1000"
+                      height="773"
+                      alt=""
+                    />
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Arrows (over the strip's left and right edges): move the
+                 strip along by one image. Must come straight after the
+                 strip. Behaviour: "Scrolling image strip" in js/script.js -->
+              <div class="image-strip-controls">
+                <button
+                  type="button"
+                  class="carousel-arrow image-strip-arrow--prev"
+                  aria-label="Previous layer"
+                >
+                  <img
+                    class="link-arrow link-arrow--left"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="carousel-arrow image-strip-arrow--next"
+                  aria-label="Next layer"
+                >
+                  <img
+                    class="link-arrow"
+                    src="assets/images/icons/arrow.svg"
+                    alt=""
+                  />
+                </button>
+              </div>
+            </div>
+            <p class="section-note reveal">text description coming soon</p>
           </div>
 
           <!-- ===== TAKEAWAYS (last section on every project page) =====
