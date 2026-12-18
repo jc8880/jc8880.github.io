@@ -989,6 +989,40 @@ body.menu-open .site-nav.nav-under {
   text-align: center;
 }
 
+/* Black arrow (arrow.svg) in a clip's top-left corner, hinting it can be
+   played. It fades out when the caption shows and the clip plays (hover
+   with a mouse, or .show-label after a tap on phones) */
+.image-grid .about-photo:has(video)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  width: 0.9rem; /* same size as the Takeaway card arrows */
+  height: 1rem;
+  background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
+  /* Turns the purple arrow.svg black, then a white shadow on each side
+     traces a thin white outline around its shape */
+  filter: brightness(0)
+    drop-shadow(1px 0 0 #fff)
+    drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 1px 0 #fff)
+    drop-shadow(0 -1px 0 #fff);
+  opacity: 0.75; /* see-through, so the clip shows through a little */
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.image-grid .about-photo.show-label::before {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .image-grid .about-photo:hover::before {
+    opacity: 0;
+  }
+}
+
 .image-grid img,
 .image-grid video,
 .image-grid-placeholder {
