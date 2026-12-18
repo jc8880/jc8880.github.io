@@ -1031,10 +1031,10 @@ body.menu-open .site-nav.nav-under {
   content: "";
   position: absolute;
   z-index: 2;
-  top: 11px;
-  left: 11px;
-  width: 0.825rem;
-  height: 0.925rem;
+  top: 13px;
+  left: 13px;
+  width: 0.9rem;
+  height: 1rem;
   background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
   /* Turns the purple arrow.svg white, with no outline */
   filter: brightness(0) invert(1);
