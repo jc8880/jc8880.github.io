@@ -97,7 +97,7 @@
 
   --max-width: 1100px;
   --text-width: 605px; /* text column: hero, project intros, About page */
-  --note-width: 38ch; /* small text under section headings (.section-note) */
+  --note-width: 41ch; /* small text under section headings (.section-note) */
   --caption-width: 62ch; /* image captions */
   --nav-height: 88px; /* space reserved for the floating nav */
   --radius: 8px;
