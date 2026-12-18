@@ -829,6 +829,26 @@ body.menu-open .site-nav.nav-under {
   .carousel-section .section-note {
     margin: 1rem 0 0;
   }
+
+  /* Add class "carousel-section--image-left" (Park Sketch's Overview), with
+     the image placed before .carousel-intro in the HTML, to put the image
+     on the left and the text on the right (above the text on narrow
+     screens; see below) */
+  .carousel-section--image-left {
+    grid-template-columns: auto 1fr;
+    row-gap: 3.5rem; /* heading to image */
+    column-gap: 6rem; /* image to text */
+  }
+
+  /* Heading above both the image and the text */
+  .carousel-section--image-left > .section-heading {
+    grid-column: 1 / -1;
+  }
+
+  /* Text lines up with the top of the image */
+  .carousel-section--image-left .carousel-intro > :first-child {
+    margin-top: 0;
+  }
 }
 
 /* Carousel section heading: red (same red as the home page card).
@@ -847,6 +867,11 @@ body.menu-open .site-nav.nav-under {
    at the top left of landscapeSketch_finalNoLabels.png */
 .carousel-section .text-park-green {
   color: #4f7a45; /* darker shade of the image's #a3c69a */
+}
+
+/* Park Sketch's green goal bullets: bold */
+.carousel-section .section-list.text-park-green {
+  font-weight: 600;
 }
 
 /* Golden yellow words in a heading: wrap them in
@@ -901,6 +926,12 @@ body.menu-open .site-nav.nav-under {
   .carousel-section-image {
     width: 100%;
     margin-top: 2rem;
+  }
+
+  /* Image between the heading and the text: room above and below it */
+  .carousel-section--image-left .carousel-section-image {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
   }
 }
 
@@ -1395,47 +1426,100 @@ body.menu-open .site-nav.nav-under {
 }
 
 .takeaway-card {
-  position: relative; /* lets the arrow sit just outside its left edge */
-  padding: 1.5rem 1.75rem;
+  padding: 2rem 2rem;
   color: var(--card-text, #fff);
   background: var(--card-color, var(--color-accent));
-}
-
-/* Black arrow outside each card's left edge, pointing at it;
-   slides right a little when the card is hovered with a mouse */
-.takeaway-card::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -1.9rem;
-  width: 0.9rem;
-  height: 1rem;
-  margin-top: -0.5rem; /* centred on the card's height */
-  background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
-  filter: brightness(0); /* turns the purple arrow.svg black */
+  /* Hover slide (below). Uses transform, not translate, which the
+     fade-in on scroll uses */
   transition: transform 0.25s ease;
 }
 
-/* Mouse hover only: a tap on a touch screen doesn't move the arrow */
+/* Mouse hover only: the whole card slides a little to the left */
 @media (hover: hover) {
-  .takeaway-card:hover::before {
-    transform: translateX(0.4rem);
+  .takeaway-card:hover {
+    transform: translateX(-0.5rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .takeaway-card::before {
+  .takeaway-card {
     transition: none;
   }
 }
 
-/* Single column: the cards fill the width up to 520px (centered), with
-   room on the left for the arrows */
+/* Small icon just before each card's heading, as tall as its capital
+   letters: star, squiggle arrow, butterfly, by position (repeats after the
+   third). The icons are black; they're inverted to white to match the
+   heading on dark cards. Light cards set "--card-icon-invert: 0.12" in
+   their style, which gives near-black like their dark text.
+   --card-icon-scale shrinks an icon (e.g. 0.8), still centred on the
+   capitals; all are 1 for now. */
+.takeaway-card h3::before {
+  content: "";
+  display: inline-block;
+  /* about the height of the capitals, times --card-icon-scale */
+  height: calc(0.8em * var(--card-icon-scale, 1));
+  aspect-ratio: var(--card-icon-ratio);
+  margin-right: 0.5em;
+  /* sits on the text's baseline; a smaller icon is raised by half the
+     height it lost, to stay centred */
+  vertical-align: calc(-0.05em + 0.4em * (1 - var(--card-icon-scale, 1)));
+  background: var(--card-icon) center / contain no-repeat;
+  filter: invert(var(--card-icon-invert, 1));
+  opacity: 0.8; /* same fade as the small text (.takeaway-card p) */
+}
+
+.takeaway-card:nth-child(3n + 1) {
+  --card-icon: url("../assets/images/icons/starIcon.svg");
+  --card-icon-ratio: 125 / 120;
+  --card-icon-scale: 1;
+}
+
+.takeaway-card:nth-child(3n + 2) {
+  --card-icon: url("../assets/images/icons/squigglearrowIcon.svg");
+  --card-icon-ratio: 160 / 116;
+}
+
+.takeaway-card:nth-child(3n) {
+  --card-icon: url("../assets/images/icons/butterflyIcon.svg");
+  --card-icon-ratio: 163 / 120;
+  --card-icon-scale: 1;
+}
+
+/* Add class "takeaway-list--butterfly-first" to the list (Film's) to swap
+   the star and butterfly: butterfly, squiggle arrow, star */
+.takeaway-list--butterfly-first .takeaway-card:nth-child(3n + 1) {
+  --card-icon: url("../assets/images/icons/butterflyIcon.svg");
+  --card-icon-ratio: 163 / 120;
+  --card-icon-scale: 1;
+}
+
+.takeaway-list--butterfly-first .takeaway-card:nth-child(3n) {
+  --card-icon: url("../assets/images/icons/starIcon.svg");
+  --card-icon-ratio: 125 / 120;
+  --card-icon-scale: 1;
+}
+
+/* One card's own icon, whatever its position: add the class to that card
+   (Pavilion's "Design for Negative Space Too" and "Precedents Guide
+   Decisions") */
+.takeaway-list .takeaway-card.takeaway-card--negativespace {
+  --card-icon: url("../assets/images/icons/negativespaceIcon.svg");
+  --card-icon-ratio: 1;
+  --card-icon-scale: 1;
+}
+
+.takeaway-list .takeaway-card.takeaway-card--magnifyingglass {
+  --card-icon: url("../assets/images/icons/magnifyingglassIcon.svg");
+  --card-icon-ratio: 123 / 124;
+  --card-icon-scale: 1;
+}
+
+/* Single column: the cards fill the width up to 520px (centered) */
 @media (max-width: 899px) {
   .takeaway-list {
     width: 100%;
     max-width: 520px;
-    padding-left: 1.9rem;
   }
 }
 
@@ -1454,8 +1538,8 @@ body.menu-open .site-nav.nav-under {
 .takeaway-card p {
   margin: 0;
   font-size: 1rem;
-  line-height: 1.4;
-  opacity: 0.85;
+  line-height: 1.5; /* same as .section-note */
+  opacity: 0.8;
 }
 
 /* Wide screens: heading on the left, points on the right, both lined up
@@ -1471,6 +1555,29 @@ body.menu-open .site-nav.nav-under {
   .takeaways-layout .section-heading {
     margin: 0;
     text-align: left;
+  }
+
+  /* Heading text lines up with the small text below it; the icon sits
+     out to its left, in extra card padding. The cards grow by that extra
+     1.5rem, so the text keeps its width. */
+  .takeaway-list {
+    width: calc(520px + 1.5rem);
+  }
+
+  .takeaway-card {
+    padding-left: 3.5rem;
+  }
+
+  .takeaway-card h3 {
+    position: relative; /* the icon is placed from the heading's left edge */
+  }
+
+  .takeaway-card h3::before {
+    position: absolute;
+    /* level with the first line's capitals (lower for a smaller icon) */
+    top: calc(0.15em + 0.4em * (1 - var(--card-icon-scale, 1)));
+    right: 100%;
+    margin-right: 0.5em; /* same gap to the text as on narrow screens */
   }
 }
 
@@ -2110,15 +2217,21 @@ body.menu-open .site-nav.nav-under {
 
 .js .takeaway-card.reveal.is-visible {
   translate: none;
+  /* The delay staggers the fade-in only; the hover slide (transform, see
+     "Takeaways") always responds straight away */
   transition:
-    opacity 0.7s ease-out,
-    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0s);
+    opacity 0.7s ease-out var(--reveal-delay, 0s),
+    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js .takeaway-card.reveal {
     translate: none;
+  }
+
+  .js .takeaway-card.reveal.is-visible {
+    transition: opacity 0.7s ease-out var(--reveal-delay, 0s);
   }
 }
 
