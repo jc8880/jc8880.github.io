@@ -836,16 +836,28 @@ body.menu-open .site-nav.nav-under {
      screens; see below) */
   .carousel-section--image-left {
     grid-template-columns: auto 1fr;
-    row-gap: 3.5rem; /* heading to image */
+    grid-template-rows: auto 1fr; /* the image's extra height goes below the text */
+    row-gap: 1rem; /* heading to text */
     column-gap: 6rem; /* image to text */
   }
 
-  /* Heading above both the image and the text */
+  /* Heading on the right, above the text; it lines up with the top of
+     the image, which runs down beside both */
   .carousel-section--image-left > .section-heading {
-    grid-column: 1 / -1;
+    grid-column: 2;
+    grid-row: 1;
   }
 
-  /* Text lines up with the top of the image */
+  .carousel-section--image-left > .carousel-section-image {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .carousel-section--image-left > .carousel-intro {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .carousel-section--image-left .carousel-intro > :first-child {
     margin-top: 0;
   }
@@ -902,11 +914,19 @@ body.menu-open .site-nav.nav-under {
 
 /* A single image in place of the carousel (Park Sketch's Overview).
    Single column: the heading, small text and image all share one width,
-   matching the Coming Soon section below (no arrows to make room for). */
+   matching the Coming Soon section below (no arrows to make room for).
+   .carousel-section-image is a <figure>: the image, plus a small caption
+   under it (<figcaption class="project-caption">). */
 .carousel-section-image {
   display: block;
-  width: 560px;
+  width: 500px;
   max-width: 100%;
+  margin: 0;
+}
+
+.carousel-section-image img {
+  display: block; /* no gap under the image before its caption */
+  width: 100%;
   height: auto;
 }
 
@@ -1211,6 +1231,13 @@ body.menu-open .site-nav.nav-under {
 /* Use <ol> instead of <ul> for a numbered list (Park Sketch's goals) */
 ol.section-note.section-list {
   list-style: decimal;
+  padding-left: 1.75rem; /* room for the bigger numbers */
+}
+
+/* Numbers: larger and bold */
+ol.section-list li::marker {
+  font-size: 1.15em;
+  font-weight: 800;
 }
 
 .section-list li + li {
@@ -1433,7 +1460,7 @@ ol.section-note.section-list {
   }
 
   .carousel-arrow {
-    font-size: 1.5rem; /* smaller arrows */
+    font-size: 1.75rem; /* slightly smaller arrows */
   }
 }
 
