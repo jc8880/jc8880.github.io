@@ -1208,6 +1208,11 @@ body.menu-open .site-nav.nav-under {
   text-wrap: wrap; /* normal line breaks, not balanced like other small text */
 }
 
+/* Use <ol> instead of <ul> for a numbered list (Park Sketch's goals) */
+ol.section-note.section-list {
+  list-style: decimal;
+}
+
 .section-list li + li {
   margin-top: 1.25rem;
 }
@@ -1277,6 +1282,51 @@ body.menu-open .site-nav.nav-under {
    (<figcaption class="project-caption">) */
 .carousel-slide-stack figure {
   margin: 0;
+}
+
+/* Add class "carousel-img--small" to a stacked image to cap its size,
+   centred (Park Sketch's square section images) */
+.carousel-slide-stack .carousel-img--small {
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* The top image of each slide a little larger (Park Sketch's section
+   images, above their inspiration) */
+.carousel-slide-stack figure:first-child .carousel-img--small {
+  max-width: 310px;
+}
+
+/* Staggered: the top image sits against the carousel's left edge, the
+   bottom one against its right edge. Each figure takes its image's
+   width, so its caption stays centred under it. Only slides using these
+   small images (Park Sketch's). */
+.carousel-slide-stack figure:first-child:has(> .carousel-img--small) {
+  align-self: flex-start;
+  width: min(310px, 100%); /* top image's size, above */
+}
+
+.carousel-slide-stack figure:last-child:has(> .carousel-img--small) {
+  align-self: flex-end;
+  width: min(220px, 100%); /* bottom image's size */
+  /* Pulled up past the 1rem gap so it overlaps the top image's bottom
+     right corner, and drawn in front of it */
+  position: relative;
+  z-index: 1;
+  margin-top: -6.5rem;
+}
+
+/* Phones: the carousel is too narrow to stagger, so both images are
+   centred, one under the other, with no overlap */
+@media (max-width: 600px) {
+  .carousel-slide-stack figure:first-child:has(> .carousel-img--small) {
+    align-self: center;
+  }
+
+  .carousel-slide-stack figure:last-child:has(> .carousel-img--small) {
+    align-self: center;
+    margin-top: 0;
+  }
 }
 
 /* Crops an image to widescreen (16:9), trimming the top and bottom
