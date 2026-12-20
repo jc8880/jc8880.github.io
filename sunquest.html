@@ -99,10 +99,12 @@
       <section id="project" class="project-page">
         <div class="container">
           <h1 class="project-title reveal">Web Design &amp; Branding</h1>
-          <p class="project-tagline reveal">The brand experience</p>
+          <p class="project-tagline reveal">Make mobility personal</p>
           <!-- Placeholder copy: replace with the real project description -->
           <p class="project-intro reveal" id="project-intro">
-            Sunquest Mobility needed a website and branding vision. ...
+            Sunquest Mobility was launching its website and brand presence for
+            the first time, wanting to stand out in the often impersonal,
+            clinical-feeling mobility aids industry.
           </p>
 
           <!-- Main project video: walkthrough of the website, looping
@@ -165,43 +167,25 @@
             </dl>
           </div>
 
-          <!-- ===== BODY: Live site embed =====
-             A link that opens the live site below it.
-             Styles and behaviour: "Live site embed" in css/style.css and
-             js/script.js -->
-          <h2 class="project-title embed-open-heading reveal" id="live-site">
-            <button
-              type="button"
-              class="link-button"
-              aria-expanded="false"
-              aria-controls="sunquest-embed"
+          <!-- ===== BODY: Live site link =====
+             Opens the live development site in a new tab.
+             Styles: "Live site link" in css/style.css -->
+          <div class="embed-open-heading" id="live-site">
+            <a
+              href="https://websitedevelopmentcopy.framer.website/"
+              target="_blank"
+              rel="noopener"
+              class="home-connect-link reveal"
             >
-              Explore the live development site&nbsp;<img
-                class="link-arrow link-arrow--down"
+              <h2 class="project-title about-connect">
+                Explore the live development site
+              </h2>
+              <img
+                class="home-connect-arrow"
                 src="assets/images/icons/arrow.svg"
                 alt=""
               />
-            </button>
-          </h2>
-          <div class="site-embed-panel" id="sunquest-embed" hidden>
-            <div class="site-embed">
-              <!-- The site only loads once the link above is clicked (data-src) -->
-              <iframe
-                data-src="https://websitedevelopmentcopy.framer.website/"
-                title="Sunquest website (live, interactive)"
-              ></iframe>
-            </div>
-            <p class="project-caption">
-              <a
-                href="https://websitedevelopmentcopy.framer.website/"
-                target="_blank"
-                rel="noopener"
-                >Open in new tab&nbsp;<img
-                  class="link-arrow"
-                  src="assets/images/icons/arrow.svg"
-                  alt=""
-              /></a>
-            </p>
+            </a>
           </div>
 
           <!-- ===== BODY: Real-world case study (text section + image pair) =====
@@ -266,7 +250,11 @@
               </li>
               <li
                 class="takeaway-card reveal"
-                style="--card-color: #e4e6e9; --card-text: #1f2328; --card-icon-invert: 0.12"
+                style="
+                  --card-color: #e4e6e9;
+                  --card-text: #1f2328;
+                  --card-icon-invert: 0.12;
+                "
               >
                 <h3>takeaway 2</h3>
                 <p>text coming soon</p>

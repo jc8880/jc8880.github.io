@@ -1673,120 +1673,17 @@ ol.section-list li::marker {
   }
 }
 
-/* ----- Live site embed (Sunquest) -----
-   A live, scrollable/clickable copy of the website, opened below the
-   walkthrough video by the "Explore the live site" link. */
-.site-embed {
-  /* At most 800px wide; on smaller screens, the screen width minus a
-     1.5rem gap at each side. Change 800px to adjust the size on large
-     screens (the height follows, keeping the 16:9 shape). */
-  width: min(800px, calc(100vw - 3rem));
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%); /* centered on the screen */
-  margin-top: 1rem; /* gap between the "Explore" heading and the site */
-  aspect-ratio: 16 / 9; /* desktop-style window */
-  max-height: 100vh; /* never taller than the screen */
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  /* When opened, the page scrolls so the top of the site stops 8px below
-     the top of the screen (the nav hides while scrolling down) */
-  scroll-margin-top: 8px;
-  /* Zooms the embedded site out: the iframe is drawn bigger than the box,
-     then shrunk back down to fit, so the site's content appears smaller
-     (like zooming out in the browser). 1 = normal size, 0.75 = 75%,
-     0.5 = half size. */
-  --embed-scale: 0.6;
-}
-
-/* Phones: zoomed out less, so the text stays readable */
-@media (max-width: 700px) {
-  .site-embed {
-    --embed-scale: 0.75;
-  }
-}
-
-.site-embed iframe {
-  display: block;
-  width: calc(100% / var(--embed-scale));
-  height: calc(100% / var(--embed-scale));
-  transform: scale(var(--embed-scale));
-  transform-origin: top left;
-  border: 0;
-}
-
-/* "Explore the live site" heading: same look as the project title
-   (.project-title), centered, with lots of space above (video) and
-   below (Back / Next links) */
+/* ----- Live site link (Sunquest) -----
+   "Explore the live development site" (opens in a new tab). The link
+   itself uses the home page's "Want to connect with me?" classes
+   (.home-connect-link etc.), so it looks and hovers the same. This box
+   just centres it with lots of space above (video) and a bit less below
+   (next section). */
 .embed-open-heading {
-  margin: 6rem 0;
+  padding: 12rem 0 2.5rem;
   text-align: center;
   /* "On this page" link stops here like the section headings do */
   scroll-margin-top: calc(2.5rem - var(--nav-height));
-}
-
-/* Once the live site is opened, keep it close under the heading */
-.embed-open-heading:has([aria-expanded="true"]) {
-  margin-bottom: 0;
-}
-
-/* ...and put the big gap after the opened site instead */
-.site-embed-panel {
-  margin-bottom: 6rem;
-}
-
-/* The button inside takes on the heading's look (buttons don't
-   inherit letter-spacing or line-height on their own) */
-.embed-open-heading .link-button {
-  text-transform: none; /* not all caps like the title */
-  letter-spacing: inherit;
-  line-height: inherit;
-}
-
-/* Both development site links (the button above and "Open the development
-   site in a new tab") are black with black arrows, like the Work page's
-   contact link, and fade a little on hover */
-.embed-open-heading .link-button,
-.site-embed-panel .project-caption a {
-  color: #000;
-  transition: opacity 0.2s;
-}
-
-.embed-open-heading .link-button:hover,
-.site-embed-panel .project-caption a:hover {
-  opacity: 0.7;
-}
-
-.embed-open-heading .link-arrow,
-.site-embed-panel .project-caption .link-arrow {
-  filter: brightness(0); /* turns the purple arrow.svg black */
-}
-
-/* "Explore the live site": a button styled like a link */
-.link-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--color-accent);
-  cursor: pointer;
-}
-
-/* Arrow points down while the live site is closed, up once it's open */
-.link-arrow--down {
-  transform: rotate(90deg);
-}
-
-.link-button[aria-expanded="true"] .link-arrow--down {
-  transform: rotate(-90deg);
-}
-
-/* On phones a wide window would be very short, so make it taller */
-@media (max-width: 600px) {
-  .site-embed {
-    aspect-ratio: 3 / 4;
-  }
 }
 
 /* Arrow icon inside text links (Back / Next / Watch on YouTube).
