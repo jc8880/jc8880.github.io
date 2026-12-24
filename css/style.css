@@ -886,6 +886,39 @@ body.menu-open .site-nav.nav-under {
   font-weight: 600;
 }
 
+/* Sunquest's purple goals heading and bold goal list (its home page card
+   colour) */
+.text-sunquest-purple {
+  color: #5756a4;
+}
+
+.section-list.text-sunquest-purple {
+  font-weight: 600;
+}
+
+/* Sunquest's teal: the goals heading and the Brand voice statement */
+.text-sunquest-teal {
+  color: #43bfbc;
+}
+
+/* ----- Trait swatches (.trait-swatches) -----
+   Small colour squares at the end of a list item (Sunquest's brand
+   traits, matching terms.png). Each square is an empty <span> with its
+   colour set in the HTML: style="--swatch: #...". */
+.trait-swatches {
+  display: inline-flex;
+  gap: 0.3em;
+  margin-left: 0.5em;
+  vertical-align: -0.1em; /* sit on the text's baseline */
+  white-space: nowrap;
+}
+
+.trait-swatches span {
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--swatch);
+}
+
 /* Golden yellow words in a heading: wrap them in
    <span class="text-gold"> (Film's "High-contrast lighting") */
 .text-gold {
@@ -975,6 +1008,70 @@ body.menu-open .site-nav.nav-under {
 .text-section .section-heading--center {
   max-width: none;
   text-align: center;
+}
+
+/* ----- Split layout (.split-layout) -----
+   Two columns on wide screens: heading (and any small text) on the left
+   (.split-layout-text), the rest on the right; stacked below 900px.
+   Sunquest's Goals and Brand vision. */
+@media (min-width: 900px) {
+  .split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 4rem;
+    margin-top: 13rem; /* big gap from the section above (the heading's
+                          own top gap is dropped, so both columns line up) */
+  }
+
+  .split-layout .section-heading {
+    margin-top: 0;
+    text-wrap: balance; /* even lines when it wraps (Goals) */
+  }
+
+  /* Whatever starts each column sits at its top, so the small text beside
+     a heading (Goals) lines up with it rather than tucking up */
+  .split-layout > div > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* ----- Centred media (.centered-media) -----
+   Images centred under a split layout, narrower than the page (Sunquest's
+   brand posts strip and storyboard, under Brand vision) */
+.centered-media {
+  max-width: 640px;
+  margin: 6rem auto 0;
+}
+
+/* ----- Section strip (.section-strip) -----
+   A scrolling image strip in a <figure> (Sunquest's brand posts) */
+.section-strip {
+  margin: 0;
+}
+
+/* ----- Section wide image (.section-wide-image) -----
+   An image or video that fills the width of its column, with an optional
+   caption (Sunquest's Scoozy ad storyboard and GoGo LX walkthrough) */
+.section-wide-image {
+  margin: 3rem 0 0;
+}
+
+.section-wide-image img,
+.section-wide-image video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ----- Section statement (.section-statement) -----
+   Large centred line at the end of a section, under its text and image
+   (Sunquest's "Brand voice"). Uses .project-tagline's size. */
+.section-statement {
+  max-width: 28ch; /* wide enough for 3 even lines */
+  margin: 8rem auto; /* space above and below */
+  text-align: center;
+  text-wrap: balance; /* lines of even length */
 }
 
 /* Small text placed under a scrolling image strip rather than straight
@@ -1170,6 +1267,36 @@ body.menu-open .site-nav.nav-under {
 .image-strip--large .image-strip-row img {
   width: 360px;
   height: 278px;
+}
+
+/* Add class "image-strip--square" for 260px square images (Sunquest's
+   brand posts, centred). Its 5 images (about 4.4 x 260px plus gaps) are
+   wider than the strip (at most 640px, .centered-media) plus one image, so
+   the loop has no gap. Lower duration = faster. */
+.image-strip--square .image-strip-row {
+  animation-duration: 28s;
+}
+
+.image-strip--square .image-strip-row img {
+  width: 260px;
+  height: 260px;
+}
+
+/* Phones: smaller images. The strip is under 600px wide here, and the 5
+   images (about 4.4 x 220px plus gaps) are still wider than it plus one
+   image, so the loop has no gap. */
+@media (max-width: 600px) {
+  .image-strip--square .image-strip-row img {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* Add class "image-strip-img--fit" to a strip image to show all of it
+   (no cropping): same height as the others, width from its own shape
+   (Sunquest's tall Bell Media ad comes out narrower) */
+.image-strip .image-strip-row .image-strip-img--fit {
+  width: auto;
 }
 
 /* Arrows over the strip, one at each end, vertically centred (same arrows
