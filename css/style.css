@@ -1199,24 +1199,26 @@ body.menu-open .site-nav.nav-under {
    border (Sunquest's specs iterations, so their edges show) */
 .specs-layout .img-border {
   border: 1px solid var(--color-border);
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Hovering a point in the list below (data-spec-link="N") bolds the
-   border of the matching image or video (data-spec="N"): teal, and 2px
-   thick (the extra pixel is a shadow, so nothing shifts) */
-/* Mouse and trackpad only, so a tap on a phone doesn't set it off */
+/* Hovering an image or video (data-spec="N", with its caption) fades the
+   other points in the list below well back, so its own
+   (data-spec-link="N") stands out. Mouse and trackpad only, so a tap on a
+   phone doesn't set it off. */
+[data-spec-link] {
+  transition: opacity 0.2s;
+}
+
 @media (hover: hover) {
-  .text-section:has([data-spec-link="1"]:hover) [data-spec="1"],
-  .text-section:has([data-spec-link="2"]:hover) [data-spec="2"],
-  .text-section:has([data-spec-link="3"]:hover) [data-spec="3"] {
-    border-color: var(--color-sunquest-teal);
-    box-shadow: 0 0 0 1px var(--color-sunquest-teal);
+  .text-section:has(figure:hover [data-spec="1"]) [data-spec-link]:not([data-spec-link="1"]),
+  .text-section:has(figure:hover [data-spec="2"]) [data-spec-link]:not([data-spec-link="2"]),
+  .text-section:has(figure:hover [data-spec="3"]) [data-spec-link]:not([data-spec-link="3"]) {
+    opacity: 0.6; /* faded back, but still there */
   }
 }
 
 /* Captions above: the gap goes below them. Teal (Sunquest's colour), to
-   match the labels in the list above */
+   match the labels in the list below */
 .specs-layout figcaption {
   margin: 0 auto 0.5rem;
   color: var(--color-sunquest-teal);
