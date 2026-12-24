@@ -89,6 +89,7 @@
   --color-text-soft: #333840; /* slightly softer text: project intro and small text */
   --color-accent: #5756a4;
   --color-border: #e1e4e8;
+  --color-sunquest-teal: #3cb6b3; /* Sunquest's teal: headings, list numbers and labels, captions */
   --color-faint: #b4b9be; /* light grey: "What's on this page", carousel count, project facts headings */
 
   --font-body:
@@ -886,19 +887,31 @@ body.menu-open .site-nav.nav-under {
   font-weight: 600;
 }
 
-/* Sunquest's purple goals heading and bold goal list (its home page card
-   colour) */
-.text-sunquest-purple {
-  color: #5756a4;
+/* Sunquest's teal (--color-sunquest-teal): the goals heading and the
+   Brand vision statement */
+.text-sunquest-teal {
+  color: var(--color-sunquest-teal);
 }
 
-.section-list.text-sunquest-purple {
+/* Sunquest's goals list (class "section-list--teal"): bold dark text
+   like Park Sketch's goals, with teal numbers. The text colour beats the
+   small-text grey (.section-note, later in this file). */
+.section-list.section-list--teal {
+  color: var(--color-text);
   font-weight: 600;
 }
 
-/* Sunquest's teal: the goals heading and the Brand voice statement */
-.text-sunquest-teal {
-  color: #43bfbc;
+/* Add class "section-list--teal-labels" for teal bold labels (<strong>)
+   at the start of each point (Sunquest's specs iterations list). Each
+   label sits on its own line, with the point's text under it. */
+.section-list--teal-labels strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-sunquest-teal);
+}
+
+.section-list--teal li::marker {
+  color: var(--color-sunquest-teal);
 }
 
 /* ----- Trait swatches (.trait-swatches) -----
@@ -928,8 +941,9 @@ body.menu-open .site-nav.nav-under {
 /* Single column: the heading and small text line up with the carousel
    image's left edge. Same width as the image (.carousel-track), minus the
    space each arrow takes up beside it (arrow 1.5rem + .carousel gap
-   0.9rem). Only the carousel section does this (its arrows sit beside
-   the image); every other section runs between the page margins. */
+   0.9rem). Only sections with a carousel do this (its arrows sit beside
+   the image), including Sunquest's Navigation; every other section runs
+   between the page margins. */
 @media (max-width: 899px) {
   .carousel-intro {
     width: min(480px, 100% - 4.8rem);
@@ -1037,11 +1051,18 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* ----- Centred media (.centered-media) -----
-   Images centred under a split layout, narrower than the page (Sunquest's
-   brand posts strip and storyboard, under Brand vision) */
+   Images under a split layout (Sunquest's brand posts strip, under Brand
+   vision): the full page width on desktop, like the other image strips;
+   below 900px, a centred column at most 640px wide */
 .centered-media {
   max-width: 640px;
   margin: 6rem auto 0;
+}
+
+@media (min-width: 900px) {
+  .centered-media {
+    max-width: none;
+  }
 }
 
 /* ----- Section strip (.section-strip) -----
@@ -1062,6 +1083,30 @@ body.menu-open .site-nav.nav-under {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Small text after a wide image or video (Sunquest's User Interaction):
+   a big gap above it, as it introduces what comes next */
+.section-wide-image + .section-note {
+  margin-top: 8rem;
+}
+
+/* Add class "section-wide-image--spaced" for a bigger gap between the
+   text above and the image (same as "image-pair--spaced", Film's
+   storyboards) */
+.section-wide-image--spaced {
+  margin-top: 5rem;
+}
+
+/* Add class "section-wide-image--main" for the same width as the page's
+   main image or video when it uses "project-main-image--text-left"
+   (about 830px on wide screens), centred (Sunquest's GoGo LX walkthrough
+   video) */
+.section-wide-image--main {
+  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+  width: calc(100% - var(--text-indent));
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ----- Section statement (.section-statement) -----
@@ -1093,6 +1138,116 @@ body.menu-open .site-nav.nav-under {
    and the images (Film's storyboards) */
 .image-pair--spaced {
   margin-top: 5rem;
+}
+
+/* ----- Specs layout (.specs-layout) -----
+   Sunquest's specifications page iterations, full width.
+   Wide screens: two small images stacked on the left
+   (.specs-layout-small), a large video on the right (.specs-layout-main).
+   Below 900px: the video first, then the two small images side by side.
+   Each is a <figure> with its caption above. */
+.specs-layout {
+  margin-top: 5rem; /* same gap to the text above as Film's storyboards */
+  display: grid;
+  /* Small column sized so both columns are the same height at any width.
+     Video height = (width - 1rem gap - small) / 1.7745 (834 x 470);
+     small column = 2 images at small / 1.6932 (1087 x 642), plus one
+     extra caption (0.9rem x 1.5 line + 0.5rem gap = 1.85rem) and the
+     0.75rem between them, = 2.6rem. Solving gives the formula below
+     (1.7447 = 2 / 1.6932 + 1 / 1.7745). Change these numbers if the
+     images, the captions or the gaps change. */
+  grid-template-columns:
+    calc(((100% - 1rem) / 1.7745 - 2.6rem) / 1.7447)
+    minmax(0, 1fr);
+  align-items: start; /* small images line up with the top of the video */
+  gap: 1rem;
+}
+
+.specs-layout figure {
+  margin: 0;
+}
+
+/* A list under the images (what changed in each iteration) */
+.specs-layout + .section-note.section-list {
+  margin-top: 0.75rem;
+  font-size: 0.9rem; /* same size (and grey) as the image captions */
+}
+
+/* Wider than phones: the three points side by side in three columns,
+   across the full width, rather than one under another */
+@media (min-width: 601px) {
+  .specs-layout + .section-note.section-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: none;
+  }
+
+  .specs-layout + .section-list li + li {
+    margin-top: 0;
+  }
+}
+
+.specs-layout img,
+.specs-layout video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Add class "img-border" to give an image or video a thin light grey
+   border (Sunquest's specs iterations, so their edges show) */
+.specs-layout .img-border {
+  border: 1px solid var(--color-border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Hovering a point in the list below (data-spec-link="N") bolds the
+   border of the matching image or video (data-spec="N"): teal, and 2px
+   thick (the extra pixel is a shadow, so nothing shifts) */
+/* Mouse and trackpad only, so a tap on a phone doesn't set it off */
+@media (hover: hover) {
+  .text-section:has([data-spec-link="1"]:hover) [data-spec="1"],
+  .text-section:has([data-spec-link="2"]:hover) [data-spec="2"],
+  .text-section:has([data-spec-link="3"]:hover) [data-spec="3"] {
+    border-color: var(--color-sunquest-teal);
+    box-shadow: 0 0 0 1px var(--color-sunquest-teal);
+  }
+}
+
+/* Captions above: the gap goes below them. Teal (Sunquest's colour), to
+   match the labels in the list above */
+.specs-layout figcaption {
+  margin: 0 auto 0.5rem;
+  color: var(--color-sunquest-teal);
+}
+
+.specs-layout-small {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 899px) {
+  .specs-layout {
+    grid-template-columns: 1fr;
+    gap: 0.5rem; /* video to the small images (their captions add more) */
+  }
+
+  /* Video first, then the two small images side by side */
+  .specs-layout-main {
+    order: -1;
+  }
+
+  .specs-layout-small {
+    flex-direction: row;
+    gap: 0.75rem; /* between the two small images */
+  }
+
+  .specs-layout-small figure {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 .image-pair figure {
@@ -1269,26 +1424,25 @@ body.menu-open .site-nav.nav-under {
   height: 278px;
 }
 
-/* Add class "image-strip--square" for 260px square images (Sunquest's
-   brand posts, centred). Its 5 images (about 4.4 x 260px plus gaps) are
-   wider than the strip (at most 640px, .centered-media) plus one image, so
-   the loop has no gap. Lower duration = faster. */
+/* Add class "image-strip--square" for 325px tall images (Sunquest's
+   brand posts, centred; square unless marked "image-strip-img--fit"). Its
+   6 images are wider than the strip (full width on desktop, at most
+   1052px) plus one image, so the loop has no gap. Lower duration = faster. */
 .image-strip--square .image-strip-row {
-  animation-duration: 28s;
+  animation-duration: 45s;
 }
 
 .image-strip--square .image-strip-row img {
-  width: 260px;
-  height: 260px;
+  width: 325px;
+  height: 325px;
 }
 
-/* Phones: smaller images. The strip is under 600px wide here, and the 5
-   images (about 4.4 x 220px plus gaps) are still wider than it plus one
-   image, so the loop has no gap. */
+/* Phones: smaller images. The strip is under 600px wide here, and the 6
+   images are still wider than it plus one image, so the loop has no gap. */
 @media (max-width: 600px) {
   .image-strip--square .image-strip-row img {
-    width: 220px;
-    height: 220px;
+    width: 260px;
+    height: 260px;
   }
 }
 
@@ -1365,6 +1519,13 @@ ol.section-note.section-list {
 ol.section-list li::marker {
   font-size: 1.15em;
   font-weight: 800;
+}
+
+/* Add class "section-list--plain" for no bullets, lined up with the text
+   around it (Sunquest's brand traits, which have colour squares instead) */
+.section-note.section-list--plain {
+  list-style: none;
+  padding-left: 0;
 }
 
 .section-list li + li {
@@ -1588,6 +1749,77 @@ ol.section-list li::marker {
 
   .carousel-arrow {
     font-size: 1.75rem; /* slightly smaller arrows */
+  }
+}
+
+/* ----- Pair carousel (.pair-carousel) -----
+   Two images (Sunquest's products pages) shown side by side on wide
+   screens, like an image pair; below 900px, where they don't fit, the
+   usual carousel (one at a time, arrows or swipe, "1 / 2" count). Each
+   slide is a <figure> with its image and a caption. */
+.pair-carousel .carousel-slide {
+  margin: 0;
+}
+
+.pair-carousel .carousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(31, 35, 40, 0.12); /* light drop shadow */
+}
+
+/* Carousel (below 900px): the scrolling track clips anything outside it,
+   so each slide gets padding around its image for the shadow to show in.
+   The track is widened by the same amount on each side (negative margins)
+   so the image stays the same size and lines up with the text above. */
+@media (max-width: 899px) {
+  .pair-carousel .carousel-track {
+    width: calc(480px + 1.8rem); /* the usual 480px image, plus padding */
+    max-width: calc(100% + 1.8rem);
+    margin: 0 -0.9rem;
+  }
+
+  .pair-carousel .carousel-slide {
+    box-sizing: border-box;
+    padding: 0 0.9rem 1.25rem;
+  }
+
+  /* The slide's bottom padding already makes the gap to the count */
+  .pair-carousel .carousel-count {
+    margin-top: 0;
+  }
+}
+
+/* Phones: the image runs between the page margins, so the track is the
+   full width plus the padding */
+@media (max-width: 600px) {
+  .pair-carousel .carousel-track {
+    width: calc(100% + 1.8rem);
+  }
+}
+
+/* Captions sit above the images (seen straight away): the gap goes
+   below them instead */
+.pair-carousel .carousel-slide figcaption {
+  margin: 0 auto 0.75rem;
+}
+
+@media (min-width: 900px) {
+  /* Side by side across the full width: no arrows, count or scrolling */
+  .pair-carousel .carousel-arrow,
+  .pair-carousel .carousel-count {
+    display: none;
+  }
+
+  .pair-carousel .carousel-track {
+    width: 100%;
+    overflow: visible;
+    gap: 1rem; /* same as .image-pair */
+  }
+
+  .pair-carousel .carousel-slide {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
