@@ -1171,6 +1171,7 @@ body.menu-open .site-nav.nav-under {
 .specs-layout + .section-note.section-list {
   margin-top: 0.75rem;
   font-size: 0.9rem; /* same size (and grey) as the image captions */
+  text-wrap: balance; /* even line lengths in each point */
 }
 
 /* Wider than phones: the three points side by side in three columns,
