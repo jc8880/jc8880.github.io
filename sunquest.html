@@ -493,10 +493,13 @@
                 class="project-tagline section-heading reveal"
                 id="navigation"
               >
-                Coming Soon
+                Browsing the site
               </h2>
               <p class="section-note reveal">
-                text coming soon. navigating large amounts of content
+                How do you make browsing a large catalog easy? Balancing
+                simplicity with specificity, I built a menu drilling down from
+                <strong>four core categories</strong>, allowing users to reach
+                any product destination in two clicks.
               </p>
             </div>
 
@@ -538,7 +541,7 @@
                   </figure>
                   <figure class="carousel-slide">
                     <figcaption class="project-caption">
-                      Initial products page
+                      Initial draft products page
                     </figcaption>
                     <img
                       src="assets/images/sunquest/sunquest-products1.jpg"
@@ -577,12 +580,12 @@
              in css/style.css -->
           <div class="text-section">
             <h2 class="project-tagline section-heading reveal" id="ui">
-              Striking a balance
+              Easier shopping
             </h2>
             <p class="section-note reveal">
-              (Consider the audience) Specs section about giving viewers more
-              visual led content + a part about reducing use of animations to
-              not disorient users (show a product page clip like gogo or scoozy)
+              Inspired by Apple's vertical site layouts, I designed linear
+              product pages. Early feedback mentioned animations being
+              overwhelming for senior audiences, so I adapted to gentle reveals.
             </p>
 
             <!-- Product page walkthrough video, the same width as the main
@@ -606,73 +609,24 @@
             <!-- Small text introducing the specifications iterations below
                (placeholder: replace) -->
             <p class="section-note reveal">
-              Placeholder text for a second paragraph. It introduces the
-              specifications page iterations below, explaining how each version
-              changed and what was learned along the way.
+              Product specifications can feel dense, so I increased visual
+              instead of text based content to help users feel like they have a
+              clear grasp on their product. Below shows three versions:
             </p>
-
-            <!-- Specifications page iterations. Wide screens: iterations 1
-               and 2 small and stacked on the left, iteration 3 (a video,
-               playing on a loop with no sound) large on the right; full
-               width. Below 900px: the video
-               first, then 1 and 2 side by side under it. Captions sit
-               above. Styles: "Specs layout" in css/style.css -->
-            <div class="specs-layout reveal">
-              <div class="specs-layout-small">
-                <figure>
-                  <figcaption class="project-caption">
-                    <strong>Early concept</strong>
-                  </figcaption>
-                  <img
-                    class="img-border"
-                    data-spec="1"
-                    src="assets/images/sunquest/specs-iteration1.png"
-                    width="1087"
-                    height="642"
-                    alt="Specifications page design, iteration 1"
-                    loading="lazy"
-                  />
-                </figure>
-                <figure>
-                  <figcaption class="project-caption">
-                    <strong>Refined</strong>
-                  </figcaption>
-                  <img
-                    class="img-border"
-                    data-spec="2"
-                    src="assets/images/sunquest/specs-iteration2.png"
-                    width="1087"
-                    height="642"
-                    alt="Specifications page design, iteration 2"
-                    loading="lazy"
-                  />
-                </figure>
-              </div>
-
-              <figure class="specs-layout-main">
-                <figcaption class="project-caption">
-                  <strong>Final</strong>
-                </figcaption>
-                <video
-                  class="img-border"
-                  data-spec="3"
-                  src="assets/images/sunquest/sunquest-specs.mp4"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  aria-label="Specifications page design, iteration 3"
-                ></video>
-              </figure>
-            </div>
+            <!-- <p class="section-note reveal">
+              Specification sections are often quite dense. (Consider the
+              audience - seniors) Specs section about giving viewers more visual
+              led content. It introduces the specifications page iterations
+              below, explaining how each version changed and what was learned
+              along the way.
+            </p> -->
 
             <!-- What changed in each iteration, no bullets. Hovering an
-               image or video above (data-spec="N") fades out the other
+               image or video below (data-spec="N") fades out the other
                points, leaving the one with the same data-spec-link="N". Styles: "Bullet
                list" and "Specs layout" in css/style.css -->
             <ul
-              class="section-note section-list section-list--plain section-list--teal-labels reveal"
+              class="section-note section-list section-list--plain section-list--teal-labels specs-notes reveal"
             >
               <li data-spec-link="1">
                 <strong>Early Concept</strong> Specifications display like a
@@ -687,6 +641,62 @@
                 over one affects the other, simplifying interaction.
               </li>
             </ul>
+
+            <!-- Specifications page iterations. Wide screens: iterations 1
+               and 2 small and stacked on the left, iteration 3 (a video,
+               playing on a loop with no sound) large on the right; full
+               width. Below 900px: 1 and 2
+               side by side, then the video under them. Captions sit
+               below. Styles: "Specs layout" in css/style.css -->
+            <div class="specs-layout reveal">
+              <div class="specs-layout-small">
+                <figure>
+                  <img
+                    class="img-border"
+                    data-spec="1"
+                    src="assets/images/sunquest/specs-iteration1.png"
+                    width="1087"
+                    height="642"
+                    alt="Specifications page design, iteration 1"
+                    loading="lazy"
+                  />
+                  <figcaption class="project-caption">
+                    <strong>Early concept</strong>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    class="img-border"
+                    data-spec="2"
+                    src="assets/images/sunquest/specs-iteration2.png"
+                    width="1087"
+                    height="642"
+                    alt="Specifications page design, iteration 2"
+                    loading="lazy"
+                  />
+                  <figcaption class="project-caption">
+                    <strong>Refined</strong>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <figure class="specs-layout-main">
+                <video
+                  class="img-border"
+                  data-spec="3"
+                  src="assets/images/sunquest/sunquest-specs.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="Specifications page design, iteration 3"
+                ></video>
+                <figcaption class="project-caption">
+                  <strong>Final</strong>
+                </figcaption>
+              </figure>
+            </div>
           </div>
 
           <!-- ===== TAKEAWAYS (last section on every project page) =====

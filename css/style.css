@@ -1144,8 +1144,8 @@ body.menu-open .site-nav.nav-under {
    Sunquest's specifications page iterations, full width.
    Wide screens: two small images stacked on the left
    (.specs-layout-small), a large video on the right (.specs-layout-main).
-   Below 900px: the video first, then the two small images side by side.
-   Each is a <figure> with its caption above. */
+   Below 900px: the two small images side by side, then the video.
+   Each is a <figure> with its caption below. */
 .specs-layout {
   margin-top: 5rem; /* same gap to the text above as Film's storyboards */
   display: grid;
@@ -1163,13 +1163,19 @@ body.menu-open .site-nav.nav-under {
   gap: 1rem;
 }
 
+/* Closer to the list above it */
+.specs-notes + .specs-layout {
+  margin-top: 2rem;
+}
+
 .specs-layout figure {
   margin: 0;
 }
 
-/* A list under the images (what changed in each iteration) */
-.specs-layout + .section-note.section-list {
-  margin-top: 0.75rem;
+/* The list above the images (what changed in each iteration),
+   class "specs-notes" */
+.section-note.section-list.specs-notes {
+  margin-top: 5rem; /* same gap to the text above as Film's storyboards */
   font-size: 0.9rem; /* same size (and grey) as the image captions */
   text-wrap: balance; /* even line lengths in each point */
 }
@@ -1177,14 +1183,14 @@ body.menu-open .site-nav.nav-under {
 /* Wider than phones: the three points side by side in three columns,
    across the full width, rather than one under another */
 @media (min-width: 601px) {
-  .specs-layout + .section-note.section-list {
+  .section-note.section-list.specs-notes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     max-width: none;
   }
 
-  .specs-layout + .section-list li + li {
+  .section-list.specs-notes li + li {
     margin-top: 0;
   }
 }
@@ -1203,7 +1209,7 @@ body.menu-open .site-nav.nav-under {
 }
 
 /* Hovering an image or video (data-spec="N", with its caption) fades the
-   other points in the list below well back, so its own
+   other points in the list above well back, so its own
    (data-spec-link="N") stands out. Mouse and trackpad only, so a tap on a
    phone doesn't set it off. */
 [data-spec-link] {
@@ -1214,14 +1220,14 @@ body.menu-open .site-nav.nav-under {
   .text-section:has(figure:hover [data-spec="1"]) [data-spec-link]:not([data-spec-link="1"]),
   .text-section:has(figure:hover [data-spec="2"]) [data-spec-link]:not([data-spec-link="2"]),
   .text-section:has(figure:hover [data-spec="3"]) [data-spec-link]:not([data-spec-link="3"]) {
-    opacity: 0.6; /* faded back, but still there */
+    opacity: 0.3; /* well faded, but still there */
   }
 }
 
-/* Captions above: the gap goes below them. Teal (Sunquest's colour), to
-   match the labels in the list below */
+/* Captions below: the gap goes above them. Teal (Sunquest's colour), to
+   match the labels in the list above */
 .specs-layout figcaption {
-  margin: 0 auto 0.5rem;
+  margin: 0.5rem auto 0; /* captions sit below the images */
   color: var(--color-sunquest-teal);
 }
 
@@ -1234,14 +1240,11 @@ body.menu-open .site-nav.nav-under {
 @media (max-width: 899px) {
   .specs-layout {
     grid-template-columns: 1fr;
-    gap: 0.5rem; /* video to the small images (their captions add more) */
+    gap: 0.75rem; /* small images' captions to the video */
   }
 
-  /* Video first, then the two small images side by side */
-  .specs-layout-main {
-    order: -1;
-  }
-
+  /* The two small images side by side, then the video under them
+     (same order as the list above) */
   .specs-layout-small {
     flex-direction: row;
     gap: 0.75rem; /* between the two small images */
