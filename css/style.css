@@ -1945,7 +1945,7 @@ ol.section-list li::marker {
 /* One card's own icon, whatever its position: add the class to that card
    (Pavilion's "Design for Negative Space Too" and "Precedents Guide
    Decisions", Park Sketch's "Give the eye anchors" and "Guess less and reference
-   more") */
+   more", Sunquest's "Reflect on the work you're creating") */
 .takeaway-list .takeaway-card.takeaway-card--negativespace {
   --card-icon: url("../assets/images/icons/negativespaceIcon.svg");
   --card-icon-ratio: 1;
@@ -1969,6 +1969,20 @@ ol.section-list li::marker {
 .takeaway-list .takeaway-card.takeaway-card--questionmark {
   --card-icon: url("../assets/images/icons/questionmarkIcon.svg");
   --card-icon-ratio: 82 / 127;
+  --card-icon-scale: 1;
+}
+
+/* Sunquest's "Don't forget to learn about yourself" */
+.takeaway-list .takeaway-card.takeaway-card--star {
+  --card-icon: url("../assets/images/icons/starIcon.svg");
+  --card-icon-ratio: 125 / 120;
+  --card-icon-scale: 1;
+}
+
+/* Sunquest's "Stay Experimental" */
+.takeaway-list .takeaway-card.takeaway-card--flask {
+  --card-icon: url("../assets/images/icons/flaskIcon.svg");
+  --card-icon-ratio: 96 / 126;
   --card-icon-scale: 1;
 }
 
