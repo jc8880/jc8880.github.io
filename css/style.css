@@ -83,7 +83,6 @@
 /* Change these values to restyle the whole site in one place. */
 :root {
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f5f7;
   --color-text: #1f2328;
   --color-muted: #5b636e;
   --color-text-soft: #333840; /* slightly softer text: project intro and small text */
@@ -1273,15 +1272,6 @@ body.menu-open .site-nav.nav-under {
   height: auto;
 }
 
-/* Grey stand-in box until a real image goes in: swap the <div> for an
-   <img> and set the figure's --ratio to that image's width / height */
-.image-pair-placeholder {
-  width: 100%;
-  aspect-ratio: var(--ratio);
-  background: #e4e6e9;
-}
-
-
 /* Caption under an image or video: centered (same look as .section-note).
    .project-caption is the same caption as a plain <p> (Film, Sunquest) */
 .image-pair figcaption,
@@ -1311,8 +1301,7 @@ body.menu-open .site-nav.nav-under {
 
 /* ----- Image grid (.image-grid) -----
    One row of 3 same-size 4:3 images or looping clips (cropped to fit).
-   Works in any text section. Drops to 1 column on phones.
-   .image-grid-placeholder is a grey stand-in until real images go in. */
+   Works in any text section. Drops to 1 column on phones. */
 .image-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1371,16 +1360,11 @@ body.menu-open .site-nav.nav-under {
 }
 
 .image-grid img,
-.image-grid video,
-.image-grid-placeholder {
+.image-grid video {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-}
-
-.image-grid-placeholder {
-  background: #e4e6e9;
 }
 
 @media (max-width: 600px) {
@@ -2069,6 +2053,15 @@ ol.section-list li::marker {
   text-align: center;
   /* "On this page" link stops here like the section headings do */
   scroll-margin-top: calc(2.5rem - var(--nav-height));
+}
+
+/* Phones, where the heading needs two lines: split it into even lines.
+   The max width keeps the arrow close to the text. */
+@media (max-width: 450px) {
+  .embed-open-heading .about-connect {
+    max-width: 10em;
+    text-wrap: balance;
+  }
 }
 
 /* Arrow icon inside text links (Back / Next / Watch on YouTube).
