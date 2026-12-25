@@ -1050,19 +1050,23 @@ body.menu-open .site-nav.nav-under {
   }
 }
 
-/* ----- Centred media (.centered-media) -----
-   Images under a split layout (Sunquest's brand posts strip, under Brand
-   vision): the full page width on desktop, like the other image strips;
-   below 900px, a centred column at most 640px wide */
-.centered-media {
-  max-width: 640px;
-  margin: 6rem auto 0;
+/* Medium screens (single column): the text sits in a centred column, the
+   same width as the text above a carousel (.carousel-intro, e.g. Park
+   Sketch's "Everything is on a 360° stage"). Phones: page margins. */
+@media (min-width: 601px) and (max-width: 899px) {
+  .split-layout > div {
+    width: min(480px, 100% - 4.8rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
-@media (min-width: 900px) {
-  .centered-media {
-    max-width: none;
-  }
+/* ----- Centred media (.centered-media) -----
+   Images under a split layout (Sunquest's brand posts strip, under Brand
+   vision): the full column width at every size, like the other image
+   strips */
+.centered-media {
+  margin: 6rem auto 0;
 }
 
 /* ----- Section strip (.section-strip) -----
@@ -1101,12 +1105,14 @@ body.menu-open .site-nav.nav-under {
 /* Add class "section-wide-image--main" for the same width as the page's
    main image or video when it uses "project-main-image--text-left"
    (about 830px on wide screens), centred (Sunquest's GoGo LX walkthrough
-   video) */
-.section-wide-image--main {
-  --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
-  width: calc(100% - var(--text-indent));
-  margin-left: auto;
-  margin-right: auto;
+   video). Below 900px it fills the full width of the column. */
+@media (min-width: 900px) {
+  .section-wide-image--main {
+    --text-indent: calc((100% - min(100%, var(--text-width))) / 2);
+    width: calc(100% - var(--text-indent));
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* ----- Section statement (.section-statement) -----
