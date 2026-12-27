@@ -95,12 +95,12 @@
     "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-name: "DM Serif Text", Georgia, serif;
 
-  --max-width: 1100px;
-  --text-width: 605px; /* text column: hero, project intros, About page */
+  --max-width: 68.75rem;
+  --text-width: 37.8125rem; /* text column: hero, project intros, About page */
   --note-width: 41ch; /* small text under section headings (.section-note) */
   --caption-width: 62ch; /* image captions */
-  --nav-height: 88px; /* space reserved for the floating nav */
-  --radius: 8px;
+  --nav-height: 5.5rem; /* space reserved for the floating nav */
+  --radius: 0.5rem;
 }
 
 /* ---------- 2. Base / reset ---------- */
@@ -113,6 +113,11 @@
 }
 
 html {
+  /* Large desktops: everything sized in rem (text, spacing, widths, images)
+     grows with the window. Normal size (16px) up to 1600px wide, 18px at
+     1920px, and at most 20px from 2240px up. Change 125% to change the
+     maximum. So use rem, not px, for new sizes (1rem = 16px normally). */
+  font-size: clamp(100%, 37.5% + 0.625vw, 125%);
   /* Paint the page background on the root too, so the browser
      never shows its own default canvas between pages */
   background-color: var(--color-bg);
@@ -160,7 +165,7 @@ section {
    the project pages' Takeaways. --grid-size is the size of each square;
    --grid-line is the line colour. */
 .grid-paper {
-  --grid-size: 28px;
+  --grid-size: 1.75rem;
   --grid-line: rgba(31, 35, 40, 0.06);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -181,7 +186,7 @@ section {
    The links are plain text, with no box around them. */
 .site-nav {
   position: fixed;
-  --nav-top: clamp(8px, 1.25vh, 12px);
+  --nav-top: clamp(0.5rem, 1.25vh, 0.75rem);
   /* --nav-offset is set by script.js: how far scrolling down has
      pushed the nav up (it moves 1:1 with the page until hidden) */
   top: calc(var(--nav-top) - var(--nav-offset, 0px));
@@ -195,7 +200,7 @@ section {
   view-transition-name: site-nav; /* stays steady during page transitions */
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 /* See-through white bar across the full width of the screen, behind
@@ -206,7 +211,7 @@ section {
   position: absolute;
   z-index: -1;
   top: calc(-1 * var(--nav-top));
-  bottom: -8px;
+  bottom: -0.5rem;
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
@@ -251,7 +256,7 @@ body.menu-open .site-nav.nav-under {
 /* Name / home link — plain text, no box. Sits beside the links,
    and the name + links are centered together as one group. */
 .site-nav-name {
-  padding: 0 6px;
+  padding: 0 0.375rem;
   font-family: var(--font-name);
   font-size: 1.35rem;
   font-weight: 400; /* DM Serif Text only comes in 400 */
@@ -266,8 +271,8 @@ body.menu-open .site-nav.nav-under {
   flex-direction: column; /* text, then the hidden bold copy below */
   justify-content: center;
   align-items: center;
-  min-height: 37px;
-  padding: 0 20px;
+  min-height: 2.3125rem;
+  padding: 0 1.25rem;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
@@ -319,10 +324,10 @@ body.menu-open .site-nav.nav-under {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px; /* space between the two menu lines */
-  width: 39px;
-  height: 39px;
-  padding: 0 8.5px; /* keeps a 39px tap area around the lines */
+  gap: 0.3125rem; /* space between the two menu lines */
+  width: 2.4375rem;
+  height: 2.4375rem;
+  padding: 0 0.53125rem; /* keeps a 39px tap area around the lines */
   background: none;
   border: none;
   cursor: pointer;
@@ -476,7 +481,7 @@ body.menu-open .site-nav.nav-under {
   gap: 0.5rem;
   /* Caps how wide the cards can get; matches the main images on the
      project pages (.project-main-image). Change both together. */
-  max-width: 1000px;
+  max-width: 62.5rem;
   margin: 0 auto;
 }
 
@@ -675,7 +680,7 @@ body.menu-open .site-nav.nav-under {
 .project-main-image {
   display: block;
   width: 100%;
-  max-width: 1000px; /* only kicks in on wide screens; matches the home page card grid */
+  max-width: 62.5rem; /* only kicks in on wide screens; matches the home page card grid */
   height: auto;
   margin: 6rem auto 0; /* centered once it's narrower than the column */
 }
@@ -695,7 +700,7 @@ body.menu-open .site-nav.nav-under {
 /* Project facts and "On this page" (.project-details wraps both), under
    the main image, at the same width as it. */
 .project-details {
-  max-width: 1000px; /* same as .project-main-image */
+  max-width: 62.5rem; /* same as .project-main-image */
   margin: 3rem auto 0;
 }
 
@@ -965,7 +970,7 @@ body.menu-open .site-nav.nav-under {
    under it (<figcaption class="project-caption">). */
 .carousel-section-image {
   display: block;
-  width: 500px;
+  width: 31.25rem;
   max-width: 100%;
   margin: 0;
 }
@@ -1335,8 +1340,8 @@ body.menu-open .site-nav.nav-under {
   content: "";
   position: absolute;
   z-index: 2;
-  top: 13px;
-  left: 13px;
+  top: 0.8125rem;
+  left: 0.8125rem;
   width: 0.9rem;
   height: 1rem;
   background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
@@ -1403,8 +1408,8 @@ body.menu-open .site-nav.nav-under {
      twice at once: all the images in one list (each size + 0.5rem gap)
      must be wider than the widest strip (1052px) plus one image. With 6
      images that's at least ~200px; with fewer images, go bigger. */
-  width: 210px;
-  height: 210px;
+  width: 13.125rem;
+  height: 13.125rem;
   object-fit: cover;
 }
 
@@ -1416,8 +1421,8 @@ body.menu-open .site-nav.nav-under {
 }
 
 .image-strip--large .image-strip-row img {
-  width: 360px;
-  height: 278px;
+  width: 22.5rem;
+  height: 17.375rem;
 }
 
 /* Add class "image-strip--square" for 325px tall images (Sunquest's
@@ -1429,8 +1434,8 @@ body.menu-open .site-nav.nav-under {
 }
 
 .image-strip--square .image-strip-row img {
-  width: 325px;
-  height: 325px;
+  width: 20.3125rem;
+  height: 20.3125rem;
 }
 
 /* Phones: smaller images. The strip is under 600px wide here, and the 6
@@ -1570,7 +1575,7 @@ ol.section-list li::marker {
   /* Image width (shrinks to fit narrow screens). A fixed width plus
      max-width, not min(480px, 100%): the percentage made the carousel's
      grid column far wider than the image, leaving blank space at its sides */
-  width: 480px;
+  width: 30rem;
   max-width: 100%;
 }
 
@@ -1598,14 +1603,14 @@ ol.section-list li::marker {
 /* Add class "carousel-img--small" to a stacked image to cap its size,
    centred (Park Sketch's square section images) */
 .carousel-slide-stack .carousel-img--small {
-  max-width: 220px;
+  max-width: 13.75rem;
   margin: 0 auto;
 }
 
 /* The top image of each slide a little larger (Park Sketch's section
    images, above their inspiration) */
 .carousel-slide-stack figure:first-child .carousel-img--small {
-  max-width: 310px;
+  max-width: 19.375rem;
 }
 
 /* Staggered: the top image sits against the carousel's left edge, the
@@ -1614,12 +1619,12 @@ ol.section-list li::marker {
    small images (Park Sketch's). */
 .carousel-slide-stack figure:first-child:has(> .carousel-img--small) {
   align-self: flex-start;
-  width: min(310px, 100%); /* top image's size, above */
+  width: min(19.375rem, 100%); /* top image's size, above */
 }
 
 .carousel-slide-stack figure:last-child:has(> .carousel-img--small) {
   align-self: flex-end;
-  width: min(220px, 100%); /* bottom image's size */
+  width: min(13.75rem, 100%); /* bottom image's size */
   /* Pulled up past the 1rem gap so it overlaps the top image's bottom
      right corner, and drawn in front of it */
   position: relative;
@@ -1852,7 +1857,7 @@ ol.section-list li::marker {
   gap: 0.5rem; /* same gap as the home page cards */
   /* On wide screens the right edge lines up with the page margin, like
      the other body sections */
-  width: 520px;
+  width: 32.5rem;
   max-width: 100%;
   margin: 0 auto;
 }
@@ -2022,7 +2027,7 @@ ol.section-list li::marker {
      out to its left, in extra card padding. The cards grow by that extra
      1.5rem, so the text keeps its width. */
   .takeaway-list {
-    width: calc(520px + 1.5rem);
+    width: calc(32.5rem + 1.5rem);
   }
 
   .takeaway-card {
@@ -2094,7 +2099,7 @@ ol.section-list li::marker {
    950px wide, so large screens look the same as before. */
 .park-main-crop {
   width: 100%;
-  max-width: 864px;
+  max-width: 54rem;
   aspect-ratio: 3001 / 2290;
   margin: 6rem auto 0;
   overflow: hidden;
@@ -2150,7 +2155,7 @@ ol.section-list li::marker {
 }
 
 .about-photo.pager-image {
-  max-width: 420px;
+  max-width: 26.25rem;
   margin: 0 auto 7rem;
   rotate: 0.75deg; /* always tilted slightly right (caption tilts with it) */
 }
@@ -2161,7 +2166,7 @@ ol.section-list li::marker {
   height: auto;
   /* Same frame as the About page photo */
   border: 5px solid #fff;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
@@ -2181,11 +2186,11 @@ ol.section-list li::marker {
 }
 
 .about-feature img {
-  flex: 0 0 170px;
-  width: 170px;
+  flex: 0 0 10.625rem;
+  width: 10.625rem;
   height: auto;
   border: 5px solid #fff; /* thick white frame */
-  border-radius: 12px; /* rounded corners */
+  border-radius: 0.75rem; /* rounded corners */
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); /* soft shadow behind */
   transition: rotate 0.3s ease;
 }
@@ -2247,7 +2252,7 @@ ol.section-list li::marker {
    Each square sets its colour in about.html with style="--tile-color: ...",
    plus "--tile-text: ..." for dark text on light colours. */
 .interests {
-  --tile: 50px; /* square size (shrinks on narrow desktop windows, below) */
+  --tile: 3.125rem; /* square size (shrinks on narrow desktop windows, below) */
   display: grid;
   grid-template-columns: repeat(3, var(--tile)); /* 3 across */
   /* Same space between rows and columns; shrinks a little on narrow
@@ -2290,7 +2295,7 @@ ol.section-list li::marker {
    steadily with the window below ~850px wide (about 40px at 680px) */
 @media (min-width: 601px) {
   .interests {
-    --tile: min(50px, 5.9vw);
+    --tile: min(3.125rem, 5.9vw);
     /* Keeps the right-hand squares inside the text column even when
        grown to 2.2x (each side then sticks out 0.6 of a square), so
        there's always the page's normal side margin beside them */
@@ -2400,7 +2405,7 @@ ol.section-list li::marker {
 .about-collage {
   column-count: 3;
   column-gap: 0.5rem;
-  width: min(1000px, calc(100vw - 3rem));
+  width: min(62.5rem, calc(100vw - 3rem));
   margin: 0 0 0 50%; /* space above comes from .about-grid-band */
   transform: translateX(-50%);
   position: relative; /* lets the sticker sit on its corner */
@@ -2422,10 +2427,10 @@ ol.section-list li::marker {
    change them to move it. */
 .about-collage .about-sticker {
   position: absolute;
-  top: -63px;
-  left: -8px;
+  top: -3.9375rem;
+  left: -0.5rem;
   z-index: 1;
-  width: 96px;
+  width: 6rem;
   margin: 0;
   transform: rotate(0deg); /* change to tilt the pin */
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
@@ -2439,10 +2444,10 @@ ol.section-list li::marker {
    cause sideways scrolling on narrow screens. */
 .about-collage .about-stars {
   position: absolute;
-  bottom: -56px;
-  right: 110px;
+  bottom: -3.5rem;
+  right: 6.875rem;
   z-index: 1;
-  width: 135px;
+  width: 8.4375rem;
   margin: 0;
   /* Same shadow as the pin, so the white outlines show against the page */
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
@@ -2465,10 +2470,10 @@ ol.section-list li::marker {
 .about-photo-label {
   position: absolute;
   z-index: 2; /* above the pin and stars (z-index 1) */
-  left: 8px;
-  bottom: 8px;
-  max-width: calc(100% - 16px);
-  padding: 3px 6px;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  max-width: calc(100% - 1rem);
+  padding: 3px 0.375rem;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.75); /* slightly see-through white */
   color: var(--color-text); /* the site's charcoal, same as body text */
@@ -2555,7 +2560,7 @@ ol.section-list li::marker {
    screen it resets instantly (out of sight) and can play again on return. */
 .js .reveal {
   opacity: 0;
-  translate: 0 -12px;
+  translate: 0 -0.75rem;
 }
 
 .js .reveal.is-visible {
@@ -2579,7 +2584,7 @@ ol.section-list li::marker {
    is seen arriving on its own (script.js also spaces them 0.4s apart, set
    by data-reveal-step on the list in the HTML) */
 .js .takeaway-card.reveal {
-  translate: 0 -20px;
+  translate: 0 -1.25rem;
 }
 
 .js .takeaway-card.reveal.is-visible {
@@ -2654,23 +2659,23 @@ ol.section-list li::marker {
 
 .footer-icon :is(img, svg) {
   display: block;
-  height: 18px;
+  height: 1.125rem;
   width: auto;
 }
 
 /* Brand glyphs fill less of their SVG box than the file icon,
    so scale them up slightly to match visually */
 .footer-icon--brand :is(img, svg) {
-  height: 19.5px;
+  height: 1.21875rem;
 }
 
 /* Larger icons on the About page, keeping the same brand/file ratio */
 .about-social .footer-icon :is(img, svg) {
-  height: 22px;
+  height: 1.375rem;
 }
 
 .about-social .footer-icon--brand :is(img, svg) {
-  height: 24px;
+  height: 1.5rem;
 }
 
 /* Icon with a visible text label beside it (e.g. Resume) */
