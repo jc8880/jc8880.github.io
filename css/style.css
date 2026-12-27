@@ -115,9 +115,9 @@
 html {
   /* Large desktops: everything sized in rem (text, spacing, widths, images)
      grows with the window. Normal size (16px) up to 1600px wide, 18px at
-     1920px, and at most 20px from 2240px up. Change 125% to change the
+     1920px, and at most 21.6px from about 2500px up. Change 135% to change the
      maximum. So use rem, not px, for new sizes (1rem = 16px normally). */
-  font-size: clamp(100%, 37.5% + 0.625vw, 125%);
+  font-size: clamp(100%, 37.5% + 0.625vw, 135%);
   /* Paint the page background on the root too, so the browser
      never shows its own default canvas between pages */
   background-color: var(--color-bg);
