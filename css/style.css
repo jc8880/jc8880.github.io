@@ -132,6 +132,11 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.6;
+  /* Macs draw text slightly bolder by default, but can drop that while it
+     animates, so it seems to lose weight. This keeps the lighter smoothing
+     all the time. Only affects Macs. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; /* same, for Firefox */
 }
 
 img {
@@ -2604,18 +2609,6 @@ ol.section-list li::marker {
 
   .js .takeaway-card.reveal.is-visible {
     transition: opacity 0.7s ease-out var(--reveal-delay, 0s);
-  }
-}
-
-/* Standard-density monitors: browsers smooth text differently while it
-   fades, then switch back when the fade ends, which looks like a flash and
-   a change in thickness. will-change keeps the same smoothing throughout.
-   High-density screens (phones, most laptops) don't have the problem.
-   .interests is left out so its enlarged squares can still overlap
-   whatever is next to them. */
-@media (max-resolution: 1.49dppx) {
-  .js .reveal:not(.interests) {
-    will-change: opacity;
   }
 }
 
