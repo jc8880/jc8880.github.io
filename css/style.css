@@ -2607,6 +2607,18 @@ ol.section-list li::marker {
   }
 }
 
+/* Standard-density monitors: browsers smooth text differently while it
+   fades, then switch back when the fade ends, which looks like a flash and
+   a change in thickness. will-change keeps the same smoothing throughout.
+   High-density screens (phones, most laptops) don't have the problem.
+   .interests is left out so its enlarged squares can still overlap
+   whatever is next to them. */
+@media (max-resolution: 1.49dppx) {
+  .js .reveal:not(.interests) {
+    will-change: opacity;
+  }
+}
+
 /* ---------- 10. Footer ---------- */
 .site-footer {
   padding: 1rem 0;
