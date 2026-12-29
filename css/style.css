@@ -90,6 +90,8 @@
   --color-border: #e1e4e8;
   --color-sunquest-teal: #3cb6b3; /* Sunquest's teal: headings, list numbers and labels, captions */
   --color-faint: #b4b9be; /* light grey: "What's on this page", carousel count, project facts headings */
+  --arrow-size: 1.155rem; /* height of the main arrows: "Next up", carousels, image strips, video clips, connect links */
+  --arrow-opacity: 0.85; /* how see-through those arrows are (1 = solid), except the white ones on video clips */
 
   --font-body:
     "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -978,12 +980,11 @@ body.menu-open .site-nav.nav-under {
 
 .home-connect-arrow {
   width: auto;
-  height: 1.1rem; /* arrow size, same as the project pages' "Next up" link */
+  height: var(--arrow-size);
   position: relative;
   top: 0.06rem; /* capitals sit a little low in their line, so this centers the arrow on them */
   flex-shrink: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
-  transition: filter 0.2s;
 }
 
 /* Hover: heading turns purple, and the arrow goes back to its own
@@ -1304,13 +1305,13 @@ body.menu-open .site-nav.nav-under {
 
 /* Single column: the heading and small text line up with the carousel
    image's left edge. Same width as the image (.carousel-track), minus the
-   space each arrow takes up beside it (arrow 1.5rem + .carousel gap
+   space each arrow takes up beside it (arrow 1.525rem + .carousel gap
    0.9rem). Only sections with a carousel do this (its arrows sit beside
    the image), including Sunquest's Navigation; every other section runs
    between the page margins. */
 @media (max-width: 899px) {
   .carousel-intro {
-    width: min(480px, 100% - 4.8rem);
+    width: min(480px, 100% - 4.85rem);
     margin: 0 auto;
   }
 }
@@ -1419,7 +1420,7 @@ body.menu-open .site-nav.nav-under {
    Sketch's "Everything is on a 360° stage"). Phones: page margins. */
 @media (min-width: 601px) and (max-width: 899px) {
   .split-layout > div {
-    width: min(480px, 100% - 4.8rem);
+    width: min(480px, 100% - 4.85rem);
     margin-left: auto;
     margin-right: auto;
   }
@@ -1702,8 +1703,8 @@ body.menu-open .site-nav.nav-under {
   z-index: 2;
   top: 0.8125rem;
   left: 0.8125rem;
-  width: 0.976rem;
-  height: 1.1rem; /* same size as the project pages' "Next up" arrow */
+  width: calc(var(--arrow-size) * 118 / 133); /* arrow.svg's shape */
+  height: var(--arrow-size);
   background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
   /* Turns the purple arrow.svg white, with no outline */
   filter: brightness(0) invert(1);
@@ -2029,7 +2030,7 @@ ol.section-list li::marker {
   padding: 0.25rem;
   border: 0;
   background: none;
-  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em): 1.1rem tall, same as the project pages' "Next up" link */
+  font-size: 2rem; /* height of the button around the arrow */
   line-height: 1;
   cursor: pointer;
 }
@@ -2037,9 +2038,9 @@ ol.section-list li::marker {
 /* Arrows for the carousel and the scrolling image strip (both use
    .carousel-arrow): black, turning purple on mouse hover */
 .carousel-arrow .link-arrow {
+  height: var(--arrow-size);
   margin: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
-  transition: filter 0.2s;
 }
 
 /* Hover: back to arrow.svg's own purple (mouse only, so a tapped arrow
@@ -2497,9 +2498,27 @@ ol.section-list li::marker {
 /* Next arrow: beside the text, much bigger than other link arrows
    (0.55em), lowered so it stays centred on the text */
 .project-pager .link-arrow {
-  height: 1.1em;
+  height: var(--arrow-size);
   vertical-align: middle;
   margin-left: 0.4em;
+}
+
+/* The main arrows are slightly see-through, and solid on mouse hover */
+.project-pager .link-arrow,
+.carousel-arrow .link-arrow,
+.home-connect-arrow {
+  opacity: var(--arrow-opacity);
+  transition:
+    filter 0.2s,
+    opacity 0.2s;
+}
+
+@media (hover: hover) {
+  .project-pager a:hover .link-arrow,
+  .carousel-arrow:hover .link-arrow,
+  .home-connect-link:hover .home-connect-arrow {
+    opacity: 1;
+  }
 }
 
 /* Optional image above Takeaways (film.html), centred. A .photo-band
