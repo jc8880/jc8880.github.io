@@ -427,6 +427,8 @@ body.menu-open .site-nav.nav-under {
 
 /* ----- Settings -----
    --hero-height     raise or lower to move the project cards down or up
+   --hero-hold       short screens only: how far you scroll, once the bottom of
+                     the hero shows, before the project cards start to cover it
    --frame-side      white space left and right of the map: makes it as wide as
                      the project cards (62.5rem, see .project-grid)
 
@@ -455,6 +457,7 @@ body.menu-open .site-nav.nav-under {
    --panel-top/side  its position, worked out from the settings above */
 .hero {
   --hero-height: 35rem;
+  --hero-hold: 18rem;
   --frame-side: max(1.5rem, (100% - 62.5rem) / 2);
 
   --paper-opacity: 0.45;
@@ -511,9 +514,15 @@ body.menu-open .site-nav.nav-under {
   padding: calc(var(--hero-height) - var(--panel-height)) 0 0;
   text-align: center;
   background: #fff;
-  /* Stays pinned in place while the sections below scroll up over it */
+  /* Stays pinned in place while the sections below scroll up over it. If the
+     screen is too short to fit it all, it first scrolls until its bottom edge
+     shows, then pins. (--hero-full is its real height, set by script.js) */
+  --hero-cut-off: calc(var(--hero-full, var(--hero-height)) - 100svh);
   position: sticky;
-  top: 0;
+  top: min(0px, -1 * var(--hero-cut-off));
+  /* ...and holds still for --hero-hold of scrolling before the sections start
+     to cover it (less if only a sliver was cut off, none if it all fits) */
+  margin-bottom: clamp(0px, 6 * var(--hero-cut-off), var(--hero-hold));
 }
 
 @media (min-width: 601px) {

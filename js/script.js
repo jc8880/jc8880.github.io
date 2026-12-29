@@ -65,6 +65,8 @@ if (siteNav) {
   // Far enough to clear the nav, its background bar and the gap above it
   const hideDistance = () => siteNav.offsetHeight + 30;
   const isUnder = () => siteNav.classList.contains("nav-under");
+  // How far the hero scrolls before it pins (its sticky `top` in style.css)
+  const heroScroll = () => Math.max(0, -parseFloat(getComputedStyle(hero).top) || 0);
   const setUnder = (under) => siteNav.classList.toggle("nav-under", under);
 
   function setOffset(value, animate) {
@@ -108,8 +110,10 @@ if (siteNav) {
         if (offset) setOffset(0, false); // (leaves a slide-in that's still running alone)
       } else if (delta > 0) {
         upDistance = 0;
-        // Beneath the sections it just stays put; otherwise it moves up 1:1
-        if (!isUnder()) setOffset(Math.min(offset + delta, hideDistance()), false);
+        // Beneath the sections it moves only as far as the hero does (not at
+        // all, unless the screen is too short for the hero); otherwise 1:1
+        const next = isUnder() ? Math.min(y, heroScroll()) : offset + delta;
+        setOffset(Math.min(next, hideDistance()), false);
       } else if (delta < 0 && (upDistance -= delta) >= revealAfter) {
         if (isUnder() || offset > 0) reveal();
       }
@@ -122,17 +126,23 @@ if (siteNav) {
 
 // ---------- Home page: hide the hero once it's covered ----------
 // The hero stays pinned while the sections slide up over it. Once you've
-// scrolled past its height it's fully covered, so hide it. Otherwise a
+// scrolled past its height (and the space below it) it's fully covered, so hide it. Otherwise a
 // phone's overscroll bounce at the bottom of the page can briefly show it.
 const hero = document.querySelector(".hero");
 
 if (hero) {
   const updateHero = () => {
-    hero.classList.toggle("hero-covered", window.scrollY >= hero.offsetHeight);
+    const space = parseFloat(getComputedStyle(hero).marginBottom) || 0;
+    hero.classList.toggle("hero-covered", window.scrollY >= hero.offsetHeight + space);
   };
   updateHero();
   window.addEventListener("scroll", updateHero, { passive: true });
   window.addEventListener("resize", updateHero);
+
+  // Its real height, so style.css can let short screens scroll to its bottom
+  new ResizeObserver(() => {
+    hero.style.setProperty("--hero-full", `${hero.offsetHeight}px`);
+  }).observe(hero, { box: "border-box" });
 
   // The map effects are at the end of this file
   cutOutHeading(hero);
