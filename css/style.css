@@ -420,7 +420,7 @@ body.menu-open .site-nav.nav-under {
 
 /* ---------- 5. Hero ---------- */
 /* Home page intro: white text on a charcoal panel, over an illustrated map.
-   Phones: the panel is at the bottom, with the map above it.
+   Phones: the panel is near the bottom, with the map showing all around it.
    601px and up: the panel is in the middle, with the map on both sides.
    With a mouse, the map starts as a faint outline and the cursor uncovers its
    colour (setUpReveal in script.js); touch screens show all the colour. */
@@ -430,7 +430,8 @@ body.menu-open .site-nav.nav-under {
    --hero-hold       short screens only: how far you scroll, once the bottom of
                      the hero shows, before the project cards start to cover it
    --frame-side      white space left and right of the map: makes it as wide as
-                     the project cards (62.5rem, see .project-grid)
+                     the project cards (62.5rem, see .project-grid). None on
+                     phones, where the map reaches the screen's edges
 
    Map (the colour and outline versions line up exactly):
    --paper-opacity   how strong the paper texture is
@@ -444,6 +445,7 @@ body.menu-open .site-nav.nav-under {
                      image. Raise x to slide the map left, y to slide it up
                      (before the tilt)
    --art-top         how far down the box that spot sits
+   --art-shift       phones only: slides the maps right (negative for left)
 
    Panel:
    --panel-color     charcoal, same as the project cards
@@ -454,11 +456,13 @@ body.menu-open .site-nav.nav-under {
                      but never under 13.5rem, so the text still fits
    --panel-pad       space on either side of the text
    --panel-gap       white strips beside it (same as between the project cards)
-   --panel-top/side  its position, worked out from the settings above */
+   --panel-top/side/bottom  its position. On phones, side and bottom are the
+                     map showing around it: 1.5rem, the same as the space beside
+                     the project cards (.container) */
 .hero {
-  --hero-height: 35rem;
+  --hero-height: 36.5rem;
   --hero-hold: 18rem;
-  --frame-side: max(1.5rem, (100% - 62.5rem) / 2);
+  --frame-side: 0rem;
 
   --paper-opacity: 0.45;
   --art-opacity: 0.7;
@@ -467,7 +471,8 @@ body.menu-open .site-nav.nav-under {
   --art-rotate: 40deg;
   --art-focus-x: 53.6%;
   --art-focus-y: 53.3%;
-  --art-top: 25%; /* middle of the part above the panel */
+  --art-top: 31%; /* a little below the middle of the part above the panel */
+  --art-shift: 5.5rem;
 
   --panel-color: #2b2f36;
   --panel-solid: 93%;
@@ -476,7 +481,8 @@ body.menu-open .site-nav.nav-under {
   --panel-pad: 0.75rem;
   --panel-gap: 0rem;
   --panel-top: auto;
-  --panel-side: var(--frame-side);
+  --panel-side: 1.5rem;
+  --panel-bottom: 1.5rem;
 }
 
 /* Very small phones: the heading takes two lines, so the panel is taller */
@@ -489,12 +495,15 @@ body.menu-open .site-nav.nav-under {
 @media (min-width: 601px) {
   .hero {
     --hero-height: 28rem;
+    --frame-side: max(1.5rem, (100% - 62.5rem) / 2);
     --art-top: 50%;
+    --art-shift: 0rem;
     --panel-height: auto;
     --panel-width: max(13.5rem, (100% - 2 * var(--frame-side)) * 0.32);
     --panel-gap: 0.5rem;
     --panel-top: var(--frame);
     --panel-side: calc((100% - var(--panel-width)) / 2);
+    --panel-bottom: 0rem;
   }
 }
 
@@ -511,7 +520,8 @@ body.menu-open .site-nav.nav-under {
   justify-content: center;
   min-height: var(--hero-height);
   /* Centers the text on the panel */
-  padding: calc(var(--hero-height) - var(--panel-height)) 0 0;
+  padding: calc(var(--hero-height) - var(--panel-height) - var(--panel-bottom)) 0
+    var(--panel-bottom);
   text-align: center;
   background: #fff;
   /* Stays pinned in place while the sections below scroll up over it. If the
@@ -575,6 +585,13 @@ body.menu-open .site-nav.nav-under {
     rgb(0 0 0 / var(--outline-opacity));
 }
 
+/* Phones: no line down the sides, where the map meets the screen's edges */
+@media (max-width: 600px) {
+  .hero::after {
+    border-inline: none;
+  }
+}
+
 /* Holds both maps on white; "multiply" lets the paper show through it */
 .hero-art {
   background: #fff;
@@ -587,7 +604,7 @@ body.menu-open .site-nav.nav-under {
   content: "";
   position: absolute;
   top: var(--art-top);
-  left: 50%;
+  left: calc(50% + var(--art-shift));
   width: var(--art-size);
   aspect-ratio: 2600 / 2009; /* same as the images */
   transform-origin: var(--art-focus-x) var(--art-focus-y);
@@ -637,7 +654,7 @@ body.menu-open .site-nav.nav-under {
 .hero .container::before,
 .hero-panel {
   position: absolute;
-  inset: var(--panel-top) var(--panel-side) 0;
+  inset: var(--panel-top) var(--panel-side) var(--panel-bottom);
   height: var(--panel-height);
   z-index: -1;
 }
