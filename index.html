@@ -58,13 +58,13 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
-    <!-- Marks that JavaScript is on, so the "connect" section can start hidden
-         and fade in as it scrolls into view (see .reveal in css/style.css).
-         Without JavaScript it just shows normally. -->
+    <!-- Marks that JavaScript is on, so the hero can fade in as the page opens,
+         and the "connect" section as it scrolls into view (see section 9 of
+         css/style.css). Without JavaScript they just show normally. -->
     <script>
       document.documentElement.classList.add("js");
       // Resolves once the page-to-page fade (view transition) has finished,
-      // so the section only starts fading in after it (see script.js).
+      // so the hero only starts fading in after it (see script.js).
       window.revealReady = new Promise((resolve) => {
         if (!("onpagereveal" in window)) return resolve();
         addEventListener(
@@ -128,7 +128,7 @@
           </p>
         </div>
         <a href="#projects" class="hero-work-link">
-          View my work
+          <span class="hero-work-text">View my work</span>
           <!-- Same shape as icons/arrow.svg, turned to point down -->
           <svg class="hero-arrow" viewBox="0 0 118 133" aria-hidden="true">
             <path

@@ -147,6 +147,48 @@ if (hero) {
   // The map effects are at the end of this file
   cutOutHeading(hero);
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setUpReveal(hero);
+
+  // Fade the hero in (see section 9 of style.css), once the page-to-page fade
+  // has finished (window.revealReady is set in the page's <head>)
+  (window.revealReady || Promise.resolve()).then(() => {
+    void hero.offsetHeight; // apply the hidden start first, so it animates
+    hero.classList.add("is-in");
+    showCardsAfterHero();
+  });
+}
+
+// ---------- Home page: fade in the project cards after the hero ----------
+// They start together with "View my work" (its --in-delay in style.css sets
+// when), or as soon as the page is scrolled, so nobody scrolls down to an empty
+// space. They all fade in together, once, as soon as any are in view.
+function showCardsAfterHero() {
+  const link = document.querySelector(".hero > .hero-work-link");
+  const longestWait = 2.5; // seconds; safety net in case the link never animates
+  const scrolledPast = 40; // px; less than this doesn't count as scrolling
+  const grid = document.querySelector(".project-grid");
+  if (!grid) return;
+  const show = () => grid.classList.add("is-in");
+  if (!("IntersectionObserver" in window)) return show();
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    show();
+    observer.disconnect();
+  });
+  const start = () => {
+    clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+    observer.observe(grid);
+  };
+  const onScroll = () => {
+    if (window.scrollY > scrolledPast) start();
+  };
+  const timer = setTimeout(start, longestWait * 1000);
+  link?.addEventListener("transitionstart", start, { once: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll(); // in case it opened partway down the page
+  // Back button to a page left mid-wait: don't make them wait again
+  window.addEventListener("pageshow", (event) => event.persisted && start());
 }
 
 // ---------- Interests: scroll wave ----------

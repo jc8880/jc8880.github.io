@@ -585,6 +585,13 @@ body.menu-open .site-nav.nav-under {
     rgb(0 0 0 / var(--outline-opacity));
 }
 
+/* The paper and the line sit furthest back, so the white strips beside the
+   panel cover the line (the maps are see-through, so it still shows there) */
+.hero::before,
+.hero::after {
+  z-index: -2;
+}
+
 /* Phones: no line down the sides, where the map meets the screen's edges */
 @media (max-width: 600px) {
   .hero::after {
@@ -632,9 +639,10 @@ body.menu-open .site-nav.nav-under {
    set there. */
 .hero-cover {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  /* 1px past each edge, so no colour peeks out while the map drifts in */
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
 }
 
 /* With a mouse, no colour shows until the cover is in place */
@@ -752,6 +760,30 @@ body.menu-open .site-nav.nav-under {
 
 .hero-work-link:hover {
   color: #b9b8ec; /* light purple: the accent purple is too dark to read here */
+}
+
+/* Underline that grows from left to right on hover (or keyboard focus), and
+   shrinks back after. It takes the link's colour. */
+.hero-work-text {
+  padding-bottom: 0.15rem; /* space between the text and the line */
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+@media (hover: hover) {
+  .hero-work-link:hover .hero-work-text {
+    background-size: 100% 1px;
+  }
+}
+
+.hero-work-link:focus-visible .hero-work-text {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-work-text {
+    transition: none;
+  }
 }
 
 /* Takes the link's colour */
@@ -2434,11 +2466,19 @@ ol.section-list li::marker {
 }
 
 /* Bottom of each project page, above the footer:
-   a single "Next: ..." link, centred. */
+   a single "Next: ..." link, centred. On the About page, Work
+   and About links instead. */
 .project-pager {
   display: flex;
   justify-content: center;
+  gap: 2.5rem; /* between the About page's two links (same as in the nav) */
   text-align: center;
+}
+
+/* About page: its two links sit a little lower, closer to the footer */
+.about-page .project-pager {
+  position: relative;
+  top: 2rem;
 }
 
 /* Next arrow: beside the text, much bigger than other link arrows
@@ -2771,7 +2811,7 @@ ol.section-list li::marker {
 
 /* Each photo plus its label */
 .about-photo {
-  position: relative; /* the label sits in its bottom-left corner */
+  position: relative; /* the label sits in one of its corners */
   margin: 0 0 0.5rem;
   break-inside: avoid;
 }
@@ -2797,6 +2837,14 @@ ol.section-list li::marker {
     opacity 0.2s ease,
     transform 0.2s ease;
   pointer-events: none;
+}
+
+/* About page collage: top-right corner instead */
+.about-collage .about-photo-label {
+  top: 0.5rem;
+  right: 0.5rem;
+  bottom: auto;
+  left: auto;
 }
 
 .about-photo.show-label .about-photo-label {
@@ -2915,6 +2963,112 @@ ol.section-list li::marker {
 
   .js .takeaway-card.reveal.is-visible {
     transition: opacity 0.7s ease-out var(--reveal-delay, 0s);
+  }
+}
+
+/* Home page hero: the same fade and drift but slower, one piece after another: the map
+   and panel together, then each line of text. It plays once, when the page
+   opens (.is-in is added by script.js). The pieces are animated separately
+   because they blend with each other (see "Hero"); don't animate .container
+   itself, or the panel's white strips would cover the panel. */
+.js .hero::before,
+.js .hero::after,
+.js .hero-art,
+.js .hero-panel,
+.js .hero .container > .project-title,
+.js .hero-panel-text > .project-tagline,
+.js .hero .container > p:last-child,
+.js .hero > .hero-work-link {
+  opacity: 0;
+  translate: 0 -0.75rem;
+}
+
+/* The white strips beside the panel drift with the map but stay solid, so the
+   map never shows in the gaps */
+.js .hero .container::before {
+  translate: 0 -0.75rem;
+}
+
+.js .hero.is-in::before,
+.js .hero.is-in::after,
+.js .hero.is-in .hero-art,
+.js .hero.is-in .container::before,
+.js .hero.is-in .hero-panel,
+.js .hero.is-in .container > .project-title,
+.js .hero.is-in .hero-panel-text > .project-tagline,
+.js .hero.is-in .container > p:last-child,
+.js .hero.is-in > .hero-work-link {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 0.4s ease-out var(--in-delay, 0s),
+    translate 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--in-delay, 0s),
+    color 0.2s; /* the link's hover */
+}
+
+/* When each piece starts: the map and panel, the lines of text 0.1s
+   apart, then "View my work" after a pause (the project cards start with it) */
+.hero::before,
+.hero::after,
+.hero-art,
+.hero .container::before,
+.hero-panel {
+  --in-delay: 0s;
+}
+
+.hero .container > .project-title {
+  --in-delay: 0.3s;
+}
+
+.hero-panel-text > .project-tagline {
+  --in-delay: 0.4s;
+}
+
+.hero .container > p:last-child {
+  --in-delay: 0.5s;
+}
+
+.hero > .hero-work-link {
+  --in-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero::before,
+  .js .hero::after,
+  .js .hero-art,
+  .js .hero .container::before,
+  .js .hero-panel,
+  .js .hero .container > .project-title,
+  .js .hero-panel-text > .project-tagline,
+  .js .hero .container > p:last-child,
+  .js .hero > .hero-work-link {
+    translate: none; /* fade only, no movement */
+  }
+}
+
+/* Home page project cards: the same, but quicker and drifting up. They all move
+   together, one time only, at the same moment as "View my work" (.is-in is added
+   to the grid by script.js). The hover (transform and box-shadow, see
+   "Projects") always responds straight away. */
+.js .project-card {
+  opacity: 0;
+  translate: 0 0.75rem;
+  overflow-anchor: none; /* or refreshing opens the page scrolled by the 0.75rem */
+}
+
+.js .project-grid.is-in .project-card {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 0.25s ease-out,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s ease,
+    box-shadow 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .project-card {
+    translate: none; /* fade only, no movement */
   }
 }
 
