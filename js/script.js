@@ -624,7 +624,8 @@ function cutOutHeading(hero) {
 //   circuit true: the track is a closed loop, with the cars spread evenly around it
 //   under   (circuits) where the track passes under itself: the line of the part on
 //           top, its width, and the stretch that goes under, as shares of a lap
-//   tunnel  hides the squares where the track goes through a tube or building, or under a bridge
+//   tunnel  hides the squares where the track goes through a tube or building, or under a bridge.
+//           Tunnels that cross each other go in separate items of a list
 function addVehicles(hero) {
   const size = 13; // of each square, in map pixels (unless it has its own size)
   const rest = 0.06; // share of each trip spent stopped at the end
@@ -665,24 +666,26 @@ function addVehicles(hero) {
       "884,1092 888,1083 891,1073 891,1067 889,1052 880,1029 877,1018 877,1007 882,993 " +
       "887,986 894,980 922,959 930,954 936,952 943,952 964,956 971,959 976,965 978,972 " +
       "976,979 971,985 Z" },
-    // Rafts on the river: up the ramp, through the mountain and back around, going
-    // under the buildings and bridges on the way
+    // Rafts on the river: up the ramp, down through the mountain, around the loop
+    // below it, then back through the mountain (crossing under the first pass) and on
     { color: "#5756a4", cars: 3, round: true, long: 11, wide: 11, speed: 35, circuit: true,
-      under: { path: "M1415,1436 1419,1455 1419,1466 1414,1478 1406,1486", width: 18, from: 0.74, to: 0.8 },
-      tunnel:
-        "M1550,1265 1568,1275 M1630,1174 1573,1169 M1289,1220 1276,1212 1250,1192 " +
-        "M1230,1287 1222,1304 1221,1322 M1270,1327 1280,1296 1324,1250 1346,1246 " +
-        "1351,1254 M1504,1453 1509,1433 M1524,1385 1528,1365",
+      under: { path: "M1415,1436 1419,1455 1419,1466 1414,1478 1406,1486", width: 18, from: 0.748, to: 0.806 },
+      tunnel: [
+        "M1550,1265 1568,1275 M1630,1174 1573,1169 M1289,1220 1293,1234 1292,1252 " +
+        "1284,1284 1273,1310 1270,1327 M1222,1321 1222,1304 1230,1287 " +
+        "M1504,1453 1509,1433 M1524,1385 1528,1365",
+        "M1250,1192 1262,1200 1265,1212 1270,1226 1282,1240 1304,1248 1324,1250 1346,1246 1351,1254",
+      ],
       path:
         "M1504,1252 1518,1253 1532,1256 1560,1270 1576,1276 1599,1284 1613,1287 1620,1288 " +
         "1634,1287 1642,1285 1654,1280 1664,1273 1672,1262 1677,1248 1678,1232 1676,1215 " +
         "1671,1201 1663,1190 1652,1181 1646,1178 1632,1174 1613,1171 1480,1164 1364,1155 " +
         "1319,1154 1300,1155 1290,1158 1282,1163 1277,1171 1275,1176 1275,1188 1278,1200 " +
-        "1289,1220 1288,1220 1285,1218 1256,1195 1250,1192 1246,1193 1243,1197 1238,1208 " +
-        "1235,1222 1230,1280 1222,1304 1221,1328 1215,1360 1215,1385 1218,1399 1224,1410 " +
-        "1228,1414 1233,1417 1244,1422 1250,1422 1256,1422 1262,1420 1272,1414 1276,1410 " +
-        "1284,1399 1286,1394 1288,1383 1286,1372 1284,1366 1270,1332 1270,1319 1272,1312 " +
-        "1275,1304 1280,1296 1301,1274 1324,1256 1332,1252 1339,1250 1345,1250 1349,1252 " +
+        "1289,1220 1293,1234 1292,1252 1284,1284 1273,1310 1270,1319 1270,1332 1284,1366 " +
+        "1286,1372 1288,1383 1286,1394 1284,1399 1276,1410 1272,1414 1262,1420 1256,1422 " +
+        "1250,1422 1244,1422 1233,1417 1228,1414 1224,1410 1218,1399 1215,1385 1215,1360 " +
+        "1221,1328 1222,1304 1230,1280 1235,1222 1238,1208 1243,1197 1246,1193 1250,1192 " +
+        "1262,1200 1265,1212 1270,1226 1282,1240 1304,1248 1324,1250 1345,1250 1349,1252 " +
         "1351,1257 1352,1264 1353,1280 1352,1296 1349,1334 1350,1345 1352,1350 1358,1358 " +
         "1363,1361 1380,1370 1394,1379 1398,1382 1404,1390 1408,1400 1411,1424 1419,1448 " +
         "1421,1463 1419,1473 1415,1482 1412,1486 1408,1489 1399,1492 1389,1492 1383,1490 " +
@@ -730,9 +733,13 @@ function addVehicles(hero) {
     const { round, loop, circuit, tunnel, under } = track;
     // A group of cars that disappears along a line (d) of the given width. Cuts
     // the line's shape out with a clip path: a mask looks the same but is much
-    // slower, as it's redrawn at full size every frame.
-    const makeGroup = (id, d, width) => {
-      const group = make("g", { fill: color }, svg);
+    // slower, as it's redrawn at full size every frame. A list of lines nests one
+    // group per item, as shapes that overlap in one clip path cancel each other out.
+    const makeGroup = (id, d, width, parent = svg) => {
+      if (Array.isArray(d)) {
+        return d.reduce((outer, line, n) => makeGroup(`${id}-${n}`, line, width, outer), parent);
+      }
+      const group = make("g", { fill: color }, parent);
       if (!d) return group;
       const clip = make("clipPath", { id }, svg);
       const holes = d.split("M").filter(Boolean).map((line) => outline(line, width / 2));
