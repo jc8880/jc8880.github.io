@@ -324,8 +324,13 @@ const setClipPlaying = (photo, playing) => {
   else video.pause();
 };
 collagePhotos.forEach((photo) => {
-  photo.addEventListener("mouseenter", () => setClipPlaying(photo, true));
-  photo.addEventListener("mouseleave", () => setClipPlaying(photo, false));
+  // Mouse only: phones also send these on a tap, which can use up the first tap
+  photo.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") setClipPlaying(photo, true);
+  });
+  photo.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") setClipPlaying(photo, false);
+  });
   photo.addEventListener("click", () => {
     if (window.matchMedia("(hover: hover)").matches) return; // mouse: hover handles it
     const show = !photo.classList.contains("show-label");
@@ -481,24 +486,33 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
     : null;
 
   const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  // The slide an arrow is still gliding to, so a quick second tap moves on from
+  // there instead of being lost. Forgotten on arrival, or if the visitor swipes.
+  let target = null;
+  const forget = () => (target = null);
+  const goBy = (step) => goTo((target ?? current()) + step);
   const goTo = (i) => {
     const index = Math.max(0, Math.min(slides.length - 1, i));
+    target = index;
     track.scrollTo({ left: index * track.clientWidth });
   };
   const update = () => {
     const i = current();
+    if (target !== null && Math.abs(track.scrollLeft - target * track.clientWidth) < 2) forget();
     prev.disabled = i <= 0;
     next.disabled = i >= slides.length - 1;
     if (count) count.textContent = `${i + 1} / ${slides.length}`;
   };
 
-  prev.addEventListener("click", () => goTo(current() - 1));
-  next.addEventListener("click", () => goTo(current() + 1));
+  prev.addEventListener("click", () => goBy(-1));
+  next.addEventListener("click", () => goBy(1));
   track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goBy(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goBy(1); }
   });
   track.addEventListener("scroll", update, { passive: true });
+  ["pointerdown", "wheel"].forEach((type) => track.addEventListener(type, forget, { passive: true }));
+  window.addEventListener("resize", forget);
   update();
 });
 

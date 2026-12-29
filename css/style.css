@@ -152,6 +152,16 @@ a {
   text-decoration: none;
 }
 
+/* Phones: quick taps on these count as separate taps, not a double-tap zoom
+   (pinch zoom still works). Hover effects also belong inside
+   "@media (hover: hover)": otherwise a phone can use up the first tap on them. */
+a,
+button,
+.interest,
+.about-photo {
+  touch-action: manipulation;
+}
+
 ul {
   list-style: none;
 }
@@ -413,8 +423,10 @@ body.menu-open .site-nav.nav-under {
   transition: color 0.2s;
 }
 
-.page-contents-list a:hover {
-  color: var(--color-accent); /* purple */
+@media (hover: hover) {
+  .page-contents-list a:hover {
+    color: var(--color-accent); /* purple */
+  }
 }
 
 /* Where its links land: each link points at a section's heading (the id
@@ -775,8 +787,10 @@ body.menu-open .site-nav.nav-under {
   transition: color 0.2s;
 }
 
-.hero-work-link:hover {
-  color: #b9b8ec; /* light purple: the accent purple is too dark to read here */
+@media (hover: hover) {
+  .hero-work-link:hover {
+    color: #b9b8ec; /* light purple: the accent purple is too dark to read here */
+  }
 }
 
 /* Underline that grows from left to right on hover (or keyboard focus), and
@@ -877,23 +891,31 @@ body.menu-open .site-nav.nav-under {
    Cards are at most ~496px wide (grid max-width 1000px), so 1.5% is
    about 3.7px per side at most: less than half the 0.5rem (8px) gap,
    so a card never touches its neighbors. */
-.project-card:hover,
 .project-card:focus-visible {
   z-index: 1;
   transform: scale(1.015);
 }
 
-.project-card:hover {
-  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.28);
+@media (hover: hover) {
+  .project-card:hover {
+    z-index: 1;
+    transform: scale(1.015);
+    box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.28);
+  }
 }
 
 .project-card .project-image {
   transition: transform 0.4s ease;
 }
 
-.project-card:hover .project-image,
 .project-card:focus-visible .project-image {
   transform: scale(1.06);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-image {
+    transform: scale(1.06);
+  }
 }
 
 .project-card:focus-visible {
@@ -989,12 +1011,14 @@ body.menu-open .site-nav.nav-under {
 
 /* Hover: heading turns purple, and the arrow goes back to its own
    purple (arrow.svg is drawn in the accent colour) */
-.home-connect-link:hover .about-connect {
-  color: var(--color-accent);
-}
+@media (hover: hover) {
+  .home-connect-link:hover .about-connect {
+    color: var(--color-accent);
+  }
 
-.home-connect-link:hover .home-connect-arrow {
-  filter: none;
+  .home-connect-link:hover .home-connect-arrow {
+    filter: none;
+  }
 }
 
 /* ---------- 7. Project pages ---------- */
@@ -3195,8 +3219,10 @@ ol.section-list li::marker {
   font-weight: 600;
 }
 
-.footer-icon:hover {
-  color: var(--color-accent); /* purple on hover */
+@media (hover: hover) {
+  .footer-icon:hover {
+    color: var(--color-accent); /* purple on hover */
+  }
 }
 
 /* ---------- 11. Responsive (mobile) ---------- */
