@@ -977,8 +977,10 @@ body.menu-open .site-nav.nav-under {
 }
 
 .home-connect-arrow {
-  width: 0.85rem; /* arrow size */
-  height: auto;
+  width: auto;
+  height: 1.1rem; /* arrow size, same as the project pages' "Next up" link */
+  position: relative;
+  top: 0.06rem; /* capitals sit a little low in their line, so this centers the arrow on them */
   flex-shrink: 0;
   filter: brightness(0); /* turns the purple arrow.svg black */
   transition: filter 0.2s;
@@ -1700,8 +1702,8 @@ body.menu-open .site-nav.nav-under {
   z-index: 2;
   top: 0.8125rem;
   left: 0.8125rem;
-  width: 0.9rem;
-  height: 1rem;
+  width: 0.976rem;
+  height: 1.1rem; /* same size as the project pages' "Next up" arrow */
   background: url("../assets/images/icons/arrow.svg") center / contain no-repeat;
   /* Turns the purple arrow.svg white, with no outline */
   filter: brightness(0) invert(1);
@@ -2027,7 +2029,7 @@ ol.section-list li::marker {
   padding: 0.25rem;
   border: 0;
   background: none;
-  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em) */
+  font-size: 2rem; /* sets the arrow size (.link-arrow is 0.55em): 1.1rem tall, same as the project pages' "Next up" link */
   line-height: 1;
   cursor: pointer;
 }
@@ -2104,10 +2106,6 @@ ol.section-list li::marker {
     grid-column: 3;
     grid-row: 2;
     justify-self: start;
-  }
-
-  .carousel-arrow {
-    font-size: 1.75rem; /* slightly smaller arrows */
   }
 }
 
@@ -2445,8 +2443,8 @@ ol.section-list li::marker {
 /* Slightly bigger arrow in the caption under a "--text-left" main image
    (film.html's "Watch on YouTube") */
 .project-main-image--text-left + .project-caption .link-arrow {
-  height: 0.75em;
-  vertical-align: -0.05em; /* keeps the bigger arrow centered on the text */
+  height: 0.789rem; /* same size as the home page's "View my work" arrow */
+  vertical-align: -0.11em; /* keeps the bigger arrow centered on the text */
 }
 
 /* Park sketch main image: the PNG (3300 x 2550) has a white border
@@ -3112,11 +3110,18 @@ ol.section-list li::marker {
   font-size: 0.9rem;
   white-space: nowrap; /* always one line */
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
-.copy-email:hover {
-  opacity: 0.85;
+/* Fills in purple with white text (mouse only, so it doesn't stay filled
+   after a tap on a phone) */
+@media (hover: hover) {
+  .copy-email:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
 }
 
 /* Social icons on the About page, under the contact line */

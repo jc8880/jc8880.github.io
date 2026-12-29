@@ -697,7 +697,7 @@ function addVehicles(hero) {
         "1469,1300 1466,1288 1466,1283 1468,1272 1473,1264 1476,1261 1484,1255 1488,1254 " +
         "1498,1252 Z" },
     // Monorail (the site's charcoal); goes through both wings of the white building
-    { color: "#2b2f36", cars: 4, long: 28, wide: 8, gap: 31, speed: 120, loop: true,
+    { color: "#2b2f36", cars: 3, long: 38, wide: 8, gap: 41, speed: 120, loop: true,
       tunnel: "M1715,1667 1804,1667 M2116,1667 2201,1667",
       path: "M200,1746 Q320,1668 440,1667 L2426,1668" },
   ];
