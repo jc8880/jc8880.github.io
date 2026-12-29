@@ -99,6 +99,7 @@
   --text-width: 37.8125rem; /* text column: hero, project intros, About page */
   --note-width: 41ch; /* small text under section headings (.section-note) */
   --caption-width: 62ch; /* image captions */
+  --frame: 3.5rem; /* height of the nav's bar: white space around the home page map */
   --nav-height: 5.5rem; /* space reserved for the floating nav */
   --radius: 0.5rem;
 }
@@ -231,6 +232,12 @@ section {
    hero itself so the links stay clickable (class added by script.js) */
 .site-nav.nav-under {
   z-index: 1;
+}
+
+/* No white bar behind the nav while it's beneath the sections: it sits on
+   the white space above the hero's map */
+body:not(.menu-open) .site-nav.nav-under::before {
+  display: none;
 }
 
 /* The open mobile menu always sits on top of everything */
@@ -412,16 +419,107 @@ body.menu-open .site-nav.nav-under {
    goes on the .section-heading); see "Section heading" further down. */
 
 /* ---------- 5. Hero ---------- */
-/* Laid out exactly like the top of the About page (same classes:
-   .project-title, .project-tagline, then a short line), centered. The
-   short text's second line is the "Explore my work below" link. */
+/* Home page intro: white text on a charcoal panel, over an illustrated map.
+   Phones: the panel is at the bottom, with the map above it.
+   601px and up: the panel is in the middle, with the map on both sides.
+   With a mouse, the map starts as a faint outline and the cursor uncovers its
+   colour (setUpReveal in script.js); touch screens show all the colour. */
+
+/* ----- Settings -----
+   --hero-height     raise or lower to move the project cards down or up
+   --frame-side      white space left and right of the map: makes it as wide as
+                     the project cards (62.5rem, see .project-grid)
+
+   Map (the colour and outline versions line up exactly):
+   --paper-opacity   how strong the paper texture is
+   --art-opacity     how strong the colour map is
+   --outline-opacity how strong the outline map, and the line around it, is
+   --art-size        zoom (the maps' width). 87.5rem is for desktop; the rest
+                     keeps small windows filled, where the box is taller for
+                     its width
+   --art-rotate      tilt; negative is counterclockwise
+   --art-focus-x/y   the spot on the map to center on, as % across and down the
+                     image. Raise x to slide the map left, y to slide it up
+                     (before the tilt)
+   --art-top         how far down the box that spot sits
+
+   Panel:
+   --panel-color     charcoal, same as the project cards
+   --panel-solid     how solid it is; lower shows more map through it
+   --panel-veil      how white "My name is Josh" is; lower shows more map in it
+   --panel-height    phones only; wider screens use the map's full height
+   --panel-width     wider screens only: 0.32 is its share of the map's width,
+                     but never under 13.5rem, so the text still fits
+   --panel-pad       space on either side of the text
+   --panel-gap       white strips beside it (same as between the project cards)
+   --panel-top/side  its position, worked out from the settings above */
 .hero {
-  padding-top: var(--nav-height); /* same as .project-page */
-  padding-bottom: 1rem;
+  --hero-height: 35rem;
+  --frame-side: max(1.5rem, (100% - 62.5rem) / 2);
+
+  --paper-opacity: 0.45;
+  --art-opacity: 0.7;
+  --outline-opacity: 0.04;
+  --art-size: min(87.5rem, 56rem + 75vw);
+  --art-rotate: 40deg;
+  --art-focus-x: 53.6%;
+  --art-focus-y: 53.3%;
+  --art-top: 25%; /* middle of the part above the panel */
+
+  --panel-color: #2b2f36;
+  --panel-solid: 93%;
+  --panel-veil: 82%;
+  --panel-height: 16rem;
+  --panel-pad: 0.75rem;
+  --panel-gap: 0rem;
+  --panel-top: auto;
+  --panel-side: var(--frame-side);
+}
+
+/* Very small phones: the heading takes two lines, so the panel is taller */
+@media (max-width: 340px) {
+  .hero {
+    --panel-height: 18.5rem;
+  }
+}
+
+@media (min-width: 601px) {
+  .hero {
+    --hero-height: 28rem;
+    --art-top: 50%;
+    --panel-height: auto;
+    --panel-width: max(13.5rem, (100% - 2 * var(--frame-side)) * 0.32);
+    --panel-gap: 0.5rem;
+    --panel-top: var(--frame);
+    --panel-side: calc((100% - var(--panel-width)) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    --panel-pad: 1rem;
+  }
+}
+
+/* ----- Layout ----- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--hero-height);
+  /* Centers the text on the panel */
+  padding: calc(var(--hero-height) - var(--panel-height)) 0 0;
   text-align: center;
+  background: #fff;
   /* Stays pinned in place while the sections below scroll up over it */
   position: sticky;
   top: 0;
+}
+
+@media (min-width: 601px) {
+  .hero {
+    padding: var(--nav-height) 0 calc(var(--nav-height) - var(--frame));
+  }
 }
 
 /* Hidden once the sections have fully covered it (class added by
@@ -438,44 +536,226 @@ body.menu-open .site-nav.nav-under {
   background: var(--color-bg);
 }
 
-/* Home page intro and About page: a centered text column
-   (--text-width + the container's 1.5rem side padding) */
-.hero .container,
-.about-page .container {
-  max-width: calc(var(--text-width) + 3rem);
+/* ----- Map -----
+   From back to front: paper texture (.hero::before), colour map
+   (.hero-art::before), white cover (.hero-cover), outline map
+   (.hero-art::after), and a line around it all (.hero::after) */
+.hero::before,
+.hero::after,
+.hero-art {
+  position: absolute;
+  inset: var(--frame) var(--frame-side) 0;
+  z-index: -1; /* behind the text */
+  pointer-events: none;
 }
 
-/* Link at the end of an intro's short text, in black (instead
-   of the default purple link colour): "Explore my work below" on the home
-   page, "Let's connect!" on the About page */
-.hero-link {
-  color: #000;
+.hero::before {
+  --fade: rgb(255 255 255 / calc(1 - var(--paper-opacity)));
+  content: "";
+  background:
+    linear-gradient(var(--fade), var(--fade)),
+    url("../assets/images/hero-pexels_paperbackground.webp") center / cover,
+    #fff;
+}
+
+/* As faint and as thick as the outline map's own lines (0.00106 of the map's
+   width; the 0.5px rounds it to the nearest whole pixel) */
+.hero::after {
+  content: "";
+  border: max(1px, calc(var(--art-size) * 0.00106 + 0.5px)) solid
+    rgb(0 0 0 / var(--outline-opacity));
+}
+
+/* Holds both maps on white; "multiply" lets the paper show through it */
+.hero-art {
+  background: #fff;
+  mix-blend-mode: multiply;
+  overflow: hidden; /* the tilted maps reach past the box */
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+  position: absolute;
+  top: var(--art-top);
+  left: 50%;
+  width: var(--art-size);
+  aspect-ratio: 2600 / 2009; /* same as the images */
+  transform-origin: var(--art-focus-x) var(--art-focus-y);
+  transform: translate(calc(-1 * var(--art-focus-x)), calc(-1 * var(--art-focus-y)))
+    rotate(var(--art-rotate));
+}
+
+.hero-art::before {
+  background: url("../assets/images/hero-maprecolour.webp") center / 100% 100% no-repeat;
+  opacity: var(--art-opacity);
+}
+
+/* Faded by a see-through white layer rather than opacity, so that "darken"
+   can merge its lines with the colour map's instead of doubling them up */
+.hero-art::after {
+  --fade: rgb(255 255 255 / calc(1 - var(--outline-opacity)));
+  background:
+    linear-gradient(var(--fade), var(--fade)),
+    url("../assets/images/hero-mapoutline.webp") center / 100% 100% no-repeat,
+    #fff;
+  mix-blend-mode: darken;
+}
+
+/* The white cover the cursor clears, added by script.js. The oval's size is
+   set there. */
+.hero-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* With a mouse, no colour shows until the cover is in place */
+@media (hover: hover) and (pointer: fine) {
+  .hero:not(.cover-ready) .hero-art::before {
+    visibility: hidden;
+  }
+}
+
+/* ----- Panel -----
+   "My name is Josh" is cut out of the panel, so the map behind shows faintly
+   inside its letters. script.js (cutOutHeading) adds two copies of the panel
+   (.hero-panel) that blend with the map, each with an invisible copy of the
+   intro so the heading lands in the same spot:
+   1. --darken ("multiply") darkens the map everywhere but in the letters
+   2. --tint ("screen") adds the charcoal, and whitens the letters */
+.hero .container::before,
+.hero-panel {
+  position: absolute;
+  inset: var(--panel-top) var(--panel-side) 0;
+  height: var(--panel-height);
+  z-index: -1;
+}
+
+/* The white strips, and a plain panel in case script.js hasn't run */
+.hero .container::before {
+  content: "";
+  background: var(--panel-color);
+  box-shadow:
+    calc(-1 * var(--panel-gap)) 0 #fff,
+    var(--panel-gap) 0 #fff;
+}
+
+.hero.has-cutout .container::before {
+  background: none;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-panel--darken {
+  color: #fff;
+  background: color-mix(in srgb, #000 var(--panel-solid), #fff);
+  mix-blend-mode: multiply;
+}
+
+.hero-panel--tint {
+  color: color-mix(in srgb, #fff var(--panel-veil), #000);
+  background: color-mix(in srgb, var(--panel-color) var(--panel-solid), #000);
+  mix-blend-mode: screen;
+}
+
+/* Only the heading shows in the copies... */
+.hero-panel > .hero-work-link,
+.hero-panel-text > :not(.project-tagline) {
+  visibility: hidden;
+}
+
+/* ...and it's see-through in the real intro (still there for selecting and
+   screen readers) */
+.hero.has-cutout .container > .project-tagline {
+  color: transparent;
+}
+
+/* ----- Text -----
+   .hero-panel-text is the copy of .container inside each .hero-panel; they
+   need the same sizes so the headings line up */
+.hero .container {
+  width: calc(100% - 2 * var(--panel-side));
+  max-width: none;
+}
+
+.hero .container,
+.hero-panel-text {
+  padding: 0 var(--panel-pad);
+}
+
+.hero-panel-text {
+  opacity: 0.999; /* stops coloured fringes on the letters (Windows) */
+}
+
+.hero .container > * {
+  color: #fff;
+}
+
+.hero .project-tagline {
+  text-wrap: balance; /* even lines */
+}
+
+.hero .container > p:last-child,
+.hero-panel-text > p:last-child {
+  max-width: 24rem;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* "View my work" and its arrow. margin-top is the space above it; the padding
+   makes it easier to tap. */
+.hero-work-link {
+  align-self: center;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  color: #fff;
+  font-size: 0.9rem; /* the small text size */
+  line-height: 1.4;
+  text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s;
 }
 
-/* "Explore my work below": the small text size, below the 1rem line above */
-.hero .hero-link {
-  font-size: 0.9rem;
+.hero-work-link:hover {
+  color: #b9b8ec; /* light purple: the accent purple is too dark to read here */
 }
 
-.hero-link:hover {
-  color: var(--color-accent); /* purple on hover */
+/* Takes the link's colour */
+.hero-arrow {
+  display: block;
+  width: 0.7rem; /* arrow size */
+  margin: 0.4rem auto 0;
+  rotate: 90deg; /* points down */
 }
 
-/* "Let's connect!" on the About page: always purple, no hover change */
-.about-page .hero-link {
+/* ----- About page intro -----
+   A centered text column (--text-width + the container's 1.5rem side padding),
+   ending with the "Let's connect!" link */
+.about-page .container {
+  max-width: calc(var(--text-width) + 3rem);
+}
+
+.hero-link {
   color: var(--color-accent);
-  transition: none;
+  white-space: nowrap;
 }
 
 /* ---------- 6. Projects ---------- */
 .projects {
-  /* Cancel the nav offset so "Explore my work" lands exactly at the top of
-     this section; the section's own top padding keeps the cards clear of the nav
-     (4rem = 64px, just more than the nav bar's height) */
-  scroll-margin-top: calc(-1 * var(--nav-height));
-  padding-top: 4rem;
+  /* --cards-gap is the white space above the cards. "View my work" lands
+     with the cards 4rem (64px) from the top of the screen, just clear of the
+     nav bar, whatever the gap is. */
+  --cards-gap: var(--frame);
+  padding-top: var(--cards-gap);
+  scroll-margin-top: calc(4rem - var(--cards-gap) - var(--nav-height));
 }
 
 /* Two columns; extra projects just add new rows.

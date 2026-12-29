@@ -16,16 +16,29 @@
          Slack, messages). Images: assets/images/previews (1200 x 630) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Josh Chin - portfolio" />
-    <meta property="og:description" content="I have a background in creative production, web design, and user experience." />
+    <meta
+      property="og:description"
+      content="I have a background in creative production, web design, and user experience."
+    />
     <meta property="og:url" content="https://jc8880.github.io/" />
-    <meta property="og:image" content="https://jc8880.github.io/assets/images/previews/home.jpg" />
+    <meta
+      property="og:image"
+      content="https://jc8880.github.io/assets/images/previews/home.jpg"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Josh Chin - portfolio, beside an illustrated theme park map" />
+    <meta
+      property="og:image:alt"
+      content="Josh Chin - portfolio, beside an illustrated theme park map"
+    />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Icon for browser tabs and phone home screens (same file for both) -->
-    <link rel="icon" type="image/png" href="assets/images/icons/site-icon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/images/icons/site-icon.png"
+    />
     <link rel="apple-touch-icon" href="assets/images/icons/site-icon.png" />
 
     <!-- Styles -->
@@ -56,8 +69,11 @@
         if (!("onpagereveal" in window)) return resolve();
         addEventListener(
           "pagereveal",
-          (e) => (e.viewTransition ? e.viewTransition.finished.then(resolve, resolve) : resolve()),
-          { once: true }
+          (e) =>
+            e.viewTransition
+              ? e.viewTransition.finished.then(resolve, resolve)
+              : resolve(),
+          { once: true },
         );
         setTimeout(resolve, 1500); // safety net
       });
@@ -86,7 +102,13 @@
         <span></span>
       </button>
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
-        <a href="#home" class="nav-link is-active" data-text="Work" aria-current="page">Work</a>
+        <a
+          href="#home"
+          class="nav-link is-active"
+          data-text="Work"
+          aria-current="page"
+          >Work</a
+        >
         <a href="about.html" class="nav-link" data-text="About">About</a>
       </nav>
     </header>
@@ -94,16 +116,27 @@
     <main>
       <!-- ===== Hero / Introduction ===== -->
       <section id="home" class="hero">
-        <!-- Same layout as the top of the About page -->
+        <!-- Map behind the intro (see "Hero" in style.css) -->
+        <div class="hero-art" aria-hidden="true"></div>
+        <!-- Same title classes as the top of the About page -->
         <div class="container">
           <h1 class="project-title">Hello!</h1>
           <p class="project-tagline">My name is Josh</p>
           <p>
             I have a background in creative production, web design, and user
-            experience.<br />
-            <a href="#projects" class="hero-link">Explore my work below</a>
+            experience.
           </p>
         </div>
+        <a href="#projects" class="hero-work-link">
+          View my work
+          <!-- Same shape as icons/arrow.svg, turned to point down -->
+          <svg class="hero-arrow" viewBox="0 0 118 133" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M112.5 57.6463C119.167 61.4953 119.167 71.1178 112.5 74.9668L15 131.258C8.33335 135.107 0 130.296 0 122.598L0 10.0149C0 2.31694 8.33334 -2.49434 15 1.35466L112.5 57.6463Z"
+            />
+          </svg>
+        </a>
       </section>
 
       <!-- ===== Projects ===== -->

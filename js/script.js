@@ -133,6 +133,10 @@ if (hero) {
   updateHero();
   window.addEventListener("scroll", updateHero, { passive: true });
   window.addEventListener("resize", updateHero);
+
+  // The map effects are at the end of this file
+  cutOutHeading(hero);
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setUpReveal(hero);
 }
 
 // ---------- Interests: scroll wave ----------
@@ -526,3 +530,159 @@ if (pageContents) {
 // ---------- Footer year ----------
 // Keeps the copyright year current automatically
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- Home page: show the map through the heading's letters ----------
+// "My name is Josh" is cut out of the charcoal panel using two blended copies of
+// it (see "Panel" under Hero in style.css). The copies are only for show, so
+// screen readers and the keyboard skip them.
+function cutOutHeading(hero) {
+  if (!window.CSS?.supports("color", "color-mix(in srgb, #000 50%, #fff)")) return;
+  const text = hero.querySelector(".container");
+  const link = hero.querySelector(".hero-work-link");
+  for (const name of ["darken", "tint"]) {
+    const panel = document.createElement("div");
+    panel.className = `hero-panel hero-panel--${name}`;
+    panel.setAttribute("aria-hidden", "true");
+    panel.inert = true;
+
+    const copy = document.createElement("div");
+    copy.className = "hero-panel-text";
+    // The h1 becomes a p, so the page still has only one main heading
+    copy.innerHTML = text.innerHTML.replace(/<(\/?)h1/g, "<$1p");
+    panel.append(copy, link.cloneNode(true));
+    hero.append(panel);
+  }
+  hero.classList.add("has-cutout");
+}
+
+// ---------- Home page: the cursor uncovers the map's colour ----------
+// A white cover sits over the colour map, under its outline (see "Map" under
+// Hero in style.css). The cursor clears an oval in it, and cleared spots stay
+// clear until the page is reloaded. The cover is a tiny canvas stretched over
+// the map: each of its pixels remembers how clear it is now and should become.
+function setUpReveal(hero) {
+  const lengthRem = 4.6; // oval size along its long side, center to tip
+  const widthRem = 2.9; // ...and along its thin side, center to edge
+  const tiltDegrees = 15; // lean from upright; positive leans the top right
+  const solidPart = 0.88; // how much of the oval is fully clear (1 = hard edge)
+  const fadeMs = 90; // roughly how quickly a spot clears
+  const cell = 3; // screen px per canvas pixel
+
+  const art = hero.querySelector(".hero-art"); // the framed map area
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-cover";
+  canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let cols, rows, image;
+  let target, shown; // how clear each pixel should become, and is now (0 to 1)
+  let cursor = null; // where the cursor is, measured from the map area's corner, or null
+  let previous = null; // where it was last frame, so fast moves leave no gaps
+  let running = false;
+  let lastTime = 0;
+
+  function resize() {
+    const old = shown && { cols, rows, shown };
+    cols = canvas.width = Math.max(1, Math.ceil(art.offsetWidth / cell));
+    rows = canvas.height = Math.max(1, Math.ceil(art.offsetHeight / cell));
+    image = ctx.createImageData(cols, rows);
+    image.data.fill(255); // solid white
+    target = new Float32Array(cols * rows);
+    shown = new Float32Array(cols * rows);
+    if (old) {
+      // Keep what's already uncovered, scaled to the new size
+      for (let i = 0; i < shown.length; i++) {
+        const col = Math.floor(((i % cols) * old.cols) / cols);
+        const row = Math.floor((Math.floor(i / cols) * old.rows) / rows);
+        shown[i] = target[i] = old.shown[row * old.cols + col];
+        image.data[i * 4 + 3] = 255 * (1 - shown[i]);
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+
+  function draw(now) {
+    const elapsed = Math.min(now - lastTime, 50);
+    lastTime = now;
+    const step = 1 - Math.exp(-elapsed / fadeMs);
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    // Measure in oval units: turned to line up with the oval, then divided by
+    // its size, so its edge is always at distance 1
+    const sin = Math.sin((tiltDegrees * Math.PI) / 180);
+    const cos = Math.cos((tiltDegrees * Math.PI) / 180);
+    const across = (x, y) => (x * cos + y * sin) / (widthRem * rem);
+    const lengthwise = (x, y) => (x * sin - y * cos) / (lengthRem * rem);
+    const scaleX = art.offsetWidth / cols;
+    const scaleY = art.offsetHeight / rows;
+    const from = previous || cursor;
+    const dx = cursor ? across(cursor.x - from.x, cursor.y - from.y) : 0;
+    const dy = cursor ? lengthwise(cursor.x - from.x, cursor.y - from.y) : 0;
+    const lengthSquared = dx * dx + dy * dy;
+    let busy = Boolean(cursor); // keep going while the cursor is over the map...
+
+    for (let i = 0; i < target.length; i++) {
+      if (cursor) {
+        // Distance to the path the cursor took since the last frame
+        const x = ((i % cols) + 0.5) * scaleX - from.x;
+        const y = (Math.floor(i / cols) + 0.5) * scaleY - from.y;
+        const px = across(x, y);
+        const py = lengthwise(x, y);
+        const along = lengthSquared
+          ? Math.min(1, Math.max(0, (px * dx + py * dy) / lengthSquared))
+          : 0;
+        const distance = Math.hypot(px - along * dx, py - along * dy);
+        const edge = Math.min(1, Math.max(0, (1 - distance) / (1 - solidPart)));
+        target[i] = Math.max(target[i], edge * edge * (3 - 2 * edge));
+      }
+      if (shown[i] === target[i]) continue;
+      const gap = target[i] - shown[i];
+      shown[i] = gap < 0.004 ? target[i] : shown[i] + gap * step;
+      image.data[i * 4 + 3] = 255 * (1 - shown[i]);
+      busy = true; // ...or a spot is still clearing
+    }
+
+    ctx.putImageData(image, 0, 0);
+    previous = cursor;
+    running = busy;
+    if (busy) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      // The nav floats over the hero, so hovering it counts too, but only
+      // while the hero isn't scrolled out of sight behind the sections
+      const over =
+        hero.contains(event.target) ||
+        (window.scrollY === 0 && Boolean(event.target.closest?.(".site-nav")));
+      if (!over) {
+        cursor = null;
+        return;
+      }
+      const box = art.getBoundingClientRect();
+      cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
+      if (!running) {
+        running = true;
+        lastTime = performance.now();
+        requestAnimationFrame(draw);
+      }
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener("pointerleave", () => (cursor = null));
+
+  resize();
+  art.append(canvas);
+  hero.classList.add("cover-ready");
+
+  const observer = new ResizeObserver(() => {
+    if (
+      cols !== Math.ceil(art.offsetWidth / cell) ||
+      rows !== Math.ceil(art.offsetHeight / cell)
+    )
+      resize();
+  });
+  observer.observe(art);
+}
