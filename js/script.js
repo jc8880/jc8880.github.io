@@ -146,6 +146,7 @@ if (hero) {
 
   // The map effects are at the end of this file
   cutOutHeading(hero);
+  addVehicles(hero);
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setUpReveal(hero);
 
   // Fade the hero in (see section 9 of style.css), once the page-to-page fade
@@ -607,6 +608,198 @@ function cutOutHeading(hero) {
   hero.classList.add("has-cutout");
 }
 
+// ---------- Home page: vehicles on the map's tracks ----------
+// Small squares that drive along the white track lines drawn on the hero's map.
+// They're under the white cover, so with a mouse they show where the map has
+// been uncovered. Each path was traced from hero-maprecolour.webp, in its pixels
+// (2600 x 2009), so retrace them if the artwork changes.
+//   color   the squares' colour
+//   cars    how many squares follow each other
+//   long    its length along the track, and
+//   wide    its width across it, to make a rectangle instead of a square
+//   gap     distance between them, center to center
+//   speed   map pixels per second (there are about 2 per screen pixel)
+//   round   true: circles instead of squares
+//   loop    true: drives one way, then starts over; otherwise back and forth
+//   circuit true: the track is a closed loop, with the cars spread evenly around it
+//   under   (circuits) where the track passes under itself: the line of the part on
+//           top, its width, and the stretch that goes under, as shares of a lap
+//   tunnel  hides the squares where the track goes through a tube or building, or under a bridge
+function addVehicles(hero) {
+  const size = 13; // of each square, in map pixels (unless it has its own size)
+  const rest = 0.06; // share of each trip spent stopped at the end
+  const tracks = [
+    // Tram on the main street (the site's red); goes under the bridge
+    { color: "#c8433a", cars: 1, long: 19, wide: 8, speed: 38,
+      tunnel: "M969,1655 969,1679", path:
+      "M290,1300 329,1300 340,1302 352,1308 376,1326 382,1332 386,1338 387,1344 387,1403 " +
+      "388,1424 391,1431 396,1437 403,1441 410,1443 475,1443 503,1440 618,1440 645,1443 " +
+      "967,1443 977,1441 987,1435 996,1426 1013,1404 1022,1398 1031,1393 1044,1390 " +
+      "1056,1390 1069,1393 1079,1398 1086,1404 1093,1412 1098,1421 1101,1430 1103,1439 " +
+      "1102,1452 1099,1461 1095,1470 1086,1480 1074,1488 1066,1491 1031,1498 1017,1504 " +
+      "1002,1513 990,1523 981,1535 974,1551 970,1566 968,1695 970,1718 974,1729 981,1740 " +
+      "1027,1797" },
+    // Railway across the park (the site's light grey)
+    { color: "#e4e6e9", cars: 4, long: 20, wide: 12, gap: 23, speed: 75, path:
+      "M1096,1344 1230,1043 1246,1012 1262,991 1277,980 1301,967 1333,955 1355,950 " +
+      "1380,950 1394,951 1436,960 1475,963 1494,962 1643,962 1655,959 1669,952 1682,943 " +
+      "1708,921 1731,907 1743,902 1760,897 1775,896 1786,896 1799,899 1833,909 2201,1028 " +
+      "2216,1031 2232,1031 2255,1029" },
+    // Roller coaster over the lake (the site's purple)
+    { color: "#5756a4", cars: 6, long: 10, wide: 10, gap: 13, speed: 215, loop: true,
+      tunnel: "M1988,424 2130,428 2192,437 M2178,392 1893,238", path:
+      "M1614,412 2125,428 2185,435 2194,438 2201,441 2216,451 2223,459 2227,470 2231,492 " +
+      "2231,504 2230,518 2226,534 2214,569 2210,596 2206,606 2181,637 2168,650 2140,674 " +
+      "2130,686 2125,697 2122,707 2120,718 2121,729 2123,740 2127,749 2132,758 2139,767 " +
+      "2152,778 2161,783 2172,787 2181,788 2195,788 2212,784 2228,775 2236,768 2242,760 " +
+      "2247,753 2251,743 2254,727 2255,545 2251,509 2254,474 2253,460 2248,446 2242,435 " +
+      "2232,424 2222,417 2202,405 1896,239 1881,231 1870,228 1849,224 1825,223 1810,225 " +
+      "1793,230 1775,237 1754,248 1701,288" },
+    // Small ride in the gardens: separate round cars going around a circuit, through
+    // the green building at one end and under the red hut
+    { color: "#e4e6e9", cars: 3, round: true, speed: 28, circuit: true,
+      tunnel: "M904,1163 890,1176 860,1150 860,1112 871,1104 M899,976 917,963", path:
+      "M965,988 919,1008 911,1014 906,1023 905,1034 907,1039 910,1045 918,1052 934,1061 " +
+      "939,1068 941,1075 939,1088 939,1094 942,1101 951,1114 953,1121 951,1131 944,1140 " +
+      "936,1144 920,1150 912,1154 904,1163 890,1176 860,1150 860,1112 871,1104 879,1098 " +
+      "884,1092 888,1083 891,1073 891,1067 889,1052 880,1029 877,1018 877,1007 882,993 " +
+      "887,986 894,980 922,959 930,954 936,952 943,952 964,956 971,959 976,965 978,972 " +
+      "976,979 971,985 Z" },
+    // Rafts on the river: up the ramp, through the mountain and back around, going
+    // under the buildings and bridges on the way
+    { color: "#5756a4", cars: 3, round: true, long: 11, wide: 11, speed: 35, circuit: true,
+      under: { path: "M1415,1436 1419,1455 1419,1466 1414,1478 1406,1486", width: 18, from: 0.74, to: 0.8 },
+      tunnel:
+        "M1550,1265 1568,1275 M1630,1174 1573,1169 M1289,1220 1276,1212 1250,1192 " +
+        "M1230,1287 1222,1304 1221,1322 M1270,1327 1280,1296 1324,1250 1346,1246 " +
+        "1351,1254 M1504,1453 1509,1433 M1524,1385 1528,1365",
+      path:
+        "M1504,1252 1518,1253 1532,1256 1560,1270 1576,1276 1599,1284 1613,1287 1620,1288 " +
+        "1634,1287 1642,1285 1654,1280 1664,1273 1672,1262 1677,1248 1678,1232 1676,1215 " +
+        "1671,1201 1663,1190 1652,1181 1646,1178 1632,1174 1613,1171 1480,1164 1364,1155 " +
+        "1319,1154 1300,1155 1290,1158 1282,1163 1277,1171 1275,1176 1275,1188 1278,1200 " +
+        "1289,1220 1288,1220 1285,1218 1256,1195 1250,1192 1246,1193 1243,1197 1238,1208 " +
+        "1235,1222 1230,1280 1222,1304 1221,1328 1215,1360 1215,1385 1218,1399 1224,1410 " +
+        "1228,1414 1233,1417 1244,1422 1250,1422 1256,1422 1262,1420 1272,1414 1276,1410 " +
+        "1284,1399 1286,1394 1288,1383 1286,1372 1284,1366 1270,1332 1270,1319 1272,1312 " +
+        "1275,1304 1280,1296 1301,1274 1324,1256 1332,1252 1339,1250 1345,1250 1349,1252 " +
+        "1351,1257 1352,1264 1353,1280 1352,1296 1349,1334 1350,1345 1352,1350 1358,1358 " +
+        "1363,1361 1380,1370 1394,1379 1398,1382 1404,1390 1408,1400 1411,1424 1419,1448 " +
+        "1421,1463 1419,1473 1415,1482 1412,1486 1408,1489 1399,1492 1389,1492 1383,1490 " +
+        "1372,1486 1361,1479 1352,1470 1350,1466 1348,1458 1349,1451 1351,1447 1356,1442 " +
+        "1362,1439 1370,1439 1374,1440 1381,1445 1397,1457 1432,1487 1489,1539 1496,1543 " +
+        "1508,1549 1520,1551 1526,1550 1537,1546 1542,1542 1549,1532 1553,1520 1552,1509 " +
+        "1547,1498 1538,1489 1514,1470 1507,1462 1504,1453 1504,1448 1506,1438 1520,1404 " +
+        "1527,1384 1528,1372 1527,1361 1522,1348 1516,1340 1494,1325 1478,1316 1474,1312 " +
+        "1469,1300 1466,1288 1466,1283 1468,1272 1473,1264 1476,1261 1484,1255 1488,1254 " +
+        "1498,1252 Z" },
+    // Monorail (the site's charcoal); goes through both wings of the white building
+    { color: "#2b2f36", cars: 4, long: 28, wide: 8, gap: 31, speed: 120, loop: true,
+      tunnel: "M1715,1667 1804,1667 M2116,1667 2201,1667",
+      path: "M200,1746 Q320,1668 440,1667 L2426,1668" },
+  ];
+
+  const make = (tag, attributes, parent) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const name in attributes) el.setAttribute(name, attributes[name]);
+    parent?.append(el);
+    return el;
+  };
+  // The outline of a thick line through the points "x,y x,y ...": along one side,
+  // then back along the other
+  const outline = (line, half) => {
+    const points = line.trim().split(" ").map((point) => point.split(",").map(Number));
+    const normals = points.slice(1).map(([x, y], i) => {
+      const [dx, dy] = [x - points[i][0], y - points[i][1]];
+      const length = Math.hypot(dx, dy);
+      return [-dy / length, dx / length];
+    });
+    const side = (sign) =>
+      points.map(([x, y], i) => {
+        const a = normals[Math.max(0, i - 1)];
+        const b = normals[Math.min(i, normals.length - 1)];
+        const reach = (sign * half) / (1 + a[0] * b[0] + a[1] * b[1]);
+        return `${x + (a[0] + b[0]) * reach},${y + (a[1] + b[1]) * reach}`;
+      });
+    return `M${[...side(1), ...side(-1).reverse()].join(" ")}Z`;
+  };
+  const svg = make("svg", { class: "hero-vehicles", viewBox: "0 0 2600 2009" });
+
+  tracks.forEach((track, t) => {
+    const { color, cars, long = size, wide = size, gap = 0, speed, path } = track;
+    const { round, loop, circuit, tunnel, under } = track;
+    // A group of cars that disappears along a line (d) of the given width. Cuts
+    // the line's shape out with a clip path: a mask looks the same but is much
+    // slower, as it's redrawn at full size every frame.
+    const makeGroup = (id, d, width) => {
+      const group = make("g", { fill: color }, svg);
+      if (!d) return group;
+      const clip = make("clipPath", { id }, svg);
+      const holes = d.split("M").filter(Boolean).map((line) => outline(line, width / 2));
+      make("path", { d: `M0,0H2600V2009H0Z${holes.join("")}`, "clip-rule": "evenodd" }, clip);
+      group.setAttribute("clip-path", `url(#${id})`);
+      return group;
+    };
+    const group = makeGroup(`tunnel-${t}`, tunnel, 24);
+    const underGroup = under && makeGroup(`under-${t}`, under.path, under.width);
+    const length = make("path", { d: path }).getTotalLength();
+    const train = (cars - 1) * gap;
+    const seconds = (length - train) / speed; // one trip
+    for (let i = 0; i < cars; i++) {
+      // Where this car is, as a share of the track, at each end of the trip
+      const from = (train - i * gap) / length;
+      const to = (length - i * gap) / length;
+      const car = make("rect", { x: -long / 2, y: -wide / 2, width: long, height: wide }, group);
+      if (round) car.setAttribute("rx", wide / 2);
+      const motion = { path, rotate: "auto", repeatCount: "indefinite" };
+      if (circuit) {
+        const lap = length / speed;
+        const timing = { dur: `${lap}s`, begin: `${(-lap * i) / cars}s` };
+        make("animateMotion", { ...motion, ...timing }, car);
+        if (under) {
+          // Swap to a copy that goes under the crossing, just for that stretch
+          const swap = (el, values) =>
+            make("animate", {
+              attributeName: "visibility",
+              calcMode: "discrete",
+              repeatCount: "indefinite",
+              values,
+              keyTimes: `0;${under.from};${under.to}`,
+              ...timing,
+            }, el);
+          const copy = car.cloneNode(true);
+          underGroup.append(copy);
+          swap(car, "visible;hidden;visible");
+          swap(copy, "hidden;visible;hidden");
+        }
+        continue;
+      }
+      make("animateMotion", {
+        ...motion,
+        calcMode: "linear",
+        dur: `${loop ? seconds * 1.3 : seconds * 2}s`,
+        begin: `${-seconds * 0.4}s`, // already on the way when the page opens
+        keyPoints: loop ? `${from};${to};${to}` : `${from};${from};${to};${to};${from}`,
+        keyTimes: loop ? "0;0.77;1" : `0;${rest};0.5;${0.5 + rest};1`,
+      }, car);
+    }
+  });
+  hero.querySelector(".hero-art").append(svg);
+
+  // Parked for visitors who prefer reduced motion, while the hero is covered, and
+  // (with a mouse) until the cursor first uncovers some of the map
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const update = () => {
+    const has = (name) => hero.classList.contains(name);
+    const unseen = has("hero-covered") || (has("cover-ready") && !has("map-uncovered"));
+    if (still.matches || unseen) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+  };
+  update();
+  still.addEventListener("change", update);
+  new MutationObserver(update).observe(hero, { attributeFilter: ["class"] });
+}
+
 // ---------- Home page: the cursor uncovers the map's colour ----------
 // A white cover sits over the colour map, under its outline (see "Map" under
 // Hero in style.css). The cursor clears an oval in it, and cleared spots stay
@@ -618,7 +811,7 @@ function setUpReveal(hero) {
   const tiltDegrees = 15; // lean from upright; positive leans the top right
   const solidPart = 0.88; // how much of the oval is fully clear (1 = hard edge)
   const fadeMs = 90; // roughly how quickly a spot clears
-  const cell = 3; // screen px per canvas pixel
+  const cell = 4; // screen px per canvas pixel (higher is less work, but a softer edge)
 
   const art = hero.querySelector(".hero-art"); // the framed map area
   const canvas = document.createElement("canvas");
@@ -713,6 +906,7 @@ function setUpReveal(hero) {
         cursor = null;
         return;
       }
+      hero.classList.add("map-uncovered"); // starts the vehicles (addVehicles)
       const box = art.getBoundingClientRect();
       cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
       if (!running) {

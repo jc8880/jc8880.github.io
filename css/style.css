@@ -635,6 +635,20 @@ body.menu-open .site-nav.nav-under {
   mix-blend-mode: darken;
 }
 
+/* The squares driving along the tracks (addVehicles in script.js): lies exactly
+   over the colour map */
+.hero-vehicles {
+  position: absolute;
+  top: var(--art-top);
+  left: calc(50% + var(--art-shift));
+  width: var(--art-size);
+  aspect-ratio: 2600 / 2009;
+  transform-origin: var(--art-focus-x) var(--art-focus-y);
+  transform: translate(calc(-1 * var(--art-focus-x)), calc(-1 * var(--art-focus-y)))
+    rotate(var(--art-rotate));
+  will-change: transform; /* its own layer, so the maps aren't redrawn each frame */
+}
+
 /* The white cover the cursor clears, added by script.js. The oval's size is
    set there. */
 .hero-cover {
@@ -647,7 +661,8 @@ body.menu-open .site-nav.nav-under {
 
 /* With a mouse, no colour shows until the cover is in place */
 @media (hover: hover) and (pointer: fine) {
-  .hero:not(.cover-ready) .hero-art::before {
+  .hero:not(.cover-ready) .hero-art::before,
+  .hero:not(.cover-ready) .hero-vehicles {
     visibility: hidden;
   }
 }
