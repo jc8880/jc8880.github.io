@@ -571,8 +571,8 @@ function cutOutHeading(hero) {
 // clear until the page is reloaded. The cover is a tiny canvas stretched over
 // the map: each of its pixels remembers how clear it is now and should become.
 function setUpReveal(hero) {
-  const lengthRem = 4.6; // oval size along its long side, center to tip
-  const widthRem = 2.9; // ...and along its thin side, center to edge
+  const lengthRem = 4.83; // oval size along its long side, center to tip
+  const widthRem = 3.05; // ...and along its thin side, center to edge
   const tiltDegrees = 15; // lean from upright; positive leans the top right
   const solidPart = 0.88; // how much of the oval is fully clear (1 = hard edge)
   const fadeMs = 90; // roughly how quickly a spot clears
