@@ -3,7 +3,7 @@
 //
 // HOW TO STOP COUNTING MY OWN VISITS
 //   1. Open this link in the browser you want to skip:
-//        https://jc8880.github.io/?analytics=off
+//        https://joshchin.ca/?analytics=off
 //   2. A popup confirms it. That browser is now skipped on every page.
 //
 //   Do this again when:
@@ -12,7 +12,7 @@
 //     - I use a private window (it will always forget the setting)
 //     - I use Safari and haven't visited in about a week
 //
-//   To count this browser again: https://jc8880.github.io/?analytics=on
+//   To count this browser again: https://joshchin.ca/?analytics=on
 //
 // HOW TO CHECK IT
 //   Open the live site, press F12, go to the Network tab and refresh.
@@ -25,8 +25,8 @@
 //   - New domain: update LIVE_HOST below, or tracking stops. Also update the
 //     site in Cloudflare, and TOKEN if it gives me a new one.
 (function () {
-  const TOKEN = "35bc90fde61e4f9797d0323a510b1edd";
-  const LIVE_HOST = "jc8880.github.io";
+  const TOKEN = "355ba150fa914dc0bb522987a771a91f";
+  const LIVE_HOST = "joshchin.ca";
   const KEY = "analytics-off";
 
   const setting = new URLSearchParams(location.search).get("analytics");
