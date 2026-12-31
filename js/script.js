@@ -151,11 +151,57 @@ if (hero) {
 
   // Fade the hero in (see section 9 of style.css), once the page-to-page fade
   // has finished (window.revealReady is set in the page's <head>)
+  const startTyping = prepareTyping(hero.querySelector(".container > .project-title"));
   (window.revealReady || Promise.resolve()).then(() => {
     void hero.offsetHeight; // apply the hidden start first, so it animates
     hero.classList.add("is-in");
+    startTyping();
     showCardsAfterHero();
   });
+}
+
+// ---------- Home page: type out "On screen, on set, on page" ----------
+// Hides the text, and returns a function that types it out one letter at a time
+// after its --in-delay (in style.css). Letters still to come are there but
+// see-through, so nothing shifts and screen readers get the whole text.
+function prepareTyping(text) {
+  const letterMs = 35; // time per letter; higher is slower
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!text || reduceMotion) return () => {};
+
+  // Split each piece of text (one per phrase) into a typed and an untyped part
+  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) if (walker.currentNode.data.trim()) nodes.push(walker.currentNode);
+  let total = 0;
+  const pieces = nodes.map((node) => {
+    const rest = document.createElement("span");
+    rest.className = "hero-untyped";
+    rest.textContent = node.data;
+    const piece = { typed: document.createTextNode(""), rest, full: node.data, from: total };
+    node.replaceWith(piece.typed, rest);
+    total += node.data.length;
+    return piece;
+  });
+  text.classList.add("is-typing");
+
+  return () => {
+    const delayMs = parseFloat(getComputedStyle(text).getPropertyValue("--in-delay")) * 1000 || 0;
+    const start = performance.now() + delayMs;
+    const type = (now) => {
+      const count = Math.max(0, Math.floor((now - start) / letterMs));
+      for (const { typed, rest, full, from } of pieces) {
+        const length = Math.min(full.length, Math.max(0, count - from));
+        if (length === typed.length) continue;
+        typed.data = full.slice(0, length);
+        rest.textContent = full.slice(length);
+      }
+      if (count < total) return requestAnimationFrame(type);
+      pieces.forEach(({ rest }) => rest.remove());
+      text.classList.remove("is-typing");
+    };
+    requestAnimationFrame(type);
+  };
 }
 
 // ---------- Home page: fade in the project cards after the hero ----------
@@ -164,7 +210,7 @@ if (hero) {
 // space. They all fade in together, once, as soon as any are in view.
 function showCardsAfterHero() {
   const link = document.querySelector(".hero > .hero-work-link");
-  const longestWait = 2.5; // seconds; safety net in case the link never animates
+  const longestWait = 4; // seconds; safety net in case the link never animates
   const scrolledPast = 40; // px; less than this doesn't count as scrolling
   const grid = document.querySelector(".project-grid");
   if (!grid) return;

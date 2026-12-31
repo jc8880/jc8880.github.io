@@ -499,10 +499,18 @@ body.menu-open .site-nav.nav-under {
   --panel-bottom: 1.5rem;
 }
 
-/* Very small phones: the heading takes two lines, so the panel is taller */
+/* Small phones: the description takes three lines, so the panel is taller (its
+   max-width under "Text" makes it wrap at this same screen width) */
+@media (max-width: 395px) {
+  .hero {
+    --panel-height: 17.6rem;
+  }
+}
+
+/* Very small phones: the heading takes two lines too */
 @media (max-width: 340px) {
   .hero {
-    --panel-height: 18.5rem;
+    --panel-height: 20.1rem;
   }
 }
 
@@ -523,6 +531,8 @@ body.menu-open .site-nav.nav-under {
 
 @media (min-width: 900px) {
   .hero {
+    /* Grows a little with the window, up to 29.25rem */
+    --hero-height: clamp(28rem, 18.27rem + 15.8vw, 29.25rem);
     --panel-pad: 1rem;
   }
 }
@@ -763,7 +773,45 @@ body.menu-open .site-nav.nav-under {
 }
 
 .hero .project-tagline {
+  margin: 0 0 0.4rem; /* small, so the line below belongs to the heading */
   text-wrap: balance; /* even lines */
+}
+
+/* Fits on one line; on desktop it's as wide as "structure" above it */
+.hero .project-title {
+  margin-bottom: 1.1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* Keeps each phrase on one line */
+.hero .project-title span {
+  white-space: nowrap;
+}
+
+/* More room between the lines where the panel is tall */
+@media (min-width: 601px) {
+  .hero .project-tagline {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero .project-title {
+    margin-bottom: 1.6rem;
+  }
+}
+
+/* The panel is at its narrowest here, so smaller to stay on one line */
+@media (min-width: 601px) and (max-width: 899px) {
+  .hero .project-title {
+    font-size: 0.84rem;
+  }
+}
+
+/* Slightly softer than the lines above it */
+.hero .container > p:last-child {
+  color: rgb(255 255 255 / 0.82);
 }
 
 .hero .container > p:last-child,
@@ -771,6 +819,14 @@ body.menu-open .site-nav.nav-under {
   max-width: 24rem;
   margin-inline: auto;
   text-wrap: balance;
+}
+
+/* Always three lines here, to match the taller panel (see "Settings") */
+@media (max-width: 395px) {
+  .hero .container > p:last-child,
+  .hero-panel-text > p:last-child {
+    max-width: 18rem;
+  }
 }
 
 /* "View my work" and its arrow. margin-top is the space above it; the padding
@@ -3062,8 +3118,21 @@ ol.section-list li::marker {
     color 0.2s; /* the link's hover */
 }
 
-/* When each piece starts: the map and panel, the lines of text 0.1s
-   apart, then "View my work" after a pause (the project cards start with it) */
+/* "On screen, on set, on page" is typed out instead of fading in (prepareTyping
+   in script.js) */
+.js .hero .container > .project-title.is-typing {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+.hero-untyped {
+  color: transparent;
+}
+
+/* When each piece starts: the map and panel, the heading, "On
+   screen, on set, on page", "View my work" (the project cards start with it), then
+   the description */
 .hero::before,
 .hero::after,
 .hero-art,
@@ -3072,20 +3141,21 @@ ol.section-list li::marker {
   --in-delay: 0s;
 }
 
-.hero .container > .project-title {
+.hero-panel-text > .project-tagline {
   --in-delay: 0.3s;
 }
 
-.hero-panel-text > .project-tagline {
-  --in-delay: 0.4s;
-}
-
-.hero .container > p:last-child {
-  --in-delay: 0.5s;
+/* Typed out, which takes about 0.85s (letterMs in script.js) */
+.hero .container > .project-title {
+  --in-delay: 0.95s;
 }
 
 .hero > .hero-work-link {
-  --in-delay: 0.9s;
+  --in-delay: 2.05s;
+}
+
+.hero .container > p:last-child {
+  --in-delay: 2.8s;
 }
 
 @media (prefers-reduced-motion: reduce) {
